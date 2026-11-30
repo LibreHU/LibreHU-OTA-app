@@ -68,8 +68,8 @@ installation (`install/`) n'ont pas changé.
 - **Détection du root** : `id` par `su` (`su -c id`, ou `su 0 sh -c id` avec le vieux `su` d'AOSP) a 15 s pour répondre (le gestionnaire peut afficher sa demande), puis **un nouvel
   essai** 2 s plus tard ; un refus est redemandé après 30 s. Un `su` qui ne rend pas la main ne bloque plus l'appli.
 - **Clé de signature vérifiée avant d'installer** : Android refuse une *mise à jour* signée avec une autre clé, pas
-  une *première* installation. L'APK d'un dépôt `LibreHU/…` doit porter la clé LibreHU (certificat SHA-256
-  `91a1e7a1…d3fc00dc`), celui d'une autre appli la clé que donne le champ `cert` du catalogue (KernelSU Next : `79e59011…821bf7`, la
+  une *première* installation. L'APK d'un dépôt `LibreHU/…` doit porter une clé LibreHU (certificat SHA-256
+  `91a1e7a1…d3fc00dc`, ou la clé des applis LibreHU 2026 `d0e09f48…cf6de640` des applis créées depuis le 30/11/2026), celui d'une autre appli la clé que donne le champ `cert` du catalogue (KernelSU Next : `79e59011…821bf7`, la
   clé que son noyau accepte pour le gestionnaire, `KSU_NEXT_MANAGER_HASH` dans `kernel/Kbuild` de KernelSU-Next ;
   sans ce champ, seule la vérification d'Android s'applique). Une autre clé : APK supprimé, pas
   installé.
@@ -78,7 +78,7 @@ installation (`install/`) n'ont pas changé.
   de place : encore N Mo nécessaires ».
 - **Clé USB (hors ligne)** (Réglages) : sans internet, copier des APK, zips ou images sur une clé (à la racine ou
   dans un dossier), choisir le dossier avec le sélecteur d'Android, puis **Vérifier** chaque fichier (copié dans
-  l'appli d'abord) et **Installer**. Un APK doit porter la clé LibreHU ou celle de l'appli déjà installée ; un zip ou
+  l'appli d'abord) et **Installer**. Un APK doit porter une clé LibreHU (ancienne ou 2026) ou celle de l'appli déjà installée ; un zip ou
   une image doit avoir le SHA-256 d'une entrée de la liste des zips reçue la dernière fois que l'autoradio était en
   ligne (gardée hors ligne), et suit alors le même chemin que depuis la liste (TWRP, ou écrit sur sa partition avec
   sauvegarde). Un fichier inconnu est refusé (le flash d'un zip choisi à la main reste dans Zips › Fichiers de
