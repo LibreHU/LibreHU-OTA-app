@@ -9,7 +9,8 @@
       "branches": [
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "launcher",
@@ -22,7 +23,8 @@
         "ivi",
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "dialer",
@@ -35,7 +37,8 @@
         "ivi",
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "fm",
@@ -48,7 +51,8 @@
         "ivi",
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "widgets",
@@ -61,7 +65,8 @@
         "ivi",
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "btnremap",
@@ -74,7 +79,8 @@
         "ivi",
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "easysource",
@@ -85,7 +91,8 @@
       "branches": [
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "disc",
@@ -96,7 +103,8 @@
       "branches": [
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "viper",
@@ -107,7 +115,8 @@
       "branches": [
         "librehu-service"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "mcutools",
@@ -118,7 +127,8 @@
       "branches": [
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "helper",
@@ -129,7 +139,8 @@
       "branches": [
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "headunit",
@@ -140,7 +151,8 @@
       "branches": [
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "carplay",
@@ -151,7 +163,8 @@
       "branches": [
         "master"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
     {
       "id": "dashcam",
@@ -187,7 +200,8 @@
       "branches": [
         "main"
       ],
-      "tagged": false
+      "tagged": false,
+      "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     }
   ],
   "configs": []
