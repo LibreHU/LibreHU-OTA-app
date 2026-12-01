@@ -44,6 +44,15 @@ jobs:
       - name: Build APK (release, R8)
         run: ./gradlew --no-daemon :app:assembleRelease
 
+      # LibreHU apps key 2026 by APK key rotation (first LibreHU key -> 2026 key, Android 9+): installed apps update over
+      # it and keep their data, the first key (public) loses every other right. Without the two secrets the APKs keep
+      # the first key, as before.
+      - name: LibreHU apps key 2026 (tools/ci/sign_apps_key_2026.sh)
+        env:
+          LIBREHU_APPS_KEYSTORE_B64: ${{ secrets.LIBREHU_APPS_KEYSTORE_B64 }}
+          LIBREHU_APPS_KEYSTORE_PASSWORD: ${{ secrets.LIBREHU_APPS_KEYSTORE_PASSWORD }}
+        run: tools/ci/sign_apps_key_2026.sh app/build/outputs/apk/release/*.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
