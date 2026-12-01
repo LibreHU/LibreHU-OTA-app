@@ -154,6 +154,18 @@
       "tagged": false
     },
     {
+      "id": "dashcam",
+      "name": "LibreHU Dashcam",
+      "repo": "LibreHU/LibreHU-dashcam-app",
+      "package": "org.librehu.dashcam",
+      "description": "USB cameras, continuous recording",
+      "branches": [
+        "main"
+      ],
+      "tagged": false,
+      "cert": "a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
+    },
+    {
       "id": "kernelsu-next",
       "name": "KernelSU Next",
       "repo": "KernelSU-Next/KernelSU-Next",
