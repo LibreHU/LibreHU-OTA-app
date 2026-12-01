@@ -21,7 +21,7 @@ object Signatures {
      * Certificate of the LibreHU apps key 2026 (CN=LibreHU Apps, alias librehu-apps, private, never in a repository),
      * the key of the apps made since (LibreHU Dashcam first) and, later, of the older ones after a key rotation.
      */
-    const val LIBREHU_APPS = "d0e09f48fdf375c36df5d82185b299a1d0bdf4f758e0b2cb21352837cf6de640"
+    const val LIBREHU_APPS = "a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
 
     /** Both LibreHU keys. */
     val OFFICIAL = setOf(LIBREHU, LIBREHU_APPS)

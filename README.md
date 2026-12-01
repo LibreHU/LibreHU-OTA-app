@@ -69,7 +69,7 @@ installation (`install/`) n'ont pas changé.
   essai** 2 s plus tard ; un refus est redemandé après 30 s. Un `su` qui ne rend pas la main ne bloque plus l'appli.
 - **Clé de signature vérifiée avant d'installer** : Android refuse une *mise à jour* signée avec une autre clé, pas
   une *première* installation. L'APK d'un dépôt `LibreHU/…` doit porter une clé LibreHU (certificat SHA-256
-  `91a1e7a1…d3fc00dc`, ou la clé des applis LibreHU 2026 `d0e09f48…cf6de640` des applis créées depuis le 30/11/2026), celui d'une autre appli la clé que donne le champ `cert` du catalogue (KernelSU Next : `79e59011…821bf7`, la
+  `91a1e7a1…d3fc00dc`, ou la clé des applis LibreHU 2026 `a6953f51…7c42afc4` des applis créées depuis le 30/11/2026), celui d'une autre appli la clé que donne le champ `cert` du catalogue (KernelSU Next : `79e59011…821bf7`, la
   clé que son noyau accepte pour le gestionnaire, `KSU_NEXT_MANAGER_HASH` dans `kernel/Kbuild` de KernelSU-Next ;
   sans ce champ, seule la vérification d'Android s'applique). Une autre clé : APK supprimé, pas
   installé.
