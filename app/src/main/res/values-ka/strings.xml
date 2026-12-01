@@ -342,4 +342,6 @@
     <string name="info_others">სხვა პროექტების კოდი, რესურსები და მონაცემები</string>
     <string name="info_others_hint">შეეხეთ ერთ-ერთს მისი ლიცენზიის წასაკითხად.</string>
     <string name="info_close">დახურვა</string>
+    <string name="system_persistent">Android არასოდეს ანახლებს მუდმივ სისტემურ აპს ჩვეულებრივი გზით (LibreHU-service LineageOS ROM-ებში): დააინსტალირეთ ახალი ვერსია /system-ში ქვემოთ.</string>
+    <string name="system_persistent_no_root">Android არასოდეს ანახლებს მუდმივ სისტემურ აპს ჩვეულებრივი გზით: /system-ში დასაინსტალირებლად საჭიროა root, ან ROM-ის შემდეგი ვერსია.</string>
 </resources>

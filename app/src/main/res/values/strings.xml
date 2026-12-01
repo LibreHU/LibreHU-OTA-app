@@ -341,4 +341,6 @@
     <string name="info_others">Code, resources and data of other projects</string>
     <string name="info_others_hint">Tap one to read its licence.</string>
     <string name="info_close">Close</string>
+    <string name="system_persistent">Android never updates a persistent system app in the normal way (LibreHU-service in the LineageOS ROMs): install the new version into /system below.</string>
+    <string name="system_persistent_no_root">Android never updates a persistent system app in the normal way: it needs root to go into /system, or the next ROM build.</string>
 </resources>

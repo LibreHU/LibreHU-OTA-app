@@ -144,6 +144,7 @@ private fun SystemDialog(
         title = { Text(stringResource(R.string.system_title, s.app.name)) },
         text = {
             Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (t.persistent) Text(stringResource(R.string.system_persistent), color = WarningColor)
                 plan.readOnly?.let {
                     Text(
                         if (it == SystemInstall.WRITE_PROTECTED) {

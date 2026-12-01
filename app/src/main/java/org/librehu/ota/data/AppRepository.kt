@@ -95,10 +95,14 @@ sealed class Task {
         val apk: File,
     ) : Task()
 
-    /** APK downloaded for /system: the user picks priv-app or app ([plan] says which fits). */
+    /**
+     * APK downloaded for /system: the user picks priv-app or app ([plan] says which fits). [persistent]: asked because
+     * the installed app is a persistent system app, which Android never updates in /data.
+     */
     data class SystemChoice(
         val apk: File,
         val plan: SystemInstall.Plan,
+        val persistent: Boolean = false,
     ) : Task()
 
     data object RebootNeeded : Task()
@@ -284,6 +288,13 @@ class AppRepository private constructor(
                         // Running from /system or /data already (module / TWRP ones are compiled by LibreHU-service
                         // at the next start): its native code now
                         if (s.compile) Installer.compileNow(pkg)
+                        return@withLock
+                    }
+                    // A persistent system app (LibreHU-service in the LineageOS ROMs): PackageManager refuses any update
+                    // ("Persistent apps are not updateable", Android 9 to 11 at least, LibreHU-OTA-app#1); /system instead.
+                    if (isPersistentSystemApp(pkg)) {
+                        record(pkg, false, "persistent")
+                        choose(pkg, apk, persistent = true)
                         return@withLock
                     }
                     val result = withContext(Dispatchers.IO) { Installer.install(context, apk, pkg, s.method, s.compile) }
@@ -675,13 +686,21 @@ class AppRepository private constructor(
     private suspend fun choose(
         pkg: String,
         apk: File,
+        persistent: Boolean = false,
     ) {
         setTask(pkg, Task.Installing)
         if (!Root.isAvailable()) {
-            setTask(pkg, Task.Failed("root"))
+            setTask(pkg, Task.Failed(if (persistent) context.getString(org.librehu.ota.R.string.system_persistent_no_root) else "root"))
             return
         }
-        setTask(pkg, Task.SystemChoice(apk, withContext(Dispatchers.IO) { SystemInstall.plan(context, apk, pkg) }))
+        setTask(pkg, Task.SystemChoice(apk, withContext(Dispatchers.IO) { SystemInstall.plan(context, apk, pkg) }, persistent))
+    }
+
+    /** Installed in a system partition with android:persistent: only a new /system copy updates it. */
+    private fun isPersistentSystemApp(pkg: String): Boolean {
+        val flags = runCatching { context.packageManager.getApplicationInfo(pkg, 0).flags }.getOrNull() ?: return false
+        return flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0 &&
+            flags and android.content.pm.ApplicationInfo.FLAG_PERSISTENT != 0
     }
 
     /** APK of [release] in the cache, checked to be [pkg]; null (and [Task.Failed]) when it went wrong. */

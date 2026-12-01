@@ -342,4 +342,6 @@
     <string name="info_others">Diğer projelerin kodu, kaynakları ve verileri</string>
     <string name="info_others_hint">Lisansını okumak için birine dokunun.</string>
     <string name="info_close">Kapat</string>
+    <string name="system_persistent">Android kalıcı bir sistem uygulamasını hiçbir zaman normal yoldan güncellemez (LineageOS ROM\'larındaki LibreHU-service): yeni sürümü aşağıdan /system içine kurun.</string>
+    <string name="system_persistent_no_root">Android kalıcı bir sistem uygulamasını hiçbir zaman normal yoldan güncellemez: /system içine kurmak için root gerekir ya da bir sonraki ROM sürümü.</string>
 </resources>

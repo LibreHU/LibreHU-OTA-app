@@ -346,4 +346,6 @@
     <string name="info_others">Kód, zdroje a data jiných projektů</string>
     <string name="info_others_hint">Klepnutím zobrazíte licenci.</string>
     <string name="info_close">Zavřít</string>
+    <string name="system_persistent">Android nikdy neaktualizuje trvalou systémovou aplikaci běžným způsobem (LibreHU-service v ROM LineageOS): nainstalujte novou verzi do /system níže.</string>
+    <string name="system_persistent_no_root">Android nikdy neaktualizuje trvalou systémovou aplikaci běžným způsobem: instalace do /system vyžaduje root, jinak další sestavení ROM.</string>
 </resources>

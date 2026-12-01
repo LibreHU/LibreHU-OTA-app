@@ -346,4 +346,6 @@
     <string name="info_others">Код, ресурсы и данные других проектов</string>
     <string name="info_others_hint">Нажмите, чтобы прочитать лицензию.</string>
     <string name="info_close">Закрыть</string>
+    <string name="system_persistent">Android никогда не обновляет постоянное системное приложение обычным способом (LibreHU-service в ROM LineageOS): установите новую версию в /system ниже.</string>
+    <string name="system_persistent_no_root">Android никогда не обновляет постоянное системное приложение обычным способом: для установки в /system нужен root, иначе — следующая сборка ROM.</string>
 </resources>

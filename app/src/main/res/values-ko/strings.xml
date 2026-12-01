@@ -340,4 +340,6 @@
     <string name="info_others">다른 프로젝트의 코드, 리소스 및 데이터</string>
     <string name="info_others_hint">항목을 누르면 라이선스를 볼 수 있습니다.</string>
     <string name="info_close">닫기</string>
+    <string name="system_persistent">Android는 상주형 시스템 앱을 일반적인 방법으로 업데이트하지 않습니다(LineageOS ROM의 LibreHU-service). 아래에서 새 버전을 /system에 설치하세요.</string>
+    <string name="system_persistent_no_root">Android는 상주형 시스템 앱을 일반적인 방법으로 업데이트하지 않습니다. /system에 설치하려면 루트가 필요하며, 아니면 다음 ROM 빌드를 기다리세요.</string>
 </resources>

@@ -340,4 +340,6 @@
     <string name="info_others">Kode, sumber daya, dan data proyek lain</string>
     <string name="info_others_hint">Ketuk salah satu untuk membaca lisensinya.</string>
     <string name="info_close">Tutup</string>
+    <string name="system_persistent">Android tidak pernah memperbarui aplikasi sistem persisten dengan cara biasa (LibreHU-service di ROM LineageOS): pasang versi baru ke /system di bawah.</string>
+    <string name="system_persistent_no_root">Android tidak pernah memperbarui aplikasi sistem persisten dengan cara biasa: perlu root untuk memasangnya ke /system, atau build ROM berikutnya.</string>
 </resources>

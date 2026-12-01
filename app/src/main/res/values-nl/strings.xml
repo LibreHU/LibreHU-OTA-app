@@ -342,4 +342,6 @@
     <string name="info_others">Code, bronnen en gegevens van andere projecten</string>
     <string name="info_others_hint">Tik er een aan om de licentie te lezen.</string>
     <string name="info_close">Sluiten</string>
+    <string name="system_persistent">Android werkt een persistente systeem-app nooit op de gewone manier bij (LibreHU-service in de LineageOS-ROM\'s): installeer de nieuwe versie hieronder in /system.</string>
+    <string name="system_persistent_no_root">Android werkt een persistente systeem-app nooit op de gewone manier bij: installeren in /system vraagt root, anders de volgende ROM-build.</string>
 </resources>

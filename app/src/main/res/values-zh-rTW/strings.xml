@@ -340,4 +340,6 @@
     <string name="info_others">其他專案的程式碼、資源和資料</string>
     <string name="info_others_hint">點按一項查看其授權。</string>
     <string name="info_close">關閉</string>
+    <string name="system_persistent">Android 從不以一般方式更新常駐系統應用程式（LineageOS ROM 中的 LibreHU-service）：請在下方將新版本安裝到 /system。</string>
+    <string name="system_persistent_no_root">Android 從不以一般方式更新常駐系統應用程式：安裝到 /system 需要 root，或等待下一個 ROM 版本。</string>
 </resources>

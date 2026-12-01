@@ -342,4 +342,6 @@
     <string name="info_others">Código, recursos e dados de outros projetos</string>
     <string name="info_others_hint">Toque em um para ler a licença.</string>
     <string name="info_close">Fechar</string>
+    <string name="system_persistent">O Android nunca atualiza do jeito normal um app de sistema persistente (o LibreHU-service nas ROMs LineageOS): instale a nova versão em /system abaixo.</string>
+    <string name="system_persistent_no_root">O Android nunca atualiza do jeito normal um app de sistema persistente: é preciso root para instalá-lo em /system, ou a próxima build da ROM.</string>
 </resources>

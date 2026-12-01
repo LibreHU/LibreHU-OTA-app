@@ -344,4 +344,6 @@
     <string name="info_others">Cod, resurse și date din alte proiecte</string>
     <string name="info_others_hint">Atinge unul pentru a-i citi licența.</string>
     <string name="info_close">Închide</string>
+    <string name="system_persistent">Android nu actualizează niciodată în mod obișnuit o aplicație de sistem persistentă (LibreHU-service în ROM-urile LineageOS): instalează noua versiune în /system mai jos.</string>
+    <string name="system_persistent_no_root">Android nu actualizează niciodată în mod obișnuit o aplicație de sistem persistentă: e nevoie de root pentru instalarea în /system, sau de următoarea versiune a ROM-ului.</string>
 </resources>

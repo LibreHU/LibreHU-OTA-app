@@ -340,4 +340,6 @@
     <string name="info_others">โค้ด ทรัพยากร และข้อมูลจากโครงการอื่น</string>
     <string name="info_others_hint">แตะรายการเพื่ออ่านสัญญาอนุญาต</string>
     <string name="info_close">ปิด</string>
+    <string name="system_persistent">Android จะไม่อัปเดตแอประบบแบบถาวรด้วยวิธีปกติ (LibreHU-service ใน ROM LineageOS): ติดตั้งเวอร์ชันใหม่ลงใน /system ด้านล่าง</string>
+    <string name="system_persistent_no_root">Android จะไม่อัปเดตแอประบบแบบถาวรด้วยวิธีปกติ: ต้องใช้รูทเพื่อติดตั้งลงใน /system หรือรอ ROM รุ่นถัดไป</string>
 </resources>

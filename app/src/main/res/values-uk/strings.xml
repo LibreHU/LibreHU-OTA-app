@@ -346,4 +346,6 @@
     <string name="info_others">Код, ресурси й дані інших проєктів</string>
     <string name="info_others_hint">Торкніться, щоб прочитати ліцензію.</string>
     <string name="info_close">Закрити</string>
+    <string name="system_persistent">Android ніколи не оновлює постійний системний застосунок звичайним способом (LibreHU-service у ROM LineageOS): встановіть нову версію в /system нижче.</string>
+    <string name="system_persistent_no_root">Android ніколи не оновлює постійний системний застосунок звичайним способом: для встановлення в /system потрібен root, інакше — наступна збірка ROM.</string>
 </resources>

@@ -342,4 +342,6 @@
     <string name="info_others">दूसरी परियोजनाओं का कोड, संसाधन और डेटा</string>
     <string name="info_others_hint">लाइसेंस पढ़ने के लिए किसी एक पर टैप करें।</string>
     <string name="info_close">बंद करें</string>
+    <string name="system_persistent">Android किसी स्थायी सिस्टम ऐप को कभी सामान्य तरीके से अपडेट नहीं करता (LineageOS ROM में LibreHU-service): नीचे नया संस्करण /system में इंस्टॉल करें।</string>
+    <string name="system_persistent_no_root">Android किसी स्थायी सिस्टम ऐप को कभी सामान्य तरीके से अपडेट नहीं करता: /system में इंस्टॉल करने के लिए रूट चाहिए, या अगला ROM बिल्ड।</string>
 </resources>

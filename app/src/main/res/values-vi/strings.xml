@@ -340,4 +340,6 @@
     <string name="info_others">Mã, tài nguyên và dữ liệu của các dự án khác</string>
     <string name="info_others_hint">Chạm vào một mục để đọc giấy phép.</string>
     <string name="info_close">Đóng</string>
+    <string name="system_persistent">Android không bao giờ cập nhật ứng dụng hệ thống thường trú theo cách thông thường (LibreHU-service trong ROM LineageOS): hãy cài phiên bản mới vào /system bên dưới.</string>
+    <string name="system_persistent_no_root">Android không bao giờ cập nhật ứng dụng hệ thống thường trú theo cách thông thường: cần root để cài vào /system, hoặc chờ bản ROM tiếp theo.</string>
 </resources>

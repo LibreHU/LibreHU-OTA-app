@@ -101,6 +101,12 @@ installation (`install/`) n'ont pas changé.
   ```
   adb shell pm grant org.librehu.ota android.permission.READ_LOGS
   ```
+- **Appli système persistante** (01/12/2026, LibreHU-OTA-app#1) : Android refuse toute mise à jour d'une appli
+  système `android:persistent` (« Persistent apps are not updateable », PackageManager d'Android 9 à 11 au moins),
+  comme LibreHU-service dans les ROM LineageOS. Pour une telle appli, LibreHU Apps n'essaie plus l'installation
+  normale vouée à l'échec : après le téléchargement, il ouvre directement le choix « Installer dans /system » (module
+  root ou TWRP), avec une phrase d'explication ; sans root, un message dit qu'il faut le root ou la prochaine build de
+  la ROM.
 - **Installer dans /system** (root) : l'APK devient une appli système, dans `/system/priv-app/<paquet>` ou
   `/system/app/<paquet>`. LibreHU Apps présélectionne **priv-app** quand l'APK demande des permissions privilégiées
   (seules accordées depuis priv-app) ou qu'il y est déjà, `/system/app` sinon. En priv-app, ces permissions sont
