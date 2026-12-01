@@ -83,7 +83,7 @@ installation (`install/`) n'ont pas changé.
   ligne (gardée hors ligne), et suit alors le même chemin que depuis la liste (TWRP, ou écrit sur sa partition avec
   sauvegarde). Un fichier inconnu est refusé (le flash d'un zip choisi à la main reste dans Zips › Fichiers de
   configuration).
-- **Signature** : toutes les applis LibreHU sont signées avec la même clé (`keystore/librehu.jks`), une mise à jour
+- **Signature** : toutes les applis LibreHU sont signées avec la même clé (clé des applis LibreHU 2026, par la CI), une mise à jour
   s'installe donc par-dessus la précédente en gardant ses données. Les APK des anciens builds avaient chacun une clé
   aléatoire : la première installation par LibreHU Apps propose de **désinstaller puis installer** (réglages perdus),
   ou, pour une appli installée dans `/system` (privilégiée), de **la remplacer dans /system** en root (données

@@ -31,23 +31,13 @@ android {
         versionCode = git("rev-list", "--count", "HEAD")?.toIntOrNull() ?: 1
         versionName = (git("describe", "--tags", "--always", "--dirty", "--exclude", "latest-*", "--exclude", "build-*", "--exclude", "screenshots") ?: "dev") + "-" + branchName()
     }
-    // One signing key for every LibreHU app, so that updates (LibreHU OTA) install over each other: LIBREHU_KEYSTORE*
-    // from the CI secrets when set, else keystore/librehu.jks of the repository.
-    signingConfigs {
-        create("librehu") {
-            storeFile = System.getenv("LIBREHU_KEYSTORE")?.let { file(it) } ?: rootProject.file("keystore/librehu.jks")
-            storePassword = System.getenv("LIBREHU_KEYSTORE_PASSWORD") ?: "librehu"
-            keyAlias = System.getenv("LIBREHU_KEY_ALIAS") ?: "librehu"
-            keyPassword = System.getenv("LIBREHU_KEY_PASSWORD") ?: "librehu"
-        }
-    }
+    // No signing key here: the CI signs the release APK with the LibreHU apps key 2026
+    // (tools/ci/sign_apps_key_2026.sh, APK Signature Scheme v3). Debug builds use the Android debug key.
 
     buildTypes {
-        getByName("debug") { signingConfig = signingConfigs.getByName("librehu") }
         // What the CI publishes: not debuggable, so that ART compiles it fully, and optimised by R8 (code and
         // resources shrunk, without renaming: proguard-rules.pro).
         getByName("release") {
-            signingConfig = signingConfigs.getByName("librehu")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
