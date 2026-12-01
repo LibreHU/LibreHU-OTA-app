@@ -10,10 +10,16 @@
 #
 # - An app installed with the first key updates to the rotated APK and keeps its data (lineage: installed data of
 #   the first key trusted).
-# - The first key keeps no other capability: no rollback (an APK signed with it alone can no longer update a rotated
-#   app), no signature permission of a rotated app, no shared uid, no account authentication. It is public: once the
-#   apps are rotated it gives nothing any more. Every LibreHU app gives these same capabilities (a different set for
-#   the same signer in two apps hits a platform bug, apksigner rotate --help).
+# - No rollback: an APK signed with the first key alone (public key) can no longer update a rotated app
+#   (PackageManagerService: "New package has a different signature").
+# - The first key keeps its other capabilities (apksigner defaults): installed data, permission, shared uid, auth.
+#   The permission one is required on Android 9: an update that declares a permission already owned (by itself or by
+#   another LibreHU app) is refused with INSTALL_FAILED_DUPLICATE_PERMISSION unless the old certificate has it
+#   (PackageManagerService, pie-release, "attempting to redeclare permission"), and it keeps the signature
+#   permissions working between rotated apps and apps still on the first key, whatever the update order. It can be
+#   dropped later, once every unit runs rotated apps (same lineage with --set-permission false).
+#   Every LibreHU app gives these same capabilities (a different set for the same signer in two apps hits a platform
+#   bug, apksigner rotate --help).
 # - Rotation from API 28 (--rotation-min-sdk-version 28; the apksigner default, 33, would keep the first key on
 #   Android 9 to 12). Older platforms (phone apps) verify v1 / v2, signed with the first key.
 # - The result is checked: certificate seen by Android 9+ = 2026 key, lineage = first key then 2026 key.
@@ -44,8 +50,8 @@ OLD=(--ks "$OLD_KS" --ks-key-alias "$OLD_ALIAS" --ks-pass env:LIBREHU_OLD_KS_PAS
 NEW=(--ks "$T/new.p12" --ks-type PKCS12 --ks-key-alias librehu-apps --ks-pass env:LIBREHU_APPS_KEYSTORE_PASSWORD)
 
 "$AS" rotate --out "$T/lineage" \
-	--old-signer "${OLD[@]}" --set-installed-data true --set-shared-uid false --set-permission false \
-	--set-rollback false --set-auth false \
+	--old-signer "${OLD[@]}" --set-installed-data true --set-shared-uid true --set-permission true \
+	--set-rollback false --set-auth true \
 	--new-signer "${NEW[@]}"
 
 # SHA-256 digests printed by apksigner for one view (lines "...certificate SHA-256 digest: <hex>")
