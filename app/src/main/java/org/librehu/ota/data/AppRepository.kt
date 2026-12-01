@@ -481,13 +481,23 @@ class AppRepository private constructor(
         scope.launch { Root.run("svc power reboot || reboot") }
     }
 
-    /** Every available update, except the ignored apps; LibreHU Apps itself last. */
+    /**
+     * Every available update, except the ignored apps; LibreHU-service then LibreHU Apps itself last. The service checks
+     * the signature of the LibreHU apps that call it (Signers.kt of LibreHU-service): during the move of the LibreHU
+     * apps to the apps key 2026 (APK key rotation), a service updated first would refuse until their own update the
+     * apps outside org.librehu.* still on the first key; updated last, it finds them already rotated.
+     */
     fun updateAll() {
         val ignored = OtaSettingsStore.value(context).ignored
         _apps.value
             .filter { it.updateAvailable && it.app.packageName !in ignored }
-            .sortedBy { it.app.packageName == context.packageName }
-            .forEach { install(it.app.packageName) }
+            .sortedBy {
+                when (it.app.packageName) {
+                    context.packageName -> 2
+                    org.librehu.ota.install.AppCompiler.SERVICE -> 1
+                    else -> 0
+                }
+            }.forEach { install(it.app.packageName) }
     }
 
     fun setIgnored(
