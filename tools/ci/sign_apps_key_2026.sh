@@ -4,7 +4,7 @@
 #
 # Signs LibreHU APKs with the LibreHU apps key 2026 by APK key rotation (APK Signature Scheme v3, Android 9 and later):
 # the first LibreHU key (keystore/librehu.jks, public, SHA-256 91a1e7a1...) hands over to the 2026 key (private,
-# alias librehu-apps, SHA-256 d0e09f48...; secrets LIBREHU_APPS_KEYSTORE_B64 + LIBREHU_APPS_KEYSTORE_PASSWORD).
+# alias librehu-apps, SHA-256 a6953f51...; secrets LIBREHU_APPS_KEYSTORE_B64 + LIBREHU_APPS_KEYSTORE_PASSWORD).
 #
 #   tools/ci/sign_apps_key_2026.sh <apk>...      (each APK is signed again in place)
 #
@@ -27,7 +27,7 @@
 set -euo pipefail
 
 OLD_SHA256=91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc
-NEW_SHA256=${LIBREHU_APPS_KEY_SHA256:-d0e09f48fdf375c36df5d82185b299a1d0bdf4f758e0b2cb21352837cf6de640}
+NEW_SHA256=${LIBREHU_APPS_KEY_SHA256:-a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4}
 
 [ $# -ge 1 ] || { echo "usage: $0 <apk>..." >&2; exit 2; }
 if [ -z "${LIBREHU_APPS_KEYSTORE_B64:-}" ] || [ -z "${LIBREHU_APPS_KEYSTORE_PASSWORD:-}" ]; then
