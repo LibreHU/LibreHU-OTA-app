@@ -35,6 +35,9 @@ if [ -z "${LIBREHU_APPS_KEYSTORE_B64:-}" ] || [ -z "${LIBREHU_APPS_KEYSTORE_PASS
 	exit 0
 fi
 
+# Secrets pasted with a new line or a CRLF (PowerShell pipe) still work: no blank or line break in either value.
+export LIBREHU_APPS_KEYSTORE_PASSWORD="$(printf '%s' "$LIBREHU_APPS_KEYSTORE_PASSWORD" | tr -d '\r\n')"
+
 OLD_KS=${LIBREHU_OLD_KEYSTORE:-keystore/librehu.jks}
 OLD_ALIAS=${LIBREHU_OLD_KEY_ALIAS:-librehu}
 export LIBREHU_OLD_KS_PASS=${LIBREHU_OLD_KEYSTORE_PASSWORD:-librehu}
@@ -45,7 +48,7 @@ AS=$(ls "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n 1)
 
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
-base64 -d <<<"$LIBREHU_APPS_KEYSTORE_B64" > "$T/new.p12"
+tr -d ' \r\n' <<<"$LIBREHU_APPS_KEYSTORE_B64" | base64 -d > "$T/new.p12"
 OLD=(--ks "$OLD_KS" --ks-key-alias "$OLD_ALIAS" --ks-pass env:LIBREHU_OLD_KS_PASS)
 NEW=(--ks "$T/new.p12" --ks-type PKCS12 --ks-key-alias librehu-apps --ks-pass env:LIBREHU_APPS_KEYSTORE_PASSWORD)
 
