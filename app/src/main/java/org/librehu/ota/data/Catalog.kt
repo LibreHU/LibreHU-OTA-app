@@ -39,6 +39,11 @@ data class CatalogApp(
      * LibreHU repository needs the LibreHU key without it ([org.librehu.ota.install.Signatures]).
      */
     val cert: String = "",
+    /**
+     * Branch of the beta channel (`main-beta` for LibreHU-service), empty when the app has none. Same package: the
+     * beta replaces the stable version once the user picks the channel ([OtaSettings.beta]).
+     */
+    val beta: String = "",
 ) {
     fun branchFor(edition: Edition): String = if (edition.branch in branches) edition.branch else branches.first()
 
@@ -55,6 +60,7 @@ data class CatalogApp(
                 tagged = o.optBoolean("tagged", false),
                 asset = o.optString("asset"),
                 cert = o.optString("cert"),
+                beta = o.optString("beta"),
             )
         }
 
@@ -145,7 +151,8 @@ object Catalog {
                                 .put("branches", JSONArray(a.branches))
                                 .put("tagged", a.tagged)
                                 .put("asset", a.asset)
-                                .put("cert", a.cert),
+                                .put("cert", a.cert)
+                                .put("beta", a.beta),
                         )
                     }
                 },

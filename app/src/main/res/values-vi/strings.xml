@@ -31,6 +31,8 @@
     <string name="uninstall_install">Gỡ rồi cài</string>
     <string name="replace_system">Thay trong /system</string>
     <string name="channel_updates">Cập nhật</string>
+    <string name="beta_channel">Kênh beta</string>
+    <string name="beta_channel_sub">Kênh beta: có tính năng mới sớm hơn, có thể có lỗi; thay thế bản ổn định (cùng ứng dụng, cùng dữ liệu). Quay lại bản ổn định: bỏ chọn, rồi Phiên bản › một bản ổn định.</string>
     <plurals name="updates_title">
         <item quantity="other">Có %1$d bản cập nhật</item>
     </plurals>

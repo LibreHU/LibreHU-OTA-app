@@ -31,6 +31,8 @@
     <string name="uninstall_install">ถอนการติดตั้งแล้วติดตั้ง</string>
     <string name="replace_system">แทนที่ใน /system</string>
     <string name="channel_updates">อัปเดต</string>
+    <string name="beta_channel">ช่องเบต้า</string>
+    <string name="beta_channel_sub">ช่องเบต้า: ได้ฟีเจอร์ใหม่ก่อน อาจมีบั๊ก และจะแทนที่เวอร์ชันเสถียร (แอปและข้อมูลเดิม) กลับไปเวอร์ชันเสถียร: ยกเลิกการเลือก แล้วไปที่ เวอร์ชัน › เวอร์ชันเสถียร</string>
     <plurals name="updates_title">
         <item quantity="other">มีอัปเดต %1$d รายการ</item>
     </plurals>

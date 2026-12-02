@@ -31,6 +31,8 @@
     <string name="uninstall_install">წაშლა და დაინსტალირება</string>
     <string name="replace_system">ჩანაცვლება /system-ში</string>
     <string name="channel_updates">განახლებები</string>
+    <string name="beta_channel">ბეტა არხი</string>
+    <string name="beta_channel_sub">ბეტა არხი: სიახლეები ადრე, შესაძლოა შეცდომებით; ცვლის სტაბილურ ვერსიას (იგივე აპი, იგივე მონაცემები). სტაბილურზე დასაბრუნებლად: მოხსენით მონიშვნა, შემდეგ ვერსიები › სტაბილური ვერსია.</string>
     <plurals name="updates_title">
         <item quantity="one">ხელმისაწვდომია %1$d განახლება</item>
         <item quantity="other">ხელმისაწვდომია %1$d განახლება</item>

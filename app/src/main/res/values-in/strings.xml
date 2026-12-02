@@ -31,6 +31,8 @@
     <string name="uninstall_install">Copot dan pasang</string>
     <string name="replace_system">Ganti di /system</string>
     <string name="channel_updates">Pembaruan</string>
+    <string name="beta_channel">Kanal beta</string>
+    <string name="beta_channel_sub">Kanal beta: fitur baru lebih dulu, mungkin ada bug; menggantikan versi stabil (aplikasi dan data sama). Kembali ke stabil: hapus centang, lalu Versi › versi stabil.</string>
     <plurals name="updates_title">
         <item quantity="other">%1$d pembaruan tersedia</item>
     </plurals>

@@ -30,6 +30,8 @@
     <string name="uninstall_install">Uninstall and install</string>
     <string name="replace_system">Replace in /system</string>
     <string name="channel_updates">Updates</string>
+    <string name="beta_channel">Beta channel</string>
+    <string name="beta_channel_sub">Beta channel: new features first, may have bugs; it replaces the stable version (same app, same data). Back to stable: untick, then Versions › a stable build.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d update available</item>
         <item quantity="other">%1$d updates available</item>

@@ -31,6 +31,8 @@
     <string name="uninstall_install">अनइंस्टॉल करके इंस्टॉल करें</string>
     <string name="replace_system">/system में बदलें</string>
     <string name="channel_updates">अपडेट</string>
+    <string name="beta_channel">बीटा चैनल</string>
+    <string name="beta_channel_sub">बीटा चैनल: नई सुविधाएँ पहले, बग हो सकते हैं; यह स्थिर संस्करण की जगह लेता है (वही ऐप, वही डेटा)। स्थिर पर लौटने के लिए: अचयनित करें, फिर संस्करण › कोई स्थिर संस्करण।</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d अपडेट उपलब्ध</item>
         <item quantity="other">%1$d अपडेट उपलब्ध</item>

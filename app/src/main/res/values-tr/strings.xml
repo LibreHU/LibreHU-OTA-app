@@ -31,6 +31,8 @@
     <string name="uninstall_install">Kaldır ve yükle</string>
     <string name="replace_system">/system içinde değiştir</string>
     <string name="channel_updates">Güncellemeler</string>
+    <string name="beta_channel">Beta kanalı</string>
+    <string name="beta_channel_sub">Beta kanalı: yenilikler önce gelir, hata içerebilir; kararlı sürümün yerini alır (aynı uygulama, aynı veriler). Kararlıya dönmek için: işareti kaldırın, sonra Sürümler › kararlı bir sürüm.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d güncelleme mevcut</item>
         <item quantity="other">%1$d güncelleme mevcut</item>

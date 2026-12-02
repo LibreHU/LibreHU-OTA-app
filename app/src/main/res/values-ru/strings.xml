@@ -31,6 +31,8 @@
     <string name="uninstall_install">Удалить и установить</string>
     <string name="replace_system">Заменить в /system</string>
     <string name="channel_updates">Обновления</string>
+    <string name="beta_channel">Бета-канал</string>
+    <string name="beta_channel_sub">Бета-канал: новинки раньше, возможны ошибки; заменяет стабильную версию (то же приложение, те же данные). Вернуться к стабильной: снимите отметку, затем Версии › стабильная версия.</string>
     <plurals name="updates_title">
         <item quantity="one">Доступно %1$d обновление</item>
         <item quantity="few">Доступно %1$d обновления</item>

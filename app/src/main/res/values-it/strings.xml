@@ -31,6 +31,8 @@
     <string name="uninstall_install">Disinstalla e installa</string>
     <string name="replace_system">Sostituisci in /system</string>
     <string name="channel_updates">Aggiornamenti</string>
+    <string name="beta_channel">Canale beta</string>
+    <string name="beta_channel_sub">Canale beta: novità in anticipo, possibili bug; sostituisce la versione stabile (stessa app, stessi dati). Tornare alla stabile: deseleziona, poi Versioni › una versione stabile.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d aggiornamento disponibile</item>
         <item quantity="other">%1$d aggiornamenti disponibili</item>

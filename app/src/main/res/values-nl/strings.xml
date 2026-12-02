@@ -31,6 +31,8 @@
     <string name="uninstall_install">Verwijderen en installeren</string>
     <string name="replace_system">Vervangen in /system</string>
     <string name="channel_updates">Updates</string>
+    <string name="beta_channel">Bètakanaal</string>
+    <string name="beta_channel_sub">Bètakanaal: nieuwe functies eerder, mogelijk met fouten; vervangt de stabiele versie (zelfde app, zelfde gegevens). Terug naar stabiel: vinkje weg, dan Versies › een stabiele versie.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d update beschikbaar</item>
         <item quantity="other">%1$d updates beschikbaar</item>

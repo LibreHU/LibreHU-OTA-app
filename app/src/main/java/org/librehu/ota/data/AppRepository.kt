@@ -192,6 +192,24 @@ class AppRepository private constructor(
 
     fun edition(): Edition = Edition.entries.firstOrNull { it.name == prefs.getString(PREF_EDITION, null) } ?: Edition.LIBREHU_SERVICE
 
+    /** Branch [app] is updated from: its beta branch when the user picked the beta channel for it, else the edition's. */
+    fun branchOf(
+        app: CatalogApp,
+        edition: Edition = edition(),
+    ): String = if (app.beta.isNotEmpty() && app.packageName in OtaSettingsStore.value(context).beta) app.beta else app.branchFor(edition)
+
+    /**
+     * Beta channel of [pkg] on or off, then a new check: the release shown becomes the beta (or stable) one. Back to
+     * stable, the stable build is usually older than the beta installed: Versions › that build (downgrade dialog).
+     */
+    fun setBeta(
+        pkg: String,
+        on: Boolean,
+    ) {
+        OtaSettingsStore.update(context) { it.copy(beta = if (on) it.beta + pkg else it.beta - pkg) }
+        check()
+    }
+
     fun setEdition(e: Edition) {
         prefs.edit().putString(PREF_EDITION, e.name).apply()
         editionState.value = e
@@ -225,7 +243,7 @@ class AppRepository private constructor(
                         .map { s ->
                             async {
                                 s.app.packageName to
-                                    runCatching { GitHub.release(s.app, s.app.branchFor(edition)) }
+                                    runCatching { GitHub.release(s.app, branchOf(s.app, edition)) }
                             }
                         }.awaitAll()
                         .toMap()
@@ -878,7 +896,7 @@ class AppRepository private constructor(
     /** Builds kept on GitHub for [pkg] and the current edition, newest first (one GitHub request). */
     suspend fun versions(pkg: String): List<Release> {
         val app = _apps.value.firstOrNull { it.app.packageName == pkg }?.app ?: return emptyList()
-        return withContext(Dispatchers.IO) { GitHub.builds(app, app.branchFor(edition())) }
+        return withContext(Dispatchers.IO) { GitHub.builds(app, branchOf(app)) }
     }
 
     /**

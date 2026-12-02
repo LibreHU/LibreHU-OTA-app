@@ -31,6 +31,8 @@
     <string name="uninstall_install">Dezinstalează și instalează</string>
     <string name="replace_system">Înlocuiește în /system</string>
     <string name="channel_updates">Actualizări</string>
+    <string name="beta_channel">Canal beta</string>
+    <string name="beta_channel_sub">Canal beta: noutăți mai devreme, pot exista erori; înlocuiește versiunea stabilă (aceeași aplicație, aceleași date). Revenire la stabilă: debifează, apoi Versiuni › o versiune stabilă.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d actualizare disponibilă</item>
         <item quantity="few">%1$d actualizări disponibile</item>

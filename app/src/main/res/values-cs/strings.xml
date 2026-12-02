@@ -31,6 +31,8 @@
     <string name="uninstall_install">Odinstalovat a nainstalovat</string>
     <string name="replace_system">Nahradit v /system</string>
     <string name="channel_updates">Aktualizace</string>
+    <string name="beta_channel">Beta kanál</string>
+    <string name="beta_channel_sub">Beta kanál: novinky dříve, možné chyby; nahrazuje stabilní verzi (stejná aplikace, stejná data). Návrat ke stabilní: zrušte výběr, pak Verze › stabilní verze.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d dostupná aktualizace</item>
         <item quantity="few">%1$d dostupné aktualizace</item>
