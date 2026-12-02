@@ -60,6 +60,12 @@ installation (`install/`) n'ont pas changé.
   `build-<branche>-<versionCode>`.
 - **Édition** : `LibreHU service` (branches `librehu-service`), `Jancar ivi-services` (branches `ivi`) ou `Android
   générique` (`main`) ; une appli publiée sur une seule branche ignore ce choix.
+- **Canal bêta** (par appli) : champ facultatif `"beta"` du catalogue, la branche de sa bêta (`"beta": "main-beta"`
+  pour LibreHU-service, « LibreHU Service Beta »). La fiche de l'appli montre alors **Canal bêta** : coché, l'appli suit
+  cette branche (version affichée, « Tout mettre à jour », Versions) au lieu de celle de l'édition. Même paquet : la
+  bêta remplace la version stable. Pour revenir : décocher, puis Versions › une version stable (souvent plus ancienne :
+  désinstaller d'abord, ou garder les données avec le root). Une 2e fiche au même paquet aurait proposé la bêta à tout
+  le monde comme mise à jour (versionCode plus grand) : d'où ce choix par appli.
 - **Installation** : en root (Magisk, KernelSU, KernelSU Next, APatch…) `pm install` silencieux ; sans root,
   l'installeur d'Android (autoriser « installer des applis inconnues » pour LibreHU Apps). Sur Android 10 et plus,
   une appli en arrière-plan ne peut plus ouvrir d'écran
