@@ -350,4 +350,15 @@
     <string name="info_close">Закрити</string>
     <string name="system_persistent">Android ніколи не оновлює постійний системний застосунок звичайним способом (LibreHU-service у ROM LineageOS): встановіть нову версію в /system нижче.</string>
     <string name="system_persistent_no_root">Android ніколи не оновлює постійний системний застосунок звичайним способом: для встановлення в /system потрібен root, інакше — наступна збірка ROM.</string>
+    <string name="cars_err_too_large">пакет завеликий (%1$d КБ)</string>
+    <string name="cars_err_damaged">завантаження пошкоджене (SHA-256 не збігається)</string>
+    <string name="cars_err_no_answer">LibreHU service не відповів: встановлено? оновлено?</string>
+    <string name="cars_err_refused">відхилено</string>
+    <string name="catalog_name_dialer">LibreHU Телефон</string>
+    <string name="catalog_name_btnremap">LibreHU Кнопки</string>
+    <string name="catalog_desc_service">MCU, звук, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">Діагностика MCU</string>
+    <string name="catalog_desc_helper">Діагностика й портування</string>
+    <string name="catalog_desc_dashcam">USB-камери, безперервний запис</string>
+    <string name="catalog_desc_kernelsu">Root для ядра LibreHU</string>
 </resources>

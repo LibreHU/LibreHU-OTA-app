@@ -346,4 +346,15 @@
     <string name="info_close">Sluiten</string>
     <string name="system_persistent">Android werkt een persistente systeem-app nooit op de gewone manier bij (LibreHU-service in de LineageOS-ROM\'s): installeer de nieuwe versie hieronder in /system.</string>
     <string name="system_persistent_no_root">Android werkt een persistente systeem-app nooit op de gewone manier bij: installeren in /system vraagt root, anders de volgende ROM-build.</string>
+    <string name="cars_err_too_large">pakket te groot (%1$d kB)</string>
+    <string name="cars_err_damaged">download beschadigd (SHA-256 wijkt af)</string>
+    <string name="cars_err_no_answer">LibreHU service antwoordde niet: geïnstalleerd? bijgewerkt?</string>
+    <string name="cars_err_refused">geweigerd</string>
+    <string name="catalog_name_dialer">LibreHU Telefoon</string>
+    <string name="catalog_name_btnremap">LibreHU Knoppen</string>
+    <string name="catalog_desc_service">MCU, audio, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">MCU-diagnose</string>
+    <string name="catalog_desc_helper">Diagnose en porten</string>
+    <string name="catalog_desc_dashcam">USB-camera\'s, continu opnemen</string>
+    <string name="catalog_desc_kernelsu">Root voor de LibreHU-kernel</string>
 </resources>

@@ -28,7 +28,7 @@
     },
     {
       "id": "dialer",
-      "name": "LibreHU Téléphone",
+      "name": "LibreHU Phone",
       "repo": "LibreHU/LibreHU-dialer-app",
       "package": "org.librehu.dialer",
       "description": "",
@@ -70,7 +70,7 @@
     },
     {
       "id": "btnremap",
-      "name": "LibreHU Touches",
+      "name": "LibreHU Buttons",
       "repo": "LibreHU/LibreHU-BtnRemap-app",
       "package": "org.librehu.btnremap",
       "description": "",
@@ -123,7 +123,7 @@
       "name": "MCU Toolkit",
       "repo": "LibreHU/MCU-tools-app",
       "package": "com.dokt.jacmcu",
-      "description": "Diagnostic MCU",
+      "description": "MCU diagnostics",
       "branches": [
         "main"
       ],
@@ -135,7 +135,7 @@
       "name": "LibreHU Helper",
       "repo": "LibreHU/LibreHU-helper-app",
       "package": "org.librehu.helper",
-      "description": "Diagnostic et portage",
+      "description": "Diagnostics and porting",
       "branches": [
         "main"
       ],
@@ -183,7 +183,7 @@
       "name": "KernelSU Next",
       "repo": "KernelSU-Next/KernelSU-Next",
       "package": "com.rifsxd.ksunext",
-      "description": "Root du noyau LibreHU",
+      "description": "Root for the LibreHU kernel",
       "branches": [
         "main"
       ],

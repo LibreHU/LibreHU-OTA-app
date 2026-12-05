@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
+import org.librehu.ota.R
 import org.json.JSONObject
 import java.security.MessageDigest
 import kotlin.coroutines.resume
@@ -136,13 +137,13 @@ object CarPacks {
             } catch (e: Exception) {
                 return e.message ?: e.javaClass.simpleName
             }
-        if (bytes.size > MAX_BYTES) return "pack too large (${bytes.size / 1024} kB)"
+        if (bytes.size > MAX_BYTES) return context.getString(R.string.cars_err_too_large, bytes.size / 1024)
         val sha = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
-        if (!sha.equals(p.sha256, ignoreCase = true)) return "download damaged (SHA-256 differs)"
+        if (!sha.equals(p.sha256, ignoreCase = true)) return context.getString(R.string.cars_err_damaged)
         val answer =
             ordered(context, Intent(ACTION_INSTALL).putExtra("pack", bytes).putExtra("sha256", p.sha256))
-                ?: return "LibreHU service did not answer (installed? up to date?)"
-        return if (answer.first == Activity.RESULT_OK) null else answer.second ?: "refused"
+                ?: return context.getString(R.string.cars_err_no_answer)
+        return if (answer.first == Activity.RESULT_OK) null else answer.second ?: context.getString(R.string.cars_err_refused)
     }
 
     /** Has LibreHU service remove the pack [id] (its profiles go; a chosen one falls back to its box type's generic profile). */

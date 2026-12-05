@@ -346,4 +346,15 @@
     <string name="info_close">დახურვა</string>
     <string name="system_persistent">Android არასოდეს ანახლებს მუდმივ სისტემურ აპს ჩვეულებრივი გზით (LibreHU-service LineageOS ROM-ებში): დააინსტალირეთ ახალი ვერსია /system-ში ქვემოთ.</string>
     <string name="system_persistent_no_root">Android არასოდეს ანახლებს მუდმივ სისტემურ აპს ჩვეულებრივი გზით: /system-ში დასაინსტალირებლად საჭიროა root, ან ROM-ის შემდეგი ვერსია.</string>
+    <string name="cars_err_too_large">პაკეტი ძალიან დიდია (%1$d kB)</string>
+    <string name="cars_err_damaged">ჩამოტვირთვა დაზიანებულია (SHA-256 განსხვავდება)</string>
+    <string name="cars_err_no_answer">LibreHU service-მა არ უპასუხა: დაინსტალირებულია? განახლებულია?</string>
+    <string name="cars_err_refused">უარყოფილია</string>
+    <string name="catalog_name_dialer">LibreHU ტელეფონი</string>
+    <string name="catalog_name_btnremap">LibreHU ღილაკები</string>
+    <string name="catalog_desc_service">MCU, აუდიო, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">MCU-ს დიაგნოსტიკა</string>
+    <string name="catalog_desc_helper">დიაგნოსტიკა და პორტირება</string>
+    <string name="catalog_desc_dashcam">USB კამერები, უწყვეტი ჩაწერა</string>
+    <string name="catalog_desc_kernelsu">Root LibreHU-ის ბირთვისთვის</string>
 </resources>

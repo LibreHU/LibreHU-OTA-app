@@ -348,4 +348,15 @@
     <string name="info_close">Închide</string>
     <string name="system_persistent">Android nu actualizează niciodată în mod obișnuit o aplicație de sistem persistentă (LibreHU-service în ROM-urile LineageOS): instalează noua versiune în /system mai jos.</string>
     <string name="system_persistent_no_root">Android nu actualizează niciodată în mod obișnuit o aplicație de sistem persistentă: e nevoie de root pentru instalarea în /system, sau de următoarea versiune a ROM-ului.</string>
+    <string name="cars_err_too_large">pachet prea mare (%1$d kB)</string>
+    <string name="cars_err_damaged">descărcare deteriorată (SHA-256 diferit)</string>
+    <string name="cars_err_no_answer">LibreHU service nu a răspuns: instalat? actualizat?</string>
+    <string name="cars_err_refused">refuzat</string>
+    <string name="catalog_name_dialer">LibreHU Telefon</string>
+    <string name="catalog_name_btnremap">LibreHU Butoane</string>
+    <string name="catalog_desc_service">MCU, audio, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">Diagnoză MCU</string>
+    <string name="catalog_desc_helper">Diagnoză și portare</string>
+    <string name="catalog_desc_dashcam">Camere USB, înregistrare continuă</string>
+    <string name="catalog_desc_kernelsu">Root pentru kernelul LibreHU</string>
 </resources>

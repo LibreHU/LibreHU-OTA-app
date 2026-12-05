@@ -94,10 +94,10 @@ object Catalog {
         listOf(
             CatalogApp("service", "LibreHU service", "LibreHU/LibreHU-service", "org.librehu.service", "MCU, audio, Bluetooth, OBD"),
             CatalogApp("launcher", "LibreHU Launcher", "LibreHU/LibreHU-Launcher-App", "org.librehu.launcher", branches = ALL),
-            CatalogApp("dialer", "LibreHU Téléphone", "LibreHU/LibreHU-dialer-app", "org.librehu.dialer", branches = ALL),
+            CatalogApp("dialer", "LibreHU Phone", "LibreHU/LibreHU-dialer-app", "org.librehu.dialer", branches = ALL),
             CatalogApp("fm", "LibreHU FM", "LibreHU/LibreHU-FM-app", "org.librehu.fm", branches = ALL),
             CatalogApp("widgets", "LibreHU Widgets", "LibreHU/LibreHU-widget-app", "org.librehu.widgets", branches = ALL),
-            CatalogApp("btnremap", "LibreHU Touches", "LibreHU/LibreHU-BtnRemap-app", "org.librehu.btnremap", branches = ALL),
+            CatalogApp("btnremap", "LibreHU Buttons", "LibreHU/LibreHU-BtnRemap-app", "org.librehu.btnremap", branches = ALL),
             CatalogApp("easysource", "LibreHU EasySource", "LibreHU/LibreHU-EasySource-app", "org.librehu.easysource"),
             CatalogApp("disc", "LibreHU Disc", "LibreHU/LibreHU-disc-app", "org.librehu.disc", "CD / DVD USB"),
             CatalogApp(
@@ -107,8 +107,8 @@ object Catalog {
                 "com.llsl.viper4android",
                 branches = listOf("librehu-service"),
             ),
-            CatalogApp("mcutools", "MCU Toolkit", "LibreHU/MCU-tools-app", "com.dokt.jacmcu", "Diagnostic MCU"),
-            CatalogApp("helper", "LibreHU Helper", "LibreHU/LibreHU-helper-app", "org.librehu.helper", "Diagnostic et portage"),
+            CatalogApp("mcutools", "MCU Toolkit", "LibreHU/MCU-tools-app", "com.dokt.jacmcu", "MCU diagnostics"),
+            CatalogApp("helper", "LibreHU Helper", "LibreHU/LibreHU-helper-app", "org.librehu.helper", "Diagnostics and porting"),
             CatalogApp(
                 "headunit",
                 "Android Auto (Open Headunit LibreHU)",
@@ -127,7 +127,7 @@ object Catalog {
                 "KernelSU Next",
                 "KernelSU-Next/KernelSU-Next",
                 "com.rifsxd.ksunext",
-                "Root du noyau LibreHU",
+                "Root for the LibreHU kernel",
                 tagged = true,
                 asset = KSU_NEXT_APK,
                 cert = KSU_NEXT_CERT,

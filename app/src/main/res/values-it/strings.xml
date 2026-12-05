@@ -346,4 +346,15 @@
     <string name="info_close">Chiudi</string>
     <string name="system_persistent">Android non aggiorna mai nel modo normale un\'app di sistema persistente (LibreHU-service nelle ROM LineageOS): installa la nuova versione in /system qui sotto.</string>
     <string name="system_persistent_no_root">Android non aggiorna mai nel modo normale un\'app di sistema persistente: serve il root per installarla in /system, oppure la prossima build della ROM.</string>
+    <string name="cars_err_too_large">pacchetto troppo grande (%1$d kB)</string>
+    <string name="cars_err_damaged">download danneggiato (SHA-256 diverso)</string>
+    <string name="cars_err_no_answer">LibreHU service non ha risposto: installato? aggiornato?</string>
+    <string name="cars_err_refused">rifiutato</string>
+    <string name="catalog_name_dialer">LibreHU Telefono</string>
+    <string name="catalog_name_btnremap">LibreHU Tasti</string>
+    <string name="catalog_desc_service">MCU, audio, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">Diagnostica MCU</string>
+    <string name="catalog_desc_helper">Diagnostica e porting</string>
+    <string name="catalog_desc_dashcam">Telecamere USB, registrazione continua</string>
+    <string name="catalog_desc_kernelsu">Root per il kernel LibreHU</string>
 </resources>

@@ -234,7 +234,7 @@ class AppRepository private constructor(
                 _busy.value = true
                 _message.value = null
                 runCatching { GitHub.get(Catalog.REMOTE_URL) }
-                    .mapCatching { json -> CatalogApp.parse(json).also { prefs.edit().putString(PREF_CATALOG, json).apply() } }
+                    .mapCatching { json -> CatalogApp.parse(json).also { prefs.edit().putString(PREF_CATALOG, json).apply() }.localized(context) }
                     .onSuccess { catalog -> mergeCatalog(catalog) }
                 refreshInstalled()
                 val edition = edition()
@@ -1074,7 +1074,7 @@ class AppRepository private constructor(
         }.getOrDefault(emptyMap())
 
     private fun loadCatalog(): List<CatalogApp> =
-        prefs.getString(PREF_CATALOG, null)?.let { runCatching { CatalogApp.parse(it) }.getOrNull() } ?: Catalog.BUILT_IN
+        (prefs.getString(PREF_CATALOG, null)?.let { runCatching { CatalogApp.parse(it) }.getOrNull() } ?: Catalog.BUILT_IN).localized(context)
 
     companion object {
         private const val TAG = "LibreHU-OTA"

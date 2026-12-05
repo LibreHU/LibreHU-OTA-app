@@ -346,4 +346,15 @@
     <string name="info_close">बंद करें</string>
     <string name="system_persistent">Android किसी स्थायी सिस्टम ऐप को कभी सामान्य तरीके से अपडेट नहीं करता (LineageOS ROM में LibreHU-service): नीचे नया संस्करण /system में इंस्टॉल करें।</string>
     <string name="system_persistent_no_root">Android किसी स्थायी सिस्टम ऐप को कभी सामान्य तरीके से अपडेट नहीं करता: /system में इंस्टॉल करने के लिए रूट चाहिए, या अगला ROM बिल्ड।</string>
+    <string name="cars_err_too_large">पैक बहुत बड़ा है (%1$d kB)</string>
+    <string name="cars_err_damaged">डाउनलोड खराब है (SHA-256 अलग है)</string>
+    <string name="cars_err_no_answer">LibreHU service ने जवाब नहीं दिया: इंस्टॉल है? अपडेट है?</string>
+    <string name="cars_err_refused">अस्वीकार किया गया</string>
+    <string name="catalog_name_dialer">LibreHU फ़ोन</string>
+    <string name="catalog_name_btnremap">LibreHU बटन</string>
+    <string name="catalog_desc_service">MCU, ऑडियो, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">MCU निदान</string>
+    <string name="catalog_desc_helper">निदान और पोर्टिंग</string>
+    <string name="catalog_desc_dashcam">USB कैमरे, लगातार रिकॉर्डिंग</string>
+    <string name="catalog_desc_kernelsu">LibreHU कर्नेल के लिए रूट</string>
 </resources>

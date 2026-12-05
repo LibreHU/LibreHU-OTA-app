@@ -344,4 +344,15 @@
     <string name="info_close">Tutup</string>
     <string name="system_persistent">Android tidak pernah memperbarui aplikasi sistem persisten dengan cara biasa (LibreHU-service di ROM LineageOS): pasang versi baru ke /system di bawah.</string>
     <string name="system_persistent_no_root">Android tidak pernah memperbarui aplikasi sistem persisten dengan cara biasa: perlu root untuk memasangnya ke /system, atau build ROM berikutnya.</string>
+    <string name="cars_err_too_large">paket terlalu besar (%1$d kB)</string>
+    <string name="cars_err_damaged">unduhan rusak (SHA-256 berbeda)</string>
+    <string name="cars_err_no_answer">LibreHU service tidak menjawab: sudah terpasang? sudah terbaru?</string>
+    <string name="cars_err_refused">ditolak</string>
+    <string name="catalog_name_dialer">LibreHU Telepon</string>
+    <string name="catalog_name_btnremap">LibreHU Tombol</string>
+    <string name="catalog_desc_service">MCU, audio, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">Diagnostik MCU</string>
+    <string name="catalog_desc_helper">Diagnostik dan porting</string>
+    <string name="catalog_desc_dashcam">Kamera USB, perekaman terus-menerus</string>
+    <string name="catalog_desc_kernelsu">Root untuk kernel LibreHU</string>
 </resources>

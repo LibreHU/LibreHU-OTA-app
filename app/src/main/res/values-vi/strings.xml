@@ -344,4 +344,15 @@
     <string name="info_close">Đóng</string>
     <string name="system_persistent">Android không bao giờ cập nhật ứng dụng hệ thống thường trú theo cách thông thường (LibreHU-service trong ROM LineageOS): hãy cài phiên bản mới vào /system bên dưới.</string>
     <string name="system_persistent_no_root">Android không bao giờ cập nhật ứng dụng hệ thống thường trú theo cách thông thường: cần root để cài vào /system, hoặc chờ bản ROM tiếp theo.</string>
+    <string name="cars_err_too_large">gói quá lớn (%1$d kB)</string>
+    <string name="cars_err_damaged">tệp tải về bị hỏng (SHA-256 khác)</string>
+    <string name="cars_err_no_answer">LibreHU service không trả lời: đã cài chưa? đã cập nhật chưa?</string>
+    <string name="cars_err_refused">bị từ chối</string>
+    <string name="catalog_name_dialer">LibreHU Điện thoại</string>
+    <string name="catalog_name_btnremap">LibreHU Nút bấm</string>
+    <string name="catalog_desc_service">MCU, âm thanh, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">Chẩn đoán MCU</string>
+    <string name="catalog_desc_helper">Chẩn đoán và chuyển đổi</string>
+    <string name="catalog_desc_dashcam">Camera USB, ghi hình liên tục</string>
+    <string name="catalog_desc_kernelsu">Root cho nhân LibreHU</string>
 </resources>

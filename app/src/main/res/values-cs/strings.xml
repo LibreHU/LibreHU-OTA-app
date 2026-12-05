@@ -350,4 +350,15 @@
     <string name="info_close">Zavřít</string>
     <string name="system_persistent">Android nikdy neaktualizuje trvalou systémovou aplikaci běžným způsobem (LibreHU-service v ROM LineageOS): nainstalujte novou verzi do /system níže.</string>
     <string name="system_persistent_no_root">Android nikdy neaktualizuje trvalou systémovou aplikaci běžným způsobem: instalace do /system vyžaduje root, jinak další sestavení ROM.</string>
+    <string name="cars_err_too_large">balíček je příliš velký (%1$d kB)</string>
+    <string name="cars_err_damaged">stažený soubor je poškozený (jiný SHA-256)</string>
+    <string name="cars_err_no_answer">LibreHU service neodpověděla: je nainstalovaná? aktuální?</string>
+    <string name="cars_err_refused">odmítnuto</string>
+    <string name="catalog_name_dialer">LibreHU Telefon</string>
+    <string name="catalog_name_btnremap">LibreHU Tlačítka</string>
+    <string name="catalog_desc_service">MCU, zvuk, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">Diagnostika MCU</string>
+    <string name="catalog_desc_helper">Diagnostika a portování</string>
+    <string name="catalog_desc_dashcam">USB kamery, nepřetržitý záznam</string>
+    <string name="catalog_desc_kernelsu">Root pro jádro LibreHU</string>
 </resources>

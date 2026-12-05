@@ -344,4 +344,15 @@
     <string name="info_close">ปิด</string>
     <string name="system_persistent">Android จะไม่อัปเดตแอประบบแบบถาวรด้วยวิธีปกติ (LibreHU-service ใน ROM LineageOS): ติดตั้งเวอร์ชันใหม่ลงใน /system ด้านล่าง</string>
     <string name="system_persistent_no_root">Android จะไม่อัปเดตแอประบบแบบถาวรด้วยวิธีปกติ: ต้องใช้รูทเพื่อติดตั้งลงใน /system หรือรอ ROM รุ่นถัดไป</string>
+    <string name="cars_err_too_large">แพ็กใหญ่เกินไป (%1$d kB)</string>
+    <string name="cars_err_damaged">ไฟล์ที่ดาวน์โหลดเสียหาย (SHA-256 ไม่ตรงกัน)</string>
+    <string name="cars_err_no_answer">LibreHU service ไม่ตอบสนอง: ติดตั้งแล้วหรือยัง? เป็นเวอร์ชันล่าสุดหรือไม่?</string>
+    <string name="cars_err_refused">ถูกปฏิเสธ</string>
+    <string name="catalog_name_dialer">LibreHU โทรศัพท์</string>
+    <string name="catalog_name_btnremap">LibreHU ปุ่ม</string>
+    <string name="catalog_desc_service">MCU, เสียง, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">วินิจฉัย MCU</string>
+    <string name="catalog_desc_helper">วินิจฉัยและพอร์ต</string>
+    <string name="catalog_desc_dashcam">กล้อง USB, บันทึกต่อเนื่อง</string>
+    <string name="catalog_desc_kernelsu">รูทสำหรับเคอร์เนล LibreHU</string>
 </resources>

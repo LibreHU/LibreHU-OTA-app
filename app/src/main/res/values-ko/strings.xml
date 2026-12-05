@@ -344,4 +344,15 @@
     <string name="info_close">닫기</string>
     <string name="system_persistent">Android는 상주형 시스템 앱을 일반적인 방법으로 업데이트하지 않습니다(LineageOS ROM의 LibreHU-service). 아래에서 새 버전을 /system에 설치하세요.</string>
     <string name="system_persistent_no_root">Android는 상주형 시스템 앱을 일반적인 방법으로 업데이트하지 않습니다. /system에 설치하려면 루트가 필요하며, 아니면 다음 ROM 빌드를 기다리세요.</string>
+    <string name="cars_err_too_large">팩이 너무 큽니다(%1$d kB)</string>
+    <string name="cars_err_damaged">다운로드가 손상되었습니다(SHA-256 불일치)</string>
+    <string name="cars_err_no_answer">LibreHU service가 응답하지 않았습니다: 설치되어 있나요? 최신인가요?</string>
+    <string name="cars_err_refused">거부됨</string>
+    <string name="catalog_name_dialer">LibreHU 전화</string>
+    <string name="catalog_name_btnremap">LibreHU 버튼</string>
+    <string name="catalog_desc_service">MCU, 오디오, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">MCU 진단</string>
+    <string name="catalog_desc_helper">진단 및 포팅</string>
+    <string name="catalog_desc_dashcam">USB 카메라, 연속 녹화</string>
+    <string name="catalog_desc_kernelsu">LibreHU 커널용 루트</string>
 </resources>

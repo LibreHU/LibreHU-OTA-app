@@ -346,4 +346,15 @@
     <string name="info_close">Kapat</string>
     <string name="system_persistent">Android kalıcı bir sistem uygulamasını hiçbir zaman normal yoldan güncellemez (LineageOS ROM\'larındaki LibreHU-service): yeni sürümü aşağıdan /system içine kurun.</string>
     <string name="system_persistent_no_root">Android kalıcı bir sistem uygulamasını hiçbir zaman normal yoldan güncellemez: /system içine kurmak için root gerekir ya da bir sonraki ROM sürümü.</string>
+    <string name="cars_err_too_large">paket çok büyük (%1$d kB)</string>
+    <string name="cars_err_damaged">indirme bozuk (SHA-256 farklı)</string>
+    <string name="cars_err_no_answer">LibreHU service yanıt vermedi: kurulu mu? güncel mi?</string>
+    <string name="cars_err_refused">reddedildi</string>
+    <string name="catalog_name_dialer">LibreHU Telefon</string>
+    <string name="catalog_name_btnremap">LibreHU Tuşlar</string>
+    <string name="catalog_desc_service">MCU, ses, Bluetooth, OBD</string>
+    <string name="catalog_desc_mcutools">MCU tanılama</string>
+    <string name="catalog_desc_helper">Tanılama ve uyarlama</string>
+    <string name="catalog_desc_dashcam">USB kameralar, sürekli kayıt</string>
+    <string name="catalog_desc_kernelsu">LibreHU çekirdeği için root</string>
 </resources>

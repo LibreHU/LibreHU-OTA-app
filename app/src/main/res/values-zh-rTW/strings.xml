@@ -344,4 +344,15 @@
     <string name="info_close">關閉</string>
     <string name="system_persistent">Android 從不以一般方式更新常駐系統應用程式（LineageOS ROM 中的 LibreHU-service）：請在下方將新版本安裝到 /system。</string>
     <string name="system_persistent_no_root">Android 從不以一般方式更新常駐系統應用程式：安裝到 /system 需要 root，或等待下一個 ROM 版本。</string>
+    <string name="cars_err_too_large">設定包過大（%1$d kB）</string>
+    <string name="cars_err_damaged">下載已損壞（SHA-256 不一致）</string>
+    <string name="cars_err_no_answer">LibreHU service 沒有回應：是否已安裝？是否最新？</string>
+    <string name="cars_err_refused">已拒絕</string>
+    <string name="catalog_name_dialer">LibreHU 電話</string>
+    <string name="catalog_name_btnremap">LibreHU 按鍵</string>
+    <string name="catalog_desc_service">MCU、音訊、藍牙、OBD</string>
+    <string name="catalog_desc_mcutools">MCU 診斷</string>
+    <string name="catalog_desc_helper">診斷與移植</string>
+    <string name="catalog_desc_dashcam">USB 攝影機，連續錄影</string>
+    <string name="catalog_desc_kernelsu">LibreHU 核心的 Root</string>
 </resources>
