@@ -3,7 +3,8 @@
 
 For each app of catalog.json and each branch it publishes: the rolling release `latest-<branch>` has a readable
 release.txt with a versionCode, and the commit it was built from is the branch's last one (else the CI failed or
-is still running: LibreHU Apps shows the older build). For the apps with edition branches (librehu-service, ivi,
+is still running: LibreHU Apps shows the older build). Beta branches ("beta", "beta_branches") are checked too, and
+reported when they miss commits of their stable branch. For the apps with edition branches (librehu-service, ivi,
 main), also reports an edition branch that misses commits of main (a fix pushed on main only does not reach that
 edition until main is merged into it).
 
@@ -38,12 +39,21 @@ def heads(repo):
     return {ref[11:]: sha for sha, ref in (l.split("\t") for l in out.splitlines()) if ref.startswith("refs/heads/")}
 
 
-def behind_main(repo, branch):
-    """Number of commits of main missing from branch (shallow-free, through a bare clone)."""
+def behind_main(repo, branch, base="main"):
+    """Number of commits of base missing from branch (shallow-free, through a bare clone)."""
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(["git", "clone", "-q", "--bare", "--filter=blob:none", f"https://github.com/{repo}", d], check=True)
-        out = subprocess.run(["git", "-C", d, "rev-list", "--count", f"{branch}..main"], capture_output=True, text=True)
+        out = subprocess.run(["git", "-C", d, "rev-list", "--count", f"{branch}..{base}"], capture_output=True, text=True)
         return int(out.stdout.strip() or 0)
+
+
+def beta_of(app):
+    """Beta branches of an app: {stable branch: beta branch}, from "beta_branches" and "beta"."""
+    pairs = dict(app.get("beta_branches") or {})
+    if app.get("beta"):
+        for b in app.get("branches") or ["main"]:
+            pairs.setdefault(b, app["beta"])
+    return pairs
 
 
 def main():
@@ -52,7 +62,8 @@ def main():
     for a in apps:
         repo, branches = a["repo"], a.get("branches") or ["main"]
         h = heads(repo)
-        for b in branches:
+        betas = beta_of(a)
+        for b in list(branches) + sorted(set(betas.values())):
             kv, err = release_txt(repo, b)
             if kv is None or "versionCode" not in kv:
                 print(f"KO  {a['id']:10} {b:16} no release.txt / versionCode ({err or 'missing field'})")
@@ -69,6 +80,12 @@ def main():
                 n = behind_main(repo, b)
                 if n:
                     print(f"    {a['id']:10} {b:16} misses {n} commit(s) of main: merge main into it")
+                    problems += 1
+        for stable, beta in sorted(betas.items()):
+            if stable in h and beta in h and stable != beta:
+                n = behind_main(repo, beta, stable)
+                if n:
+                    print(f"    {a['id']:10} {beta:16} misses {n} commit(s) of {stable}: tools/apps-beta/sync_beta.sh (vault)")
                     problems += 1
     print("\nAll good." if problems == 0 else f"\n{problems} problem(s).")
 

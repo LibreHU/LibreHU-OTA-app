@@ -44,12 +44,33 @@ data class CatalogApp(
      * beta replaces the stable version once the user picks the channel ([OtaSettings.beta]).
      */
     val beta: String = "",
+    /**
+     * Beta branch of each edition branch (`librehu-service` to `librehu-service-beta`…), for apps published in several
+     * editions. Catalog key `beta_branches` (19/12/2026): older LibreHU Apps ignore it and only know [beta].
+     */
+    val betaBranches: Map<String, String> = emptyMap(),
 ) {
     fun branchFor(edition: Edition): String = if (edition.branch in branches) edition.branch else branches.first()
 
+    /** Beta branch for [edition]: the one of the edition's branch, else [beta]; empty when the app has no beta. */
+    fun betaFor(edition: Edition): String = betaBranches[branchFor(edition)] ?: beta
+
     companion object {
+        /** Branch names go into release URLs: anything else is dropped. */
+        private val BRANCH = Regex("[A-Za-z0-9][A-Za-z0-9._-]*")
+
+        private fun branchOrEmpty(s: String): String = if (BRANCH.matches(s)) s else ""
+
         fun fromJson(o: JSONObject): CatalogApp {
             val b = o.optJSONArray("branches")
+            val bb = o.optJSONObject("beta_branches")
+            val betaBranches =
+                buildMap {
+                    bb?.keys()?.forEach { k ->
+                        val v = bb.optString(k)
+                        if (BRANCH.matches(k) && BRANCH.matches(v)) put(k, v)
+                    }
+                }
             return CatalogApp(
                 id = o.getString("id"),
                 name = o.getString("name"),
@@ -60,7 +81,8 @@ data class CatalogApp(
                 tagged = o.optBoolean("tagged", false),
                 asset = o.optString("asset"),
                 cert = o.optString("cert"),
-                beta = o.optString("beta"),
+                beta = branchOrEmpty(o.optString("beta")),
+                betaBranches = betaBranches,
             )
         }
 
@@ -152,7 +174,8 @@ object Catalog {
                                 .put("tagged", a.tagged)
                                 .put("asset", a.asset)
                                 .put("cert", a.cert)
-                                .put("beta", a.beta),
+                                .put("beta", a.beta)
+                                .put("beta_branches", JSONObject(a.betaBranches as Map<*, *>)),
                         )
                     }
                 },

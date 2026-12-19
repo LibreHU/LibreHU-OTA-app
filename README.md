@@ -66,6 +66,11 @@ installation (`install/`) n'ont pas changé.
   bêta remplace la version stable. Pour revenir : décocher, puis Versions › une version stable (souvent plus ancienne :
   désinstaller d'abord, ou garder les données avec le root). Une 2e fiche au même paquet aurait proposé la bêta à tout
   le monde comme mise à jour (versionCode plus grand) : d'où ce choix par appli.
+  Applis à éditions (19/12/2026) : champ `"beta_branches"`, la branche bêta de chaque branche d'édition
+  (`{"librehu-service": "librehu-service-beta", "ivi": "ivi-beta", "main": "main-beta"}`) ; l'appli suit la bêta de
+  l'édition choisie (`CatalogApp.betaFor`). Les versions de LibreHU Apps d'avant ce champ l'ignorent et ne proposent pas
+  de bêta pour ces applis. Toutes les applis LibreHU ont une bêta (sauf MCU Toolkit) : branche `<branche>-beta` = la
+  branche stable + un commit d'identité (nom « … Beta », bandeau BETA sur l'icône), jamais fusionné dans la stable.
 - **Installation** : en root (Magisk, KernelSU, KernelSU Next, APatch…) `pm install` silencieux ; sans root,
   l'installeur d'Android (autoriser « installer des applis inconnues » pour LibreHU Apps). Sur Android 10 et plus,
   une appli en arrière-plan ne peut plus ouvrir d'écran

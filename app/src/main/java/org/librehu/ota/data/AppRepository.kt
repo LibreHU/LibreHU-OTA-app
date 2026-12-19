@@ -196,7 +196,10 @@ class AppRepository private constructor(
     fun branchOf(
         app: CatalogApp,
         edition: Edition = edition(),
-    ): String = if (app.beta.isNotEmpty() && app.packageName in OtaSettingsStore.value(context).beta) app.beta else app.branchFor(edition)
+    ): String {
+        val beta = app.betaFor(edition)
+        return if (beta.isNotEmpty() && app.packageName in OtaSettingsStore.value(context).beta) beta else app.branchFor(edition)
+    }
 
     /**
      * Beta channel of [pkg] on or off, then a new check: the release shown becomes the beta (or stable) one. Back to

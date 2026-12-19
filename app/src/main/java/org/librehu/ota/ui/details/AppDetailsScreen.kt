@@ -127,7 +127,7 @@ fun AppDetailsScreen(
                         if (root && s.release != null) {
                             Pill(stringResource(R.string.system_install), small = true, icon = Icons.Default.PhonelinkSetup) { repo.prepareSystem(pkg) }
                         }
-                        if (s.app.beta.isNotEmpty()) {
+                        if (s.app.betaFor(edition).isNotEmpty()) {
                             Pill(stringResource(R.string.beta_channel), selected = beta, small = true, icon = Icons.Default.Science) { repo.setBeta(pkg, !beta) }
                         }
                         if (s.installed) {
@@ -159,7 +159,7 @@ fun AppDetailsScreen(
                 InfoRow("/system", s.systemName?.let { "$it (${s.systemCode})" } ?: none)
                 InfoRow(stringResource(R.string.details_available), s.release?.let { "${it.versionName} (${it.versionCode})" } ?: (s.checkError ?: "—"))
                 InfoRow(stringResource(R.string.details_branch), repo.branchOf(s.app, edition))
-                if (s.app.beta.isNotEmpty()) Text(stringResource(R.string.beta_channel_sub), color = CarColors.TextDim, fontSize = 14.sp)
+                if (s.app.betaFor(edition).isNotEmpty()) Text(stringResource(R.string.beta_channel_sub), color = CarColors.TextDim, fontSize = 14.sp)
                 s.release?.let { r ->
                     isoDate(r.publishedAt).takeIf { it.isNotEmpty() }?.let { InfoRow(stringResource(R.string.details_published), it) }
                     if (r.size > 0) InfoRow(stringResource(R.string.details_size), Transfers.size(context, r.size))
