@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Turkish translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Apps</string>
+    <string name="app_name">LibreHU Apps Beta</string>
     <string name="check">Denetle</string>
     <string name="checking">GitHub\'da denetleniyor…</string>
     <string name="never_checked">Henüz denetlenmedi</string>

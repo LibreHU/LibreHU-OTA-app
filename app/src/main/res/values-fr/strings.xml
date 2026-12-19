@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LibreHU Apps</string>
+    <string name="app_name">LibreHU Apps Beta</string>
     <string name="check">Vérifier</string>
     <string name="checking">Vérification sur GitHub…</string>
     <string name="never_checked">Pas encore vérifié</string>

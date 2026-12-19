@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Spanish translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Apps</string>
+    <string name="app_name">LibreHU Apps Beta</string>
     <string name="check">Comprobar</string>
     <string name="checking">Comprobando en GitHub…</string>
     <string name="never_checked">Aún no comprobado</string>
