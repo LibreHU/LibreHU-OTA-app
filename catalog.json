@@ -8,7 +8,8 @@
       "description": "MCU, audio, Bluetooth, OBD",
       "branches": [
         "main"
-      ], "beta": "main-beta",
+      ],
+      "beta": "main-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -23,6 +24,11 @@
         "ivi",
         "main"
       ],
+      "beta_branches": {
+        "librehu-service": "librehu-service-beta",
+        "ivi": "ivi-beta",
+        "main": "main-beta"
+      },
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -37,6 +43,11 @@
         "ivi",
         "main"
       ],
+      "beta_branches": {
+        "librehu-service": "librehu-service-beta",
+        "ivi": "ivi-beta",
+        "main": "main-beta"
+      },
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -51,6 +62,11 @@
         "ivi",
         "main"
       ],
+      "beta_branches": {
+        "librehu-service": "librehu-service-beta",
+        "ivi": "ivi-beta",
+        "main": "main-beta"
+      },
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -65,6 +81,11 @@
         "ivi",
         "main"
       ],
+      "beta_branches": {
+        "librehu-service": "librehu-service-beta",
+        "ivi": "ivi-beta",
+        "main": "main-beta"
+      },
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -79,6 +100,11 @@
         "ivi",
         "main"
       ],
+      "beta_branches": {
+        "librehu-service": "librehu-service-beta",
+        "ivi": "ivi-beta",
+        "main": "main-beta"
+      },
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -91,6 +117,7 @@
       "branches": [
         "main"
       ],
+      "beta": "main-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -103,6 +130,7 @@
       "branches": [
         "main"
       ],
+      "beta": "main-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -115,6 +143,7 @@
       "branches": [
         "librehu-service"
       ],
+      "beta": "librehu-service-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -139,6 +168,7 @@
       "branches": [
         "main"
       ],
+      "beta": "main-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -151,6 +181,7 @@
       "branches": [
         "main"
       ],
+      "beta": "main-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -163,6 +194,7 @@
       "branches": [
         "master"
       ],
+      "beta": "master-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -175,6 +207,7 @@
       "branches": [
         "main"
       ],
+      "beta": "main-beta",
       "tagged": false,
       "cert": "a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     },
@@ -200,6 +233,7 @@
       "branches": [
         "main"
       ],
+      "beta": "main-beta",
       "tagged": false,
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     }
