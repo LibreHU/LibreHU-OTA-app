@@ -20,6 +20,8 @@ fun git(vararg args: String): String? =
 fun branchName(): String = System.getenv("GITHUB_REF_NAME")?.takeIf { it.isNotBlank() } ?: git("rev-parse", "--abbrev-ref", "HEAD") ?: "local"
 
 android {
+    // Robolectric tests read the app's strings (notification channels).
+    testOptions { unitTests.isIncludeAndroidResources = true }
     namespace = "org.librehu.ota"
     compileSdk = 37
 
@@ -79,4 +81,7 @@ dependencies {
     implementation(libs.coroutines.android)
     // Pure logic tested on the JVM (data/CarFilter…): ./gradlew :app:testDebugUnitTest
     testImplementation("junit:junit:4.13.2")
+    // Android framework in unit tests (TransferServiceTest: foreground service start / stop race).
+    testImplementation("org.robolectric:robolectric:4.16")
+    testImplementation("androidx.test:core:1.7.0")
 }

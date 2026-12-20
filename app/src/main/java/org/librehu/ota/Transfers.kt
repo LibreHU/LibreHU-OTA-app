@@ -54,9 +54,12 @@ object Transfers {
                 summaryAt = SystemClock.elapsedRealtime()
                 nm.notify(SUMMARY_ID, summary(app, running))
             }
-        } else if (TransferService.started) {
+        } else if (TransferService.started && TransferService.foreground) {
             app.stopService(Intent(app, TransferService::class.java))
         }
+        // Started but not in the foreground yet: leave it, onStartCommand calls startForeground() then stops itself
+        // when nothing runs. Stopping it before startForeground() makes Android 8 / 9 kill the app
+        // ("Context.startForegroundService() did not then call Service.startForeground()", tablet log of 20/12/2026).
         for (s in apps) {
             val pkg = s.app.packageName
             val key = key(s)
@@ -308,17 +311,23 @@ class TransferService : Service() {
         } else {
             startForeground(Transfers.SUMMARY_ID, n)
         }
+        foreground = true
         if (running.isEmpty()) stopSelf()
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
         started = false
+        foreground = false
         super.onDestroy()
     }
 
     companion object {
         @Volatile
         var started = false
+
+        /** startForeground() done: only then may the list stop the service (Android 8 / 9 kill the app otherwise). */
+        @Volatile
+        var foreground = false
     }
 }
