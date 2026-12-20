@@ -55,7 +55,7 @@ import org.librehu.ota.ui.components.Pill
  * engine cannot read says so instead of offering it.
  */
 @Composable
-fun CarsScreen() {
+fun CarsScreen(show: (String) -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var packs by remember { mutableStateOf<List<CarPacks.Pack>?>(null) }
@@ -94,6 +94,7 @@ fun CarsScreen() {
         },
         onModel = { model = it },
         onRefresh = { reload++ },
+        onOpenService = { show("org.librehu.service") },
         onInstall = { p ->
             running = p.id
             scope.launch {
@@ -130,6 +131,7 @@ fun CarsList(
     onMake: (String?) -> Unit,
     onModel: (String?) -> Unit,
     onRefresh: () -> Unit,
+    onOpenService: () -> Unit = {},
     onInstall: (CarPacks.Pack) -> Unit,
     onRemove: (CarPacks.Pack) -> Unit,
 ) {
@@ -179,6 +181,8 @@ fun CarsList(
                 color = if (installed == null) ErrorColor else CarColors.TextDim,
                 fontSize = 15.sp,
             )
+            // Its page in the catalog installs or updates it (audit 19/12: the sentence alone had no action).
+            if (installed == null) Pill(stringResource(R.string.cars_open_service), selected = true, onClick = onOpenService)
             if (running != null || (packs == null && problem == null)) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
             problem?.let { Text(stringResource(R.string.cars_failed, it), color = ErrorColor, fontSize = 15.sp) }
             result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, fontSize = 15.sp) }

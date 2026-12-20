@@ -1,6 +1,7 @@
 package org.librehu.ota.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.librehu.ota.R
@@ -149,15 +153,28 @@ fun TaskProgress(s: AppState) {
                 Hint(stringResource(R.string.tr_paused, Transfers.percent(t.progress), Transfers.size(context, t.done), Transfers.size(context, t.total)))
             }
 
-        Task.Installing -> {
-            LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-            Hint(stringResource(R.string.tr_installing))
-        }
+        Task.Installing ->
+            Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+                Hint(stringResource(R.string.tr_installing))
+            }
 
         Task.Queued -> Hint(stringResource(R.string.queued))
-        is Task.Failed -> Text(stringResource(R.string.install_failed, t.message), color = ErrorColor, fontSize = 14.sp)
-        Task.Done -> Hint(stringResource(R.string.installed_ok))
-        Task.RebootNeeded -> Text(stringResource(R.string.reboot_needed), color = CarColors.Accent, fontSize = 14.sp)
+        is Task.Failed ->
+            Text(
+                stringResource(R.string.install_failed, t.message),
+                color = ErrorColor,
+                fontSize = 14.sp,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
+            )
+        Task.Done -> Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) { Hint(stringResource(R.string.installed_ok)) }
+        Task.RebootNeeded ->
+            Text(
+                stringResource(R.string.reboot_needed),
+                color = CarColors.Accent,
+                fontSize = 14.sp,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
         else -> {}
     }
 }

@@ -79,8 +79,9 @@ fun UpdatesScreen(
                 EmptyState(
                     Icons.Default.DoneAll,
                     stringResource(R.string.updates_none),
-                    stringResource(if (busy) R.string.checking else R.string.updates_none_hint),
-                )
+                    if (busy) stringResource(R.string.checking) else null,
+                    action = if (busy) null else stringResource(R.string.check_now),
+                ) { repo.check() }
             }
         } else {
             item {

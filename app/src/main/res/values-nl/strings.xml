@@ -357,4 +357,12 @@
     <string name="catalog_desc_helper">Diagnose en porten</string>
     <string name="catalog_desc_dashcam">USB-camera\'s, continu opnemen</string>
     <string name="catalog_desc_kernelsu">Root voor de LibreHU-kernel</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Terug</string>
+    <string name="kit_options">Opties</string>
+    <string name="kit_on">AAN</string>
+    <string name="kit_off">UIT</string>
+    <string name="kit_page">Pagina %1$d van %2$d</string>
+    <string name="check_now">Nu controleren</string>
+    <string name="cars_open_service">LibreHU service openen</string>
 </resources>

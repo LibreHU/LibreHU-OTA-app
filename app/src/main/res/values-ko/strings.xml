@@ -355,4 +355,12 @@
     <string name="catalog_desc_helper">진단 및 포팅</string>
     <string name="catalog_desc_dashcam">USB 카메라, 연속 녹화</string>
     <string name="catalog_desc_kernelsu">LibreHU 커널용 루트</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">뒤로</string>
+    <string name="kit_options">옵션</string>
+    <string name="kit_on">켜기</string>
+    <string name="kit_off">끄기</string>
+    <string name="kit_page">%2$d페이지 중 %1$d페이지</string>
+    <string name="check_now">지금 확인</string>
+    <string name="cars_open_service">LibreHU service 열기</string>
 </resources>

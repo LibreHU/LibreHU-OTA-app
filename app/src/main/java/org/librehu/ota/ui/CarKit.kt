@@ -1,5 +1,6 @@
 package org.librehu.ota.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -25,6 +26,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.filled.Check
@@ -42,16 +46,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.librehu.ota.R
 
 /*
  * Screens of LibreHU Launcher's two car styles, for the LibreHU apps (the launcher asks the app for its style, see
@@ -62,6 +73,24 @@ import androidx.compose.ui.unit.sp
  */
 
 // --- Shared ------------------------------------------------------------------------------------------------------
+
+/** LibreHU: touch target in a car (Google, Design for Driving, Sizing: 76 x 76 dp at least). */
+internal val KIT_TARGET = 76.dp
+
+/**
+ * LibreHU: a frame of the accent colour around the focused control, for the steering-wheel and panel keys (the kit
+ * turns the indication off, which also hid the focus). Put it before the clickable.
+ */
+@Composable
+internal fun Modifier.kitFocus(): Modifier {
+    var focused by remember { mutableStateOf(false) }
+    return this
+        .onFocusChanged { focused = it.isFocused }
+        .then(if (focused) Modifier.border(BorderStroke(3.dp, CarColors.Accent)) else Modifier)
+}
+
+/** LibreHU: tells a screen reader that this line, key or tile is the selected one. */
+internal fun Modifier.kitSelected(selected: Boolean): Modifier = if (selected) semantics { this.selected = true } else this
 
 internal val KitLight = Color(0xFFEEF2F6)
 internal val KitDim = Color(0xFF98A3B0)
@@ -119,8 +148,8 @@ internal fun FactoryScreen(
         if (title != null) {
             Row(Modifier.fillMaxWidth().height(80.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (back) {
-                    FramedKey(Modifier.size(60.dp), onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Outlined.Undo, null, tint = Color.White, modifier = Modifier.size(32.dp))
+                    FramedKey(Modifier.size(KIT_TARGET), onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Outlined.Undo, stringResource(R.string.kit_back), tint = Color.White, modifier = Modifier.size(32.dp))
                     }
                     Spacer(Modifier.width(18.dp))
                 }
@@ -157,7 +186,12 @@ internal fun SoftKeys(keys: List<SoftKey?>) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
-                            modifier = Modifier.fillMaxSize().clickable(interactionSource = interaction, indication = null, onClick = k.onClick),
+                            modifier =
+                                Modifier
+                                    .fillMaxSize()
+                                    .kitFocus()
+                                    .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = k.onClick)
+                                    .kitSelected(k.selected),
                         ) {
                             Text(k.label, color = tint, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Icon(k.icon, null, tint = tint, modifier = Modifier.size(36.dp).padding(top = 4.dp))
@@ -182,7 +216,8 @@ internal fun FramedKey(
     Box(
         modifier
             .border(BorderStroke(1.5.dp, if (pressed) CarColors.Accent else Color.White))
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+            .kitFocus()
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
         content = content,
     )
@@ -194,7 +229,7 @@ internal fun FramedTextKey(
     label: String,
     onClick: () -> Unit,
 ) {
-    FramedKey(Modifier.height(56.dp).padding(start = 12.dp), onClick = onClick) {
+    FramedKey(Modifier.padding(start = 12.dp).heightIn(min = KIT_TARGET), onClick = onClick) {
         Text(label, color = Color.White, fontSize = 24.sp, modifier = Modifier.padding(horizontal = 18.dp))
     }
 }
@@ -223,7 +258,7 @@ internal fun FactoryBar(
             .background(Brush.verticalGradient(if (pressed) listOf(Color(0xFFB9BABD), Color(0xFFA7A8AB)) else listOf(Color(0xFFE2E3E5), Color(0xFFCDCED1))))
             .then(
                 if (onClick != null) {
-                    Modifier.combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick)
+                    Modifier.kitFocus().combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick)
                 } else {
                     Modifier
                 },
@@ -260,8 +295,10 @@ internal fun FactoryListRow(
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(72.dp)
+                .height(KIT_TARGET)
+                .kitFocus()
                 .combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick)
+                .kitSelected(selected)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -308,7 +345,10 @@ internal fun FactoryTile(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     Column(
-        modifier.combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick),
+        modifier
+            .kitFocus()
+            .combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick)
+            .kitSelected(selected),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -339,7 +379,8 @@ internal fun PageDots(
     current: Int,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    val page = stringResource(R.string.kit_page, current + 1, count)
+    Row(modifier.semantics { contentDescription = page }, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         repeat(count) { i ->
             Box(
                 Modifier
@@ -383,6 +424,8 @@ internal fun AmbientScreen(
     val accent = CarColors.Accent
     val onBack = rememberBack()
     var menu by remember { mutableStateOf(false) }
+    // LibreHU: Back closes the Options menu first.
+    BackHandler(enabled = menu) { menu = false }
     Box(
         Modifier
             .fillMaxSize()
@@ -407,10 +450,10 @@ internal fun AmbientScreen(
             }
             Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(2.dp).background(accent))
             Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), content = content)
-            Row(Modifier.fillMaxWidth().height(62.dp).padding(start = 16.dp, end = 16.dp, bottom = 6.dp)) {
-                AmbientBarButton(AmbientKey("", Icons.AutoMirrored.Outlined.Undo, onClick = onBack))
+            Row(Modifier.fillMaxWidth().height(KIT_TARGET + 6.dp).padding(start = 16.dp, end = 16.dp, bottom = 6.dp)) {
+                AmbientBarButton(AmbientKey(stringResource(R.string.kit_back), Icons.AutoMirrored.Outlined.Undo, onClick = onBack))
                 keys.forEach { AmbientBarButton(it) }
-                AmbientBarButton(AmbientKey("", Icons.Outlined.ListAlt, enabled = options.isNotEmpty()) { menu = true })
+                AmbientBarButton(AmbientKey(stringResource(R.string.kit_options), Icons.Outlined.ListAlt, enabled = options.isNotEmpty()) { menu = true })
             }
         }
         if (menu) AmbientOptionsPopup(options) { menu = false }
@@ -440,7 +483,7 @@ internal fun RowScope.AmbientBarButton(b: AmbientKey) {
                 ).border(BorderStroke(1.dp, accent))
                 .then(
                     if (b.enabled) {
-                        Modifier.combinedClickable(interactionSource = interaction, indication = null, onClick = b.onClick, onLongClick = b.onLongClick)
+                        Modifier.kitFocus().combinedClickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = b.onClick, onLongClick = b.onLongClick)
                     } else {
                         Modifier
                     },
@@ -459,7 +502,9 @@ internal fun RowScope.AmbientBarButton(b: AmbientKey) {
 internal fun AmbientSideKey(
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    width: Dp = 60.dp,
+    width: Dp = KIT_TARGET,
+    /** LibreHU: what the key does, for a screen reader. */
+    description: String? = null,
     onClick: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -476,9 +521,10 @@ internal fun AmbientSideKey(
                     1f to if (pressed) accent else deep(accent),
                 ),
             ).border(BorderStroke(1.dp, accent))
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+            .kitFocus()
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, tint = KitLight, modifier = Modifier.size(26.dp)) }
+    ) { Icon(icon, description, tint = KitLight, modifier = Modifier.size(26.dp)) }
 }
 
 /** A panel: black, a thin line of the accent colour around it, its bottom edge lit when [glow]. */
@@ -509,7 +555,7 @@ internal fun AmbientTabs(
     onSelect: (Int) -> Unit,
 ) {
     val accent = CarColors.Accent
-    Row(Modifier.fillMaxWidth().height(52.dp)) {
+    Row(Modifier.fillMaxWidth().height(KIT_TARGET).selectableGroup()) {
         labels.forEachIndexed { i, label ->
             val open = i == selected
             Box(
@@ -522,9 +568,10 @@ internal fun AmbientTabs(
                         drawLine(accent, Offset(w / 2, 0f), Offset(w / 2, size.height), w)
                         drawLine(accent, Offset(size.width - w / 2, 0f), Offset(size.width - w / 2, size.height), w)
                         if (!open) drawLine(accent, Offset(0f, size.height - w / 2), Offset(size.width, size.height - w / 2), w)
-                    }.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onSelect(i) },
+                    }.kitFocus()
+                    .selectable(selected = open, interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Tab) { onSelect(i) },
                 contentAlignment = Alignment.Center,
-            ) { Text(label, color = if (open) KitLight else KitDim.copy(alpha = 0.7f), fontSize = 21.sp, fontWeight = FontWeight.Light, maxLines = 1) }
+            ) { Text(label, color = if (open) KitLight else KitDim, fontSize = 21.sp, fontWeight = FontWeight.Light, maxLines = 1) }
         }
     }
 }
@@ -561,10 +608,12 @@ internal fun AmbientListRow(
         Row(
             Modifier
                 .fillMaxWidth()
-                .height(64.dp)
+                .height(KIT_TARGET)
                 .selectionGlow(selected)
                 .drawBehind { if (pressed && !selected) drawRect(Brush.verticalGradient(listOf(Color.Transparent, deep(accent)))) }
+                .kitFocus()
                 .combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick)
+                .kitSelected(selected)
                 .padding(horizontal = 24.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -627,7 +676,7 @@ internal fun AmbientOptionsPopup(
         Column(
             Modifier
                 .align(Alignment.BottomEnd)
-                .padding(end = 16.dp, bottom = 62.dp)
+                .padding(end = 16.dp, bottom = KIT_TARGET + 6.dp)
                 .fillMaxWidth(0.5f)
                 .background(Color(0xF00E1626))
                 .border(BorderStroke(1.dp, accent))
@@ -640,11 +689,11 @@ internal fun AmbientOptionsPopup(
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(54.dp)
+                        .height(KIT_TARGET)
                         .drawBehind { if (pressed) drawRect(Brush.verticalGradient(listOf(Color.Transparent, accent))) }
                         .then(
                             if (item.enabled) {
-                                Modifier.clickable(interactionSource = interaction, indication = null) {
+                                Modifier.kitFocus().clickable(interactionSource = interaction, indication = null, role = Role.Button) {
                                     onDismiss()
                                     item.onClick()
                                 }
@@ -701,7 +750,8 @@ internal fun AmbientMenuTile(
             .drawBehind {
                 if (pressed) drawRect(Brush.verticalGradient(0f to Color.Transparent, 0.64f to Color.Transparent, 1f to deep(accent).copy(alpha = 0.9f)))
             }.border(BorderStroke(1.dp, accent))
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+            .kitFocus()
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -734,7 +784,9 @@ internal fun AmbientGridKey(
                     1f to if (pressed || selected) accent else deep(accent).copy(alpha = 0.6f),
                 ),
             ).border(BorderStroke(1.dp, accent))
-            .combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick),
+            .kitFocus()
+            .combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick)
+            .kitSelected(selected),
         contentAlignment = Alignment.Center,
         content = content,
     )
@@ -845,7 +897,7 @@ internal fun StyledPill(
             )
         }
     }
-    val m = Modifier.height(52.dp).graphicsLayer { alpha = if (enabled) 1f else 0.4f }
+    val m = Modifier.heightIn(min = KIT_TARGET).graphicsLayer { alpha = if (enabled) 1f else 0.4f }.kitSelected(selected)
     if (RetroLook.factory) {
         FramedKey(m.then(if (selected) Modifier.border(BorderStroke(1.5.dp, CarColors.Accent)) else Modifier), onClick = { if (enabled) onClick() }) { body() }
     } else {
@@ -867,9 +919,10 @@ internal fun StyledSwitchRow(
         Row(
             m
                 .fillMaxWidth()
-                .heightIn(min = 76.dp)
+                .heightIn(min = KIT_TARGET)
                 .background(Brush.verticalGradient(listOf(Color(0xFFE2E3E5), Color(0xFFCDCED1))))
-                .clickable(enabled = enabled) { onChange(!checked) }
+                .kitFocus()
+                .toggleable(value = checked, enabled = enabled, role = Role.Switch) { onChange(it) }
                 .padding(horizontal = 24.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -886,8 +939,9 @@ internal fun StyledSwitchRow(
         Row(
             m
                 .fillMaxWidth()
-                .heightIn(min = 64.dp)
-                .clickable(enabled = enabled) { onChange(!checked) }
+                .heightIn(min = KIT_TARGET)
+                .kitFocus()
+                .toggleable(value = checked, enabled = enabled, role = Role.Switch) { onChange(it) }
                 .padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -897,17 +951,18 @@ internal fun StyledSwitchRow(
             }
             Spacer(Modifier.width(16.dp))
             // ON | OFF like the original: both brushed, the state in force marked by a red bar under its word.
-            Row(Modifier.border(BorderStroke(1.dp, CarColors.Accent))) {
+            Row(Modifier.border(BorderStroke(1.dp, CarColors.Accent)).selectableGroup()) {
                 for (on in listOf(true, false)) {
                     Box(
                         Modifier
-                            .width(68.dp)
-                            .height(46.dp)
+                            .width(KIT_TARGET)
+                            .height(KIT_TARGET)
                             .background(Brush.verticalGradient(0.0225f to SHEEN, 0.4581f to Color.Black, 1f to deep(CarColors.Accent).copy(alpha = 0.7f)))
-                            .clickable(enabled = enabled) { onChange(on) },
+                            .kitFocus()
+                            .selectable(selected = on == checked, enabled = enabled, role = Role.RadioButton) { onChange(on) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(if (on) "ON" else "OFF", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Light)
+                        Text(stringResource(if (on) R.string.kit_on else R.string.kit_off), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Light)
                         if (on == checked) {
                             Box(
                                 Modifier

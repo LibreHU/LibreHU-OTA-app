@@ -357,4 +357,12 @@
     <string name="catalog_desc_helper">Tanılama ve uyarlama</string>
     <string name="catalog_desc_dashcam">USB kameralar, sürekli kayıt</string>
     <string name="catalog_desc_kernelsu">LibreHU çekirdeği için root</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Geri</string>
+    <string name="kit_options">Seçenekler</string>
+    <string name="kit_on">AÇIK</string>
+    <string name="kit_off">KAPALI</string>
+    <string name="kit_page">Sayfa %1$d / %2$d</string>
+    <string name="check_now">Şimdi denetle</string>
+    <string name="cars_open_service">LibreHU service\'i aç</string>
 </resources>

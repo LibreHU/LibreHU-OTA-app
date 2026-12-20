@@ -20,13 +20,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material3.Badge
@@ -121,7 +121,7 @@ fun OtaApp(
                 when (page) {
                     Page.APPS -> AppsScreen(repo, open, show)
                     Page.UPDATES -> UpdatesScreen(repo, open, show)
-                    Page.CARS -> org.librehu.ota.ui.cars.CarsScreen()
+                    Page.CARS -> org.librehu.ota.ui.cars.CarsScreen(show)
                     Page.ZIPS -> ZipsScreen()
                     Page.COMPILE -> org.librehu.ota.ui.compile.CompileScreen()
                     Page.DOWNLOADS -> DownloadsScreen(repo, show)

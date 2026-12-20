@@ -357,4 +357,12 @@
     <string name="catalog_desc_helper">Diagnóstico e adaptação</string>
     <string name="catalog_desc_dashcam">Câmeras USB, gravação contínua</string>
     <string name="catalog_desc_kernelsu">Root para o kernel LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Voltar</string>
+    <string name="kit_options">Opções</string>
+    <string name="kit_on">SIM</string>
+    <string name="kit_off">NÃO</string>
+    <string name="kit_page">Página %1$d de %2$d</string>
+    <string name="check_now">Verificar agora</string>
+    <string name="cars_open_service">Abrir LibreHU service</string>
 </resources>

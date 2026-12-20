@@ -357,4 +357,12 @@
     <string name="catalog_desc_helper">निदान और पोर्टिंग</string>
     <string name="catalog_desc_dashcam">USB कैमरे, लगातार रिकॉर्डिंग</string>
     <string name="catalog_desc_kernelsu">LibreHU कर्नेल के लिए रूट</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">वापस</string>
+    <string name="kit_options">विकल्प</string>
+    <string name="kit_on">चालू</string>
+    <string name="kit_off">बंद</string>
+    <string name="kit_page">पृष्ठ %1$d / %2$d</string>
+    <string name="check_now">अभी जाँचें</string>
+    <string name="cars_open_service">LibreHU service खोलें</string>
 </resources>

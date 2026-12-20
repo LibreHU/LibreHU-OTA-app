@@ -361,4 +361,12 @@
     <string name="catalog_desc_helper">Диагностика и портирование</string>
     <string name="catalog_desc_dashcam">USB-камеры, непрерывная запись</string>
     <string name="catalog_desc_kernelsu">Root для ядра LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Назад</string>
+    <string name="kit_options">Параметры</string>
+    <string name="kit_on">ВКЛ</string>
+    <string name="kit_off">ВЫКЛ</string>
+    <string name="kit_page">Страница %1$d из %2$d</string>
+    <string name="check_now">Проверить сейчас</string>
+    <string name="cars_open_service">Открыть LibreHU service</string>
 </resources>

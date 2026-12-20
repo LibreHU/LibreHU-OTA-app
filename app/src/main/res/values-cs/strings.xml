@@ -361,4 +361,12 @@
     <string name="catalog_desc_helper">Diagnostika a portování</string>
     <string name="catalog_desc_dashcam">USB kamery, nepřetržitý záznam</string>
     <string name="catalog_desc_kernelsu">Root pro jádro LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Zpět</string>
+    <string name="kit_options">Možnosti</string>
+    <string name="kit_on">ZAP</string>
+    <string name="kit_off">VYP</string>
+    <string name="kit_page">Strana %1$d z %2$d</string>
+    <string name="check_now">Zkontrolovat teď</string>
+    <string name="cars_open_service">Otevřít LibreHU service</string>
 </resources>

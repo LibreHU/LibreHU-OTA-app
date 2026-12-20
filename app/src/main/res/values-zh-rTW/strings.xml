@@ -355,4 +355,12 @@
     <string name="catalog_desc_helper">診斷與移植</string>
     <string name="catalog_desc_dashcam">USB 攝影機，連續錄影</string>
     <string name="catalog_desc_kernelsu">LibreHU 核心的 Root</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">返回</string>
+    <string name="kit_options">選項</string>
+    <string name="kit_on">開</string>
+    <string name="kit_off">關</string>
+    <string name="kit_page">第 %1$d 頁，共 %2$d 頁</string>
+    <string name="check_now">立即檢查</string>
+    <string name="cars_open_service">開啟 LibreHU service</string>
 </resources>

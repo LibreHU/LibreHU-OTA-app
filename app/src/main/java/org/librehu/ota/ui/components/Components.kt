@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
@@ -34,6 +35,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -44,6 +49,7 @@ import org.librehu.ota.R
 import org.librehu.ota.data.RateLimitException
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.FactoryListTitle
+import org.librehu.ota.ui.KIT_TARGET
 import org.librehu.ota.ui.KitLight
 import org.librehu.ota.ui.RetroLook
 import org.librehu.ota.ui.StyledPill
@@ -51,6 +57,8 @@ import org.librehu.ota.ui.StyledSwitchRow
 import org.librehu.ota.ui.carPanel
 import org.librehu.ota.ui.carShape
 import org.librehu.ota.ui.carStyled
+import org.librehu.ota.ui.kitFocus
+import org.librehu.ota.ui.kitSelected
 import java.text.DateFormat
 import java.time.Instant
 import java.util.Date
@@ -92,10 +100,11 @@ fun Pill(
     Row(
         modifier =
             Modifier
-                .heightIn(min = if (small) 40.dp else 48.dp)
+                .heightIn(min = KIT_TARGET)
                 .clip(RoundedCornerShape(50))
                 .background(if (selected && enabled) CarColors.Accent else CarColors.SurfaceHigh)
-                .clickable(enabled = enabled, onClick = onClick)
+                .kitFocus().kitSelected(selected)
+                .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                 .padding(horizontal = if (small) 16.dp else 20.dp, vertical = if (small) 8.dp else 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -158,7 +167,7 @@ fun SwitchLine(
     if (carStyled) return StyledSwitchRow(title, hint, checked, enabled, onChange)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled) { onChange(!checked) },
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).heightIn(min = KIT_TARGET).kitFocus().toggleable(value = checked, enabled = enabled, role = Role.Switch) { onChange(it) },
     ) {
         Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
             Text(title, color = if (enabled) CarColors.Text else CarColors.TextDim, fontSize = 17.sp)
@@ -168,7 +177,7 @@ fun SwitchLine(
         Switch(
             checked = checked,
             enabled = enabled,
-            onCheckedChange = onChange,
+            onCheckedChange = null,
             colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
         )
     }
@@ -237,6 +246,8 @@ fun EmptyState(
     icon: ImageVector,
     title: String,
     text: String? = null,
+    action: String? = null,
+    onAction: () -> Unit = {},
 ) {
     Column(
         Modifier.fillMaxWidth().padding(vertical = 48.dp),
@@ -245,7 +256,9 @@ fun EmptyState(
     ) {
         Icon(icon, null, tint = CarColors.TextDim, modifier = Modifier.size(56.dp))
         Text(title, color = CarColors.Text, fontSize = 20.sp, fontWeight = FontWeight.Medium)
-        if (text != null) Text(text, color = CarColors.TextDim, fontSize = 15.sp)
+        if (text != null) Text(text, color = CarColors.TextDim, fontSize = 15.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        // The button of the action, not a sentence pointing at it (audit 19/12).
+        if (action != null) Pill(action, selected = true, onClick = onAction)
     }
 }
 
@@ -256,7 +269,7 @@ fun TitleLine(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier) {
-        Text(title, color = CarColors.Text, fontSize = 18.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(title, color = CarColors.Text, fontSize = 18.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (!subtitle.isNullOrEmpty()) {
             Text(subtitle, color = CarColors.TextDim, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }

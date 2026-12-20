@@ -355,4 +355,12 @@
     <string name="catalog_desc_helper">วินิจฉัยและพอร์ต</string>
     <string name="catalog_desc_dashcam">กล้อง USB, บันทึกต่อเนื่อง</string>
     <string name="catalog_desc_kernelsu">รูทสำหรับเคอร์เนล LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">กลับ</string>
+    <string name="kit_options">ตัวเลือก</string>
+    <string name="kit_on">เปิด</string>
+    <string name="kit_off">ปิด</string>
+    <string name="kit_page">หน้า %1$d จาก %2$d</string>
+    <string name="check_now">ตรวจสอบตอนนี้</string>
+    <string name="cars_open_service">เปิด LibreHU service</string>
 </resources>

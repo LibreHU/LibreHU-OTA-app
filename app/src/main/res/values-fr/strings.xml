@@ -356,4 +356,12 @@
     <string name="catalog_desc_helper">Diagnostic et portage</string>
     <string name="catalog_desc_dashcam">Caméras USB, enregistrement en continu</string>
     <string name="catalog_desc_kernelsu">Root du noyau LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Retour</string>
+    <string name="kit_options">Options</string>
+    <string name="kit_on">OUI</string>
+    <string name="kit_off">NON</string>
+    <string name="kit_page">Page %1$d sur %2$d</string>
+    <string name="check_now">Vérifier maintenant</string>
+    <string name="cars_open_service">Ouvrir LibreHU service</string>
 </resources>

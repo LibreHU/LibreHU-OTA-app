@@ -357,4 +357,12 @@
     <string name="catalog_desc_helper">დიაგნოსტიკა და პორტირება</string>
     <string name="catalog_desc_dashcam">USB კამერები, უწყვეტი ჩაწერა</string>
     <string name="catalog_desc_kernelsu">Root LibreHU-ის ბირთვისთვის</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">უკან</string>
+    <string name="kit_options">პარამეტრები</string>
+    <string name="kit_on">ჩართ.</string>
+    <string name="kit_off">გამორთ.</string>
+    <string name="kit_page">გვერდი %1$d / %2$d</string>
+    <string name="check_now">ახლავე შემოწმება</string>
+    <string name="cars_open_service">LibreHU service-ის გახსნა</string>
 </resources>

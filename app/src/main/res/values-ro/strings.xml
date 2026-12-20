@@ -359,4 +359,12 @@
     <string name="catalog_desc_helper">Diagnoză și portare</string>
     <string name="catalog_desc_dashcam">Camere USB, înregistrare continuă</string>
     <string name="catalog_desc_kernelsu">Root pentru kernelul LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Înapoi</string>
+    <string name="kit_options">Opțiuni</string>
+    <string name="kit_on">DA</string>
+    <string name="kit_off">NU</string>
+    <string name="kit_page">Pagina %1$d din %2$d</string>
+    <string name="check_now">Verifică acum</string>
+    <string name="cars_open_service">Deschide LibreHU service</string>
 </resources>

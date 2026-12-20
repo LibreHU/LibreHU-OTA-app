@@ -355,4 +355,12 @@
     <string name="catalog_desc_helper">Chẩn đoán và chuyển đổi</string>
     <string name="catalog_desc_dashcam">Camera USB, ghi hình liên tục</string>
     <string name="catalog_desc_kernelsu">Root cho nhân LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Quay lại</string>
+    <string name="kit_options">Tùy chọn</string>
+    <string name="kit_on">BẬT</string>
+    <string name="kit_off">TẮT</string>
+    <string name="kit_page">Trang %1$d/%2$d</string>
+    <string name="check_now">Kiểm tra ngay</string>
+    <string name="cars_open_service">Mở LibreHU service</string>
 </resources>

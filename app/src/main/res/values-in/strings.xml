@@ -355,4 +355,12 @@
     <string name="catalog_desc_helper">Diagnostik dan porting</string>
     <string name="catalog_desc_dashcam">Kamera USB, perekaman terus-menerus</string>
     <string name="catalog_desc_kernelsu">Root untuk kernel LibreHU</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Kembali</string>
+    <string name="kit_options">Opsi</string>
+    <string name="kit_on">NYALA</string>
+    <string name="kit_off">MATI</string>
+    <string name="kit_page">Halaman %1$d dari %2$d</string>
+    <string name="check_now">Periksa sekarang</string>
+    <string name="cars_open_service">Buka LibreHU service</string>
 </resources>
