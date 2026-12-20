@@ -6,7 +6,24 @@ de [LibreHU Launcher](https://github.com/LibreHU/LibreHU-Launcher-App).
 
 ## Interface
 
-Organisée comme [Aurora Store](https://github.com/whyorean/AuroraStore) (GPL-3.0, client libre du Play Store), adaptée à
+**Bêta (20/12/2026) : interface « magasin »** (Material 3 Expressive, `ui/store/`, règles dans
+[DESIGN_RULES.md](DESIGN_RULES.md)), dans tous les styles du launcher sauf usine et LHU-Link qui gardent leurs cadres :
+
+| Destination | Contenu |
+|---|---|
+| **Accueil** | recherche (nom, description, paquet ; sans majuscules ni accents), état de la dernière vérification, carte des **mises à jour** (Tout mettre à jour, Tout voir), puis les applis **par rayon** (Indispensables, Son / radio / appels, Projection du téléphone, Outils) : icône, nom, état ou taille |
+| **Mes applis** (badge) | onglets *Mises à jour* (Tout mettre à jour, une ligne par appli avec versions et taille, les ignorées à part) et *Installées* |
+| **Fichiers** | onglets Zips flashables, Fichiers de configuration, Voitures |
+| **Système** | Redémarrer, Redémarrer en TWRP, installation dans /system en lot, Compilation |
+| **Réglages** | comme avant ; ⋮ : Téléchargements, Infos |
+
+Fiche d'une appli : icône, nom, état, ligne de faits (version, taille, canal), **Désinstaller** + action principale,
+captures, À propos, Nouveautés, **canal Stable / Bêta**, infos, toutes les versions ; ⋮ : journal, réinstaller,
+/system, ignorer les mises à jour. Les téléchargements en cours sont une **barre en bas de chaque page**. Navigation
+adaptative : rail large avec libellés sur l'autoradio (cibles 76 dp, texte ≥ 20 sp), barre en bas sur un téléphone,
+rail sur une tablette ; une appli non installée montre son icône Material 3 Expressive.
+
+Interface stable (et styles usine / LHU-Link de la bêta) : organisée comme [Aurora Store](https://github.com/whyorean/AuroraStore) (GPL-3.0, client libre du Play Store), adaptée à
 l'écran paysage de l'autoradio : une **barre de navigation à gauche** et une barre de titre (état de la dernière
 vérification, bouton Vérifier).
 

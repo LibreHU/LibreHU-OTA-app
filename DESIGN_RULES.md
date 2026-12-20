@@ -1,0 +1,63 @@
+# Design rules of LibreHU Apps
+
+Read this before any UI work on the app. It covers the **store look** (`app/src/main/java/org/librehu/ota/ui/store/`),
+shown in every style of LibreHU Launcher except the factory and LHU-Link (ambient) ones, which keep their own frames
+(`ui/OtaStyled.kt`, `ui/CarKit.kt`).
+
+## Anchor
+
+**Material You / Material 3 Expressive**, laid out like an app store: a home page with a search field and shelves
+of apps, "My apps" (updates and installed apps), an app's page (icon, facts row, Uninstall + main action,
+screenshots, about, what's new, channel, details, versions).
+
+- Theme: `MaterialExpressiveTheme` with `MotionScheme.expressive()` (`ui/store/StoreTheme.kt`). Material 3 is pinned to
+  1.5.0 in `gradle/libs.versions.toml`, where the Expressive APIs are public (same as LibreHU-service).
+- Colours: LibreHU Launcher's light / dark and accent first (every LibreHU app follows it), then the wallpaper scheme
+  on Android 12 and later, then the blue seed scheme of LibreHU-service. Only `MaterialTheme.colorScheme` roles in the
+  store screens; `on-X` text on `X` surfaces only.
+- Navigation: Material's navigation suite (`NavigationSuiteScaffold`): wide rail with labels on the head unit, the
+  suite's default elsewhere (bar on a phone, rail on a tablet). Five destinations: Home, My apps, Files, System,
+  Settings. Downloads are a bar under every page, not a destination.
+
+## Two sizes (`StoreDims`)
+
+| | Head unit (`isHeadUnit`) | Phone / tablet |
+|---|---|---|
+| Smallest touch target | **76 dp** (Google Design for Driving) | 48 dp (Material) |
+| Type scale | enlarged: body 24 sp, **nothing under 20 sp** | Material's default scale |
+| Side margin | 24 dp | 16 dp |
+
+The head unit is detected by LibreHU-service or the stock Jancar services being installed, or an AC8257 / AC8227L
+board. Every interactive element takes `LocalStoreDims.current.target` as its minimum height.
+
+## Tokens (`ui/store/StoreTheme.kt`)
+
+- Spacing: `Space.xs 4 · sm 8 · md 12 · lg 16 · xl 20 · xxl 24 · xxxl 32` (dp).
+- Corners (M3 Expressive scale): `Corner.small 8 · medium 12 · large 16 · largeIncreased 20 · extraLarge 28 · full`;
+  app icons `IconShape` (25 %).
+- Layout: `Layout.textColumnMax 840 dp`, `Layout.listColumnMin 420 dp`; focus outline `FocusRing 3 dp`.
+- No `dp`, `sp` or colour literal in a store screen: add a token here first.
+
+## Rules
+
+1. Text: sentence case, real words, no filler. Every string in the 20 languages of the app (`values-*/strings.xml`).
+2. State is never told by colour alone: a word goes with it ("Update", "Up to date", "Beta").
+3. Focus visible for the steering-wheel and front keys: `Modifier.storeFocus(shape)` before `clickable`.
+4. Screen readers: titles are headings, icon buttons have a label, state lines are live regions.
+5. Every list has its empty state with the action that fills it (Check now…), and a loading state.
+6. Motion: Material's components and the expressive motion scheme only; no custom durations or curves, no looping
+   animation except the loading indicator (short waits).
+7. Icons: Material Symbols; an app that is not installed shows its own store icon (`res/drawable/store_icon_*`), an
+   app outside LibreHU a symbol on a tonal square.
+
+## Banned (anti-slop)
+
+Gradients on buttons or surfaces, blur / glass, card inside card, decorative pills around static metadata,
+illustrations of people in empty states, decorative or looping motion, arbitrary values, a generic three-card
+"features" grid.
+
+## Checking
+
+- Build and tests: `./gradlew :app:testDebugUnitTest :app:assembleRelease`.
+- Renders without a device: Robolectric with `@GraphicsMode(NATIVE)` and `captureToImage()`, at
+  `w1280dp-h720dp-land-mdpi` (head unit) and a phone size in portrait, light and dark.

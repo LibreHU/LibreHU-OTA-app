@@ -153,57 +153,10 @@ fun OtaApp(
             onRebootRecovery = { repo.rebootRecovery() },
             content = content,
         )
-    } else Row(Modifier.fillMaxSize().background(CarColors.Background)) {
-        NavigationRail(
-            containerColor = CarColors.Surface,
-            modifier = Modifier.fillMaxHeight(),
-            header = { Spacer(Modifier.height(8.dp)) },
-        ) {
-            for (p in Page.entries) {
-                val count =
-                    when (p) {
-                        Page.UPDATES -> updates
-                        Page.DOWNLOADS -> running
-                        else -> 0
-                    }
-                NavigationRailItem(
-                    selected = page == p && details == null,
-                    onClick = {
-                        page = p
-                        details = null
-                    },
-                    icon = {
-                        BadgedBox(badge = { if (count > 0) Badge(containerColor = CarColors.Accent, contentColor = CarColors.OnAccent) { Text("$count") } }) {
-                            Icon(p.icon, null)
-                        }
-                    },
-                    label = { Text(stringResource(p.label), fontSize = 13.sp, maxLines = 1) },
-                    colors =
-                        NavigationRailItemDefaults.colors(
-                            selectedIconColor = CarColors.OnAccent,
-                            selectedTextColor = CarColors.Accent,
-                            indicatorColor = CarColors.Accent,
-                            unselectedIconColor = CarColors.TextDim,
-                            unselectedTextColor = CarColors.TextDim,
-                        ),
-                    modifier = Modifier.padding(vertical = 4.dp),
-                )
-            }
-        }
-        Column(Modifier.weight(1f).fillMaxHeight()) {
-            val context = LocalContext.current
-            val d = details
-            TopBar(
-                title = if (d != null) apps.firstOrNull { it.app.packageName == d }?.app?.name.orEmpty() else stringResource(page.label),
-                subtitle = if (d == null) status(context, busy, message, repo.lastCheck, offline) else null,
-                onBack = if (d != null) ({ details = null }) else null,
-                onRefresh = if (d == null && page != Page.SETTINGS && page != Page.COMPILE && page != Page.INFO) ({ repo.check() }) else null,
-                busy = busy,
-                onBulk = { bulk = true },
-                onReboot = { repo.reboot() },
-                onRebootRecovery = { repo.rebootRecovery() },
-            )
-            content()
+    } else {
+        // Every other look (the launcher's modern and retro styles, phones, tablets): the store (store/StoreApp).
+        org.librehu.ota.ui.store.StoreTheme {
+            org.librehu.ota.ui.store.StoreApp(repo, open, onBulk = { bulk = true })
         }
     }
     apps.firstOrNull { it.needsChoice }?.let { ChoiceDialogs(it, repo) }
@@ -214,68 +167,9 @@ fun OtaApp(
     if (setup == true) org.librehu.ota.ui.setup.QuickSetup(repo)
 }
 
-@Composable
-private fun TopBar(
-    title: String,
-    subtitle: String?,
-    onBack: (() -> Unit)?,
-    onRefresh: (() -> Unit)?,
-    busy: Boolean,
-    onBulk: () -> Unit,
-    onReboot: () -> Unit,
-    onRebootRecovery: () -> Unit,
-) {
-    var menu by remember { mutableStateOf(false) }
-    Column {
-        Row(
-            Modifier.fillMaxWidth().padding(start = if (onBack != null) 8.dp else 24.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (onBack != null) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = CarColors.Text)
-                }
-                Spacer(Modifier.width(4.dp))
-            }
-            Column(Modifier.weight(1f)) {
-                Text(title, color = CarColors.Text, fontSize = 24.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (subtitle != null) Text(subtitle, color = CarColors.TextDim, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            if (onRefresh != null) {
-                IconButton(onClick = onRefresh, enabled = !busy) {
-                    Icon(Icons.Default.Refresh, stringResource(R.string.check), tint = if (busy) CarColors.TextDim else CarColors.Text, modifier = Modifier.size(28.dp))
-                }
-            }
-            IconButton(onClick = onBulk) {
-                Icon(Icons.Default.SystemUpdateAlt, stringResource(R.string.bulk_title), tint = CarColors.Text, modifier = Modifier.size(28.dp))
-            }
-            Box {
-                IconButton(onClick = { menu = true }) {
-                    Icon(Icons.Default.PowerSettingsNew, stringResource(R.string.reboot), tint = CarColors.Text, modifier = Modifier.size(28.dp))
-                }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.reboot)) }, onClick = {
-                        menu = false
-                        onReboot()
-                    })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.reboot_recovery)) }, onClick = {
-                        menu = false
-                        onRebootRecovery()
-                    })
-                }
-            }
-        }
-        if (busy) {
-            LinearProgressIndicator(Modifier.fillMaxWidth().height(2.dp), color = CarColors.Accent, trackColor = CarColors.Background)
-        } else {
-            Spacer(Modifier.height(2.dp))
-        }
-    }
-}
-
 /** /system installs waiting for TWRP, and the button that reboots into it. */
 @Composable
-private fun RecoveryBanner(
+internal fun RecoveryBanner(
     apps: List<String>,
     reboot: () -> Unit,
 ) {
@@ -301,7 +195,7 @@ private fun RecoveryBanner(
 }
 
 /** State of the last check: running, GitHub limit, error, or when it was. */
-private fun status(
+internal fun status(
     context: Context,
     busy: Boolean,
     message: String?,

@@ -188,7 +188,7 @@ fun AppDetailsScreen(
  * back to, or put in /system.
  */
 @Composable
-private fun VersionsCard(
+internal fun VersionsCard(
     s: AppState,
     repo: AppRepository,
     root: Boolean,

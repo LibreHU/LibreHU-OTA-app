@@ -59,8 +59,21 @@ data class CarPalette(
 object CarColors {
     private var base: CarPalette by mutableStateOf(CarPalette.of(true))
 
-    /** The app's palette, or LibreHU Launcher's retro one when its style is retro (same light / dark only). */
+    /**
+     * Palette of the store look (store/StoreTheme: Material 3 Expressive scheme) while it is on screen, so the pages
+     * shared with the car styles take its surfaces; null otherwise.
+     */
+    var store: CarPalette? by mutableStateOf(null)
+
+    /** The app's palette: the store's while it is shown, else [source]. */
     var palette: CarPalette
+        get() = store ?: source
+        set(value) {
+            base = value
+        }
+
+    /** The app's palette, or LibreHU Launcher's retro one when its style is retro (same light / dark only). */
+    val source: CarPalette
         get() = RetroLook.palette?.takeIf { it.dark == base.dark || RetroLook.factory || RetroLook.ambient }?.let { r ->
             base.copy(
                 background = r.background,
@@ -72,9 +85,6 @@ object CarColors {
                 textDim = r.textDim,
             )
         } ?: base
-        set(value) {
-            base = value
-        }
 
     val Background: Color get() = palette.background
     val Surface: Color get() = palette.surface

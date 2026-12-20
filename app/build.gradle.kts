@@ -74,6 +74,7 @@ dependencies {
     implementation(composeBom)
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
+    implementation(libs.compose.material3.navigation.suite)
     implementation(libs.compose.material.icons)
     implementation(libs.core.ktx)
     implementation(libs.activity.compose)
