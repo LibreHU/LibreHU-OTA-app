@@ -388,4 +388,5 @@
     <string name="store_more_options">更多选项</string>
     <string name="store_downloads_more">另有 %1$d 个等待中</string>
     <string name="store_downloads_open">查看</string>
+    <string name="store_featured">精选</string>
 </resources>

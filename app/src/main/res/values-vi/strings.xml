@@ -388,4 +388,5 @@
     <string name="store_more_options">Tùy chọn khác</string>
     <string name="store_downloads_more">+%1$d đang chờ</string>
     <string name="store_downloads_open">Xem</string>
+    <string name="store_featured">Nổi bật</string>
 </resources>

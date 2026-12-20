@@ -90,10 +90,12 @@ data class StoreDims(
     val heroIcon: Dp,
     /** Height of a screenshot in an app's page. */
     val shotHeight: Dp,
+    /** Width of a large item of the featured carousel (its height is 9 / 16 of it, as the screenshots). */
+    val featureWidth: Dp,
 ) {
     companion object {
-        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp)
-        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 104.dp, heroIcon = 72.dp, shotHeight = 200.dp)
+        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp, featureWidth = 440.dp)
+        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 120.dp, heroIcon = 72.dp, shotHeight = 200.dp, featureWidth = 320.dp)
     }
 }
 

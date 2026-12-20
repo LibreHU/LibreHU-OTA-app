@@ -390,4 +390,5 @@
     <string name="store_more_options">Mais opções</string>
     <string name="store_downloads_more">+%1$d na fila</string>
     <string name="store_downloads_open">Ver</string>
+    <string name="store_featured">Destaques</string>
 </resources>

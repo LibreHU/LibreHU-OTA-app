@@ -390,4 +390,5 @@
     <string name="store_more_options">Meer opties</string>
     <string name="store_downloads_more">+%1$d wachtend</string>
     <string name="store_downloads_open">Bekijken</string>
+    <string name="store_featured">Uitgelicht</string>
 </resources>

@@ -389,4 +389,5 @@
     <string name="store_more_options">More options</string>
     <string name="store_downloads_more">+%1$d waiting</string>
     <string name="store_downloads_open">View</string>
+    <string name="store_featured">Featured</string>
 </resources>

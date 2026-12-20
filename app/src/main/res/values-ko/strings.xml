@@ -388,4 +388,5 @@
     <string name="store_more_options">옵션 더보기</string>
     <string name="store_downloads_more">+%1$d개 대기 중</string>
     <string name="store_downloads_open">보기</string>
+    <string name="store_featured">추천</string>
 </resources>

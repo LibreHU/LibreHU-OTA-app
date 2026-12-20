@@ -388,4 +388,5 @@
     <string name="store_more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="store_downloads_more">+%1$d รอคิว</string>
     <string name="store_downloads_open">ดู</string>
+    <string name="store_featured">แนะนำ</string>
 </resources>

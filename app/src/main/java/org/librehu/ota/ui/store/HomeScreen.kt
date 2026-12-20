@@ -72,6 +72,7 @@ fun HomeScreen(
     val settings by OtaSettingsStore.get(context).collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     val updates = apps.filter { it.updateAvailable && it.app.packageName !in settings.ignored }
+    val featured = rememberFeatured(apps)
 
     Column(Modifier.fillMaxSize()) {
         Row(
@@ -109,6 +110,14 @@ fun HomeScreen(
                 }
                 if (updates.isNotEmpty()) {
                     item { UpdatesCard(updates, onUpdateAll = { repo.updateAll() }, onSee = onUpdates) }
+                }
+                if (featured.isNotEmpty()) {
+                    item(key = "featured") {
+                        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                            SectionHeader(stringResource(R.string.store_featured), Modifier.padding(horizontal = dims.gutter))
+                            FeaturedCarousel(featured, show)
+                        }
+                    }
                 }
                 for (shelf in Shelf.entries) {
                     val onShelf = apps.filter { it.shelf == shelf }

@@ -390,4 +390,5 @@
     <string name="store_more_options">Diğer seçenekler</string>
     <string name="store_downloads_more">+%1$d bekliyor</string>
     <string name="store_downloads_open">Göster</string>
+    <string name="store_featured">Öne çıkanlar</string>
 </resources>
