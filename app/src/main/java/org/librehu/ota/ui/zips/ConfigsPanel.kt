@@ -39,6 +39,7 @@ import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
+import org.librehu.ota.ui.components.carText
 
 /**
  * Configuration files (audio policy, CAN box config…) and recovery zips: those of the catalogue, or files chosen on the
@@ -92,20 +93,20 @@ fun ConfigsPanel() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(stringResource(R.string.cfg_hint), color = CarColors.TextDim, fontSize = 15.sp)
+            Text(stringResource(R.string.cfg_hint), color = CarColors.TextDim, style = carText(15))
             if (running != null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-            result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, fontSize = 15.sp) }
+            result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, style = carText(15)) }
         }
         item { SectionTitle(stringResource(R.string.cfg_catalog)) }
-        if (items.isEmpty()) item { Text(stringResource(R.string.cfg_catalog_empty), color = CarColors.TextDim, fontSize = 14.sp) }
+        if (items.isEmpty()) item { Text(stringResource(R.string.cfg_catalog_empty), color = CarColors.TextDim, style = carText(14)) }
         items(items, key = { it.id }) { c ->
             Card {
-                Text(c.name, color = CarColors.Text, fontSize = 18.sp)
-                if (c.description.isNotEmpty()) Text(c.description, color = CarColors.TextDim, fontSize = 14.sp)
+                Text(c.name, color = CarColors.Text, style = carText(18))
+                if (c.description.isNotEmpty()) Text(c.description, color = CarColors.TextDim, style = carText(14))
                 Text(
                     if (c.type == ConfigType.FILE) "→ ${c.dest}" else stringResource(R.string.cfg_type_zip),
                     color = CarColors.TextDim,
-                    fontSize = 13.sp,
+                    style = carText(13),
                 )
                 Pill(stringResource(if (c.type == ConfigType.FILE) R.string.cfg_apply else R.string.cfg_flash), enabled = running == null) {
                     confirm = c
@@ -115,7 +116,7 @@ fun ConfigsPanel() {
         item {
             Card {
                 SectionTitle(stringResource(R.string.cfg_local_file))
-                Text(stringResource(R.string.cfg_local_file_hint), color = CarColors.TextDim, fontSize = 14.sp)
+                Text(stringResource(R.string.cfg_local_file_hint), color = CarColors.TextDim, style = carText(14))
                 OutlinedTextField(
                     value = dest,
                     onValueChange = { dest = it.trim() },
@@ -148,7 +149,7 @@ fun ConfigsPanel() {
         item {
             Card {
                 SectionTitle(stringResource(R.string.cfg_local_zip))
-                Text(stringResource(R.string.cfg_local_zip_hint), color = CarColors.TextDim, fontSize = 14.sp)
+                Text(stringResource(R.string.cfg_local_zip_hint), color = CarColors.TextDim, style = carText(14))
                 Pill(stringResource(R.string.cfg_pick_zip), enabled = running == null) {
                     pickZip.launch(arrayOf("application/zip", "application/octet-stream"))
                 }

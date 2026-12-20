@@ -93,7 +93,7 @@ private fun AppTile(
 ) {
     Card(onClick = { show(s.app.packageName) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(s.app.packageName, s.installed)
+            AppIcon(s)
             Gap()
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 TitleLine(s.app.name, if (s.installed) installedLine(s) else s.app.description.ifEmpty { s.app.repo })

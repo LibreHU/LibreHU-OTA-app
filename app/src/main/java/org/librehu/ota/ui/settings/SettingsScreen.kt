@@ -48,6 +48,7 @@ import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
 import org.librehu.ota.ui.components.SwitchLine
 import java.io.File
+import org.librehu.ota.ui.components.carText
 
 /** Edition and root, checks, installs, /system, sources, storage, about. */
 @Composable
@@ -138,7 +139,7 @@ fun SettingsScreen(repo: AppRepository) {
                     Body(stringResource(R.string.set_ignored, s.ignored.size))
                     for (pkg in s.ignored.sorted()) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(apps.firstOrNull { it.app.packageName == pkg }?.app?.name ?: pkg, color = CarColors.Text, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                            Text(apps.firstOrNull { it.app.packageName == pkg }?.app?.name ?: pkg, color = CarColors.Text, style = carText(15), modifier = Modifier.weight(1f))
                             Pill(stringResource(R.string.unignore), small = true) { repo.setIgnored(pkg, false) }
                         }
                     }
@@ -204,7 +205,7 @@ fun SettingsScreen(repo: AppRepository) {
                     },
                     singleLine = true,
                     label = { Text(stringResource(R.string.set_zips_index)) },
-                    placeholder = { Text(Zips.INDEX_URL, fontSize = 12.sp) },
+                    placeholder = { Text(Zips.INDEX_URL, style = carText(12)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -214,7 +215,7 @@ fun SettingsScreen(repo: AppRepository) {
                 SectionTitle(stringResource(R.string.set_storage))
                 SwitchLine(stringResource(R.string.set_keep_apks), s.keepApks) { on -> set { it.copy(keepApks = on) } }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.set_cache_size, Transfers.size(context, cacheSize)), color = CarColors.TextDim, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.set_cache_size, Transfers.size(context, cacheSize)), color = CarColors.TextDim, style = carText(14), modifier = Modifier.weight(1f))
                     Pill(stringResource(R.string.set_cache_clear), small = true, enabled = cacheSize > 0) {
                         apkCache(context).forEach { it.delete() }
                         cacheSize = 0

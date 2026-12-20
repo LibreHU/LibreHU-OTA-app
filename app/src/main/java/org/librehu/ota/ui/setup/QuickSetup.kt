@@ -52,6 +52,7 @@ import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.Ring
 import org.librehu.ota.ui.components.SectionTitle
+import org.librehu.ota.ui.components.carText
 import org.librehu.ota.ui.components.statusLabel
 
 /** Whether the quick setup is shown: at the first start, then from the settings. */
@@ -105,7 +106,7 @@ fun QuickSetup(repo: AppRepository) {
     Column(Modifier.fillMaxSize().background(CarColors.Background)) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.setup_title), color = CarColors.Text, fontSize = 24.sp, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.setup_title), color = CarColors.Text, style = carText(24), fontWeight = FontWeight.Medium)
                 Hint(stringResource(R.string.setup_step, step + 1, 4))
             }
             Pill(stringResource(R.string.setup_skip), small = true) { QuickSetupState.close(context) }
@@ -222,10 +223,10 @@ private fun AppChoice(
                 colors = CheckboxDefaults.colors(checkedColor = CarColors.Accent, checkmarkColor = CarColors.OnAccent),
             )
             Spacer(Modifier.width(8.dp))
-            AppIcon(s.app.packageName, s.installed, size = 44.dp)
+            AppIcon(s, 44.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(s.app.name, color = CarColors.Text, fontSize = 17.sp)
+                Text(s.app.name, color = CarColors.Text, style = carText(17))
                 Hint(listOf(s.app.description, statusLabel(s).first, s.release?.versionName.orEmpty()).filter { it.isNotBlank() }.joinToString(" · "))
             }
         }
@@ -236,10 +237,10 @@ private fun AppChoice(
 private fun AppProgress(s: AppState) {
     Card {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(s.app.packageName, s.installed, size = 44.dp)
+            AppIcon(s, 44.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(s.app.name, color = CarColors.Text, fontSize = 17.sp)
+                Text(s.app.name, color = CarColors.Text, style = carText(17))
                 val (label, _) = statusLabel(s)
                 val t = s.task
                 Hint(if (t is Task.Failed) "$label: ${t.message}" else label)

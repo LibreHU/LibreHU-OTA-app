@@ -51,8 +51,10 @@ import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
 import org.librehu.ota.ui.components.TaskProgress
 import org.librehu.ota.ui.components.TitleLine
+import org.librehu.ota.ui.components.carText
 import org.librehu.ota.ui.components.errorText
 import org.librehu.ota.ui.components.isoDate
+import org.librehu.ota.ui.components.storeTarget
 import org.librehu.ota.ui.components.updateLine
 import org.librehu.ota.ui.components.working
 
@@ -89,7 +91,7 @@ fun UpdatesScreen(
                     Text(
                         pluralStringResource(R.plurals.updates_title, pending.size, pending.size),
                         color = CarColors.Text,
-                        fontSize = 18.sp,
+                        style = carText(18),
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.weight(1f),
                     )
@@ -103,7 +105,7 @@ fun UpdatesScreen(
             items(ignored, key = { "ignored-" + it.app.packageName }) { s ->
                 Card(onClick = { show(s.app.packageName) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        AppIcon(s.app.packageName, s.installed, 44.dp)
+                        AppIcon(s, 44.dp)
                         Gap()
                         TitleLine(s.app.name, updateLine(s), Modifier.weight(1f))
                         Pill(stringResource(R.string.unignore), small = true) { repo.setIgnored(s.app.packageName, false) }
@@ -126,7 +128,7 @@ private fun UpdateItem(
     val r = s.release
     Card(onClick = { show(s.app.packageName) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(s.app.packageName, s.installed)
+            AppIcon(s)
             Gap()
             Column(Modifier.weight(1f)) {
                 TitleLine(
@@ -139,7 +141,7 @@ private fun UpdateItem(
                 )
             }
             if (r != null && !s.working) {
-                IconButton(onClick = { expanded = !expanded }) {
+                IconButton(onClick = { expanded = !expanded }, modifier = Modifier.storeTarget()) {
                     Icon(
                         if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                         stringResource(R.string.details_whats_new),
@@ -179,11 +181,11 @@ fun ChangesList(
             Text(
                 stringResource(if (ch.added.isNotEmpty()) R.string.changes_added else R.string.changes_removed, lines.size),
                 color = CarColors.Accent,
-                fontSize = 14.sp,
+                style = carText(14),
                 fontWeight = FontWeight.Medium,
             )
             Column(Modifier.heightIn(max = 240.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                for (line in lines.take(40)) Text("• $line", color = CarColors.Text, fontSize = 14.sp)
+                for (line in lines.take(40)) Text("• $line", color = CarColors.Text, style = carText(14))
                 if (lines.size > 40) Hint("…")
             }
         }

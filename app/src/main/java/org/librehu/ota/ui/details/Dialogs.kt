@@ -54,6 +54,7 @@ import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.WarningColor
+import org.librehu.ota.ui.components.carText
 
 /** The choice an install of [s] waits for, whatever page is shown. */
 @Composable
@@ -171,7 +172,7 @@ private fun SystemDialog(
                 }
                 if (plan.otherSignature) Text(stringResource(R.string.system_other_signature), color = ErrorColor)
                 if (plan.manager != null) Hint(stringResource(R.string.system_module_text, plan.manager.label)) else Hint(stringResource(R.string.system_no_module))
-                if (plan.needsMetamodule) Text(stringResource(R.string.system_metamodule), color = WarningColor, fontSize = 13.sp)
+                if (plan.needsMetamodule) Text(stringResource(R.string.system_metamodule), color = WarningColor, style = carText(13))
                 Hint(stringResource(R.string.system_warning))
             }
         },
@@ -235,7 +236,7 @@ fun LogsDialog(
                 else ->
                     SelectionContainer {
                         LazyColumn(Modifier.heightIn(max = 400.dp), state = state) {
-                            items(l) { line -> Text(line, color = logColor(line), fontSize = 11.sp, fontFamily = FontFamily.Monospace) }
+                            items(l) { line -> Text(line, color = logColor(line), style = carText(11), fontFamily = FontFamily.Monospace) }
                         }
                     }
             }
@@ -317,11 +318,11 @@ fun BulkSystemDialog(
                         ) {
                             Checkbox(checked = pkg in picked, onCheckedChange = { on -> picked = if (on) picked + pkg else picked - pkg })
                             Column(Modifier.weight(1f)) {
-                                Text(s.app.name, color = CarColors.Text, fontSize = 16.sp)
+                                Text(s.app.name, color = CarColors.Text, style = carText(16))
                                 Text(
                                     what + if (s.systemCode != null) " · /system" else "",
                                     color = CarColors.TextDim,
-                                    fontSize = 13.sp,
+                                    style = carText(13),
                                 )
                             }
                         }
@@ -385,7 +386,7 @@ fun UninstallDialog(
                 }
                 if (system) {
                     Text(stringResource(R.string.uninstall_system_text))
-                    Text(stringResource(R.string.uninstall_system_warning), color = WarningColor, fontSize = 13.sp)
+                    Text(stringResource(R.string.uninstall_system_warning), color = WarningColor, style = carText(13))
                 }
                 if (s.systemCode != null && !root) Hint(stringResource(R.string.uninstall_system_root))
             }

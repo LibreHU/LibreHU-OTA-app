@@ -46,6 +46,7 @@ import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
 import org.librehu.ota.ui.components.SwitchLine
+import org.librehu.ota.ui.components.carText
 
 /**
  * Native compilation ([AppCompiler]), as in LibreHU-service → Tweaks: the catalogue's installed apps and the added
@@ -102,7 +103,7 @@ fun CompileScreen() {
             Card {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(a.label, color = CarColors.Text, fontSize = 17.sp)
+                        Text(a.label, color = CarColors.Text, style = carText(17))
                         Hint("${a.pkg} · $state")
                     }
                     Spacer(Modifier.width(10.dp))
@@ -159,7 +160,7 @@ private fun AddAppDialog(
                                 onDismiss()
                             }.padding(vertical = 10.dp),
                         ) {
-                            Text(label, color = CarColors.Text, fontSize = 17.sp)
+                            Text(label, color = CarColors.Text, style = carText(17))
                             Hint(pkg)
                         }
                     }

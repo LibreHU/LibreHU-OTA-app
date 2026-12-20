@@ -66,6 +66,7 @@ import org.librehu.ota.ui.components.ScreenshotStrip
 import org.librehu.ota.ui.components.SectionTitle
 import org.librehu.ota.ui.components.StatusChip
 import org.librehu.ota.ui.components.TaskProgress
+import org.librehu.ota.ui.components.carText
 import org.librehu.ota.ui.components.errorText
 import org.librehu.ota.ui.components.isoDate
 import org.librehu.ota.ui.components.statusLabel
@@ -108,14 +109,14 @@ fun AppDetailsScreen(
                     AppIcon(pkg, s.installed, 88.dp)
                     Spacer(Modifier.width(20.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(s.app.name, color = CarColors.Text, fontSize = 26.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(s.app.name, color = CarColors.Text, style = carText(26), fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Hint("$pkg · github.com/${s.app.repo}")
                         val (label, accent) = statusLabel(s)
                         StatusChip(label, accent)
                     }
                     AppAction(s, repo, open)
                 }
-                if (s.app.description.isNotEmpty()) Text(s.app.description, color = CarColors.Text, fontSize = 16.sp)
+                if (s.app.description.isNotEmpty()) Text(s.app.description, color = CarColors.Text, style = carText(16))
                 if (s.working || s.task != org.librehu.ota.data.Task.Idle) TaskProgress(s)
                 if (!s.working) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -159,7 +160,7 @@ fun AppDetailsScreen(
                 InfoRow("/system", s.systemName?.let { "$it (${s.systemCode})" } ?: none)
                 InfoRow(stringResource(R.string.details_available), s.release?.let { "${it.versionName} (${it.versionCode})" } ?: (s.checkError ?: "—"))
                 InfoRow(stringResource(R.string.details_branch), repo.branchOf(s.app, edition))
-                if (s.app.betaFor(edition).isNotEmpty()) Text(stringResource(R.string.beta_channel_sub), color = CarColors.TextDim, fontSize = 14.sp)
+                if (s.app.betaFor(edition).isNotEmpty()) Text(stringResource(R.string.beta_channel_sub), color = CarColors.TextDim, style = carText(14))
                 s.release?.let { r ->
                     isoDate(r.publishedAt).takeIf { it.isNotEmpty() }?.let { InfoRow(stringResource(R.string.details_published), it) }
                     if (r.size > 0) InfoRow(stringResource(R.string.details_size), Transfers.size(context, r.size))
@@ -171,7 +172,7 @@ fun AppDetailsScreen(
                 item {
                     Card {
                         SectionTitle(stringResource(R.string.details_whats_new))
-                        if (r.summary.isNotEmpty()) Text(r.summary, color = CarColors.Text, fontSize = 15.sp)
+                        if (r.summary.isNotEmpty()) Text(r.summary, color = CarColors.Text, style = carText(15))
                         ChangesList(s, repo, r)
                     }
                 }
@@ -216,7 +217,7 @@ internal fun VersionsCard(
         }
         Hint(stringResource(R.string.versions_hint))
         if (loading) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-        error?.let { Text(it, color = ErrorColor, fontSize = 14.sp) }
+        error?.let { Text(it, color = ErrorColor, style = carText(14)) }
         val l = list
         if (l != null && l.isEmpty()) Hint(stringResource(R.string.versions_none))
         for (r in l.orEmpty()) {
@@ -261,7 +262,7 @@ private fun VersionRow(
         Text(
             "${r.versionName} (${r.versionCode})" + tags.joinToString("") { " · $it" },
             color = color,
-            fontSize = 16.sp,
+            style = carText(16),
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -269,7 +270,7 @@ private fun VersionRow(
         Text(
             listOf(isoDate(r.publishedAt), r.summary).filter { it.isNotEmpty() }.joinToString(" · "),
             color = if (selected) CarColors.OnAccent else CarColors.TextDim,
-            fontSize = 13.sp,
+            style = carText(13),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )

@@ -153,18 +153,26 @@ fun OtaApp(
             onRebootRecovery = { repo.rebootRecovery() },
             content = content,
         )
+    }
+    // Choices an install waits for, the bulk /system install and the quick setup, over every page.
+    val dialogs: @Composable () -> Unit = {
+        apps.firstOrNull { it.needsChoice }?.let { ChoiceDialogs(it, repo) }
+        if (bulk) org.librehu.ota.ui.details.BulkSystemDialog(repo) { bulk = false }
+        // Quick setup over everything: at the first start, or from the settings.
+        val setup by org.librehu.ota.ui.setup.QuickSetupState.shown
+            .collectAsStateWithLifecycle()
+        if (setup == true) org.librehu.ota.ui.setup.QuickSetup(repo)
+    }
+    if (carStyled) {
+        dialogs()
     } else {
-        // Every other look (the launcher's modern and retro styles, phones, tablets): the store (store/StoreApp).
+        // Every other look (the launcher's modern and retro styles, phones, tablets): the store (store/StoreApp),
+        // its dialogs in the same theme.
         org.librehu.ota.ui.store.StoreTheme {
             org.librehu.ota.ui.store.StoreApp(repo, open, onBulk = { bulk = true })
+            dialogs()
         }
     }
-    apps.firstOrNull { it.needsChoice }?.let { ChoiceDialogs(it, repo) }
-    if (bulk) org.librehu.ota.ui.details.BulkSystemDialog(repo) { bulk = false }
-    // Quick setup over everything: at the first start, or from the settings.
-    val setup by org.librehu.ota.ui.setup.QuickSetupState.shown
-        .collectAsStateWithLifecycle()
-    if (setup == true) org.librehu.ota.ui.setup.QuickSetup(repo)
 }
 
 /** /system installs waiting for TWRP, and the button that reboots into it. */

@@ -83,8 +83,8 @@ fun AppAction(
         is Task.Downloading -> {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Ring(t.progress)
-                IconButton(onClick = { repo.pause(pkg) }) { Icon(Icons.Default.Pause, stringResource(R.string.tr_pause), tint = CarColors.Text) }
-                IconButton(onClick = { repo.cancel(pkg) }) {
+                IconButton(onClick = { repo.pause(pkg) }, modifier = Modifier.storeTarget()) { Icon(Icons.Default.Pause, stringResource(R.string.tr_pause), tint = CarColors.Text) }
+                IconButton(onClick = { repo.cancel(pkg) }, modifier = Modifier.storeTarget()) {
                     Icon(Icons.Default.Close, stringResource(android.R.string.cancel), tint = CarColors.Text)
                 }
             }
@@ -93,10 +93,10 @@ fun AppAction(
         is Task.Paused -> {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Ring(t.progress, paused = true)
-                IconButton(onClick = { repo.resume(pkg) }) {
+                IconButton(onClick = { repo.resume(pkg) }, modifier = Modifier.storeTarget()) {
                     Icon(Icons.Default.PlayArrow, stringResource(R.string.tr_resume), tint = CarColors.Accent)
                 }
-                IconButton(onClick = { repo.cancel(pkg) }) {
+                IconButton(onClick = { repo.cancel(pkg) }, modifier = Modifier.storeTarget()) {
                     Icon(Icons.Default.Close, stringResource(android.R.string.cancel), tint = CarColors.Text)
                 }
             }
@@ -123,7 +123,7 @@ fun Ring(
         val color = if (paused) CarColors.TextDim else CarColors.Accent
         if (progress >= 0) {
             CircularProgressIndicator(progress = { progress }, color = color, trackColor = CarColors.SurfaceHigh, modifier = Modifier.size(44.dp))
-            Text("${(progress * 100).toInt()}", color = CarColors.Text, fontSize = 12.sp)
+            Text("${(progress * 100).toInt()}", color = CarColors.Text, style = carText(12))
         } else {
             CircularProgressIndicator(color = color, trackColor = CarColors.SurfaceHigh, modifier = Modifier.size(44.dp))
         }
@@ -164,7 +164,7 @@ fun TaskProgress(s: AppState) {
             Text(
                 stringResource(R.string.install_failed, t.message),
                 color = ErrorColor,
-                fontSize = 14.sp,
+                style = carText(14),
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
             )
         Task.Done -> Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) { Hint(stringResource(R.string.installed_ok)) }
@@ -172,7 +172,7 @@ fun TaskProgress(s: AppState) {
             Text(
                 stringResource(R.string.reboot_needed),
                 color = CarColors.Accent,
-                fontSize = 14.sp,
+                style = carText(14),
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         else -> {}

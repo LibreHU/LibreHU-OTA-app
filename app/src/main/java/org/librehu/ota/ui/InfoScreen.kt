@@ -34,6 +34,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.pm.PackageInfoCompat
 import org.librehu.ota.R
+import org.librehu.ota.ui.components.carText
 
 /*
  * Infos: the Appropriate Legal Notices of the app (GNU AGPL v3 section 5 d) and the notices of the other projects it
@@ -92,11 +93,11 @@ fun InfoContent(modifier: Modifier = Modifier) {
     ) {
         item {
             Column {
-                Text(stringResource(R.string.app_name), color = infoText, fontSize = 24.sp, fontWeight = FontWeight.Medium)
-                Text(stringResource(R.string.info_version, version), color = infoDim, fontSize = 16.sp)
+                Text(stringResource(R.string.app_name), color = infoText, style = carText(24), fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.info_version, version), color = infoDim, style = carText(16))
             }
         }
-        item { Text(stringResource(R.string.info_based_on), color = infoAccent, fontSize = 18.sp, fontWeight = FontWeight.Medium) }
+        item { Text(stringResource(R.string.info_based_on), color = infoAccent, style = carText(18), fontWeight = FontWeight.Medium) }
         item { InfoParagraph(stringResource(R.string.info_copyright)) }
         item { InfoParagraph(stringResource(R.string.info_licence)) }
         item { InfoParagraph(stringResource(R.string.info_source, INFO_SOURCE)) }
@@ -110,8 +111,8 @@ fun InfoContent(modifier: Modifier = Modifier) {
         if (INFO_NOTICES.isNotEmpty()) {
             item {
                 Column(Modifier.padding(top = 12.dp)) {
-                    Text(stringResource(R.string.info_others), color = infoAccent, fontSize = 18.sp, fontWeight = FontWeight.Medium)
-                    Text(stringResource(R.string.info_others_hint), color = infoDim, fontSize = 15.sp)
+                    Text(stringResource(R.string.info_others), color = infoAccent, style = carText(18), fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.info_others_hint), color = infoDim, style = carText(15))
                 }
             }
             items(INFO_NOTICES) { n -> NoticeRow(n) { res -> shown = n.name to res } }
@@ -129,9 +130,9 @@ fun InfoColumn(modifier: Modifier = Modifier) {
     val agpl = stringResource(R.string.info_licence_text)
     val terms = stringResource(R.string.info_terms)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.app_name), color = infoText, fontSize = 24.sp, fontWeight = FontWeight.Medium)
-        Text(stringResource(R.string.info_version, version), color = infoDim, fontSize = 16.sp)
-        Text(stringResource(R.string.info_based_on), color = infoAccent, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+        Text(stringResource(R.string.app_name), color = infoText, style = carText(24), fontWeight = FontWeight.Medium)
+        Text(stringResource(R.string.info_version, version), color = infoDim, style = carText(16))
+        Text(stringResource(R.string.info_based_on), color = infoAccent, style = carText(18), fontWeight = FontWeight.Medium)
         InfoParagraph(stringResource(R.string.info_copyright))
         InfoParagraph(stringResource(R.string.info_licence))
         InfoParagraph(stringResource(R.string.info_source, INFO_SOURCE))
@@ -141,8 +142,8 @@ fun InfoColumn(modifier: Modifier = Modifier) {
             InfoChip(terms) { shown = terms to R.raw.licence_terms }
         }
         if (INFO_NOTICES.isNotEmpty()) {
-            Text(stringResource(R.string.info_others), color = infoAccent, fontSize = 18.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 12.dp))
-            Text(stringResource(R.string.info_others_hint), color = infoDim, fontSize = 15.sp)
+            Text(stringResource(R.string.info_others), color = infoAccent, style = carText(18), fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 12.dp))
+            Text(stringResource(R.string.info_others_hint), color = infoDim, style = carText(15))
             INFO_NOTICES.forEach { n -> NoticeRow(n) { res -> shown = n.name to res } }
         }
     }
@@ -178,7 +179,7 @@ private fun LicenceTextDialog(title: String, res: Int, onDismiss: () -> Unit) {
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                items(paragraphs) { p -> Text(p, color = infoText, fontSize = 14.sp, fontFamily = FontFamily.Monospace) }
+                items(paragraphs) { p -> Text(p, color = infoText, style = carText(14), fontFamily = FontFamily.Monospace) }
             }
         }
     }
@@ -190,14 +191,14 @@ private fun InfoBar(title: String, onClose: () -> Unit) {
         Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, color = infoText, fontSize = 22.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+        Text(title, color = infoText, style = carText(22), fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
         InfoChip(stringResource(R.string.info_close), onClick = onClose)
     }
 }
 
 @Composable
 private fun InfoParagraph(text: String) {
-    Text(text, color = infoText, fontSize = 16.sp)
+    Text(text, color = infoText, style = carText(16))
 }
 
 @Composable
@@ -211,7 +212,7 @@ private fun InfoChip(label: String, onClick: () -> Unit) {
             .padding(horizontal = 24.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = infoText, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = infoText, style = carText(17), fontWeight = FontWeight.Medium)
     }
 }
 
@@ -228,8 +229,8 @@ private fun NoticeRow(n: InfoNotice, open: (Int) -> Unit) {
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(n.name, color = infoText, fontSize = 17.sp, fontWeight = FontWeight.Medium)
-        Text("${n.author} · ${n.licence}", color = infoDim, fontSize = 15.sp)
-        n.attribution?.let { Text(it, color = infoAccent, fontSize = 15.sp) }
+        Text(n.name, color = infoText, style = carText(17), fontWeight = FontWeight.Medium)
+        Text("${n.author} · ${n.licence}", color = infoDim, style = carText(15))
+        n.attribution?.let { Text(it, color = infoAccent, style = carText(15)) }
     }
 }

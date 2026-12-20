@@ -83,7 +83,7 @@ fun ScreenshotStrip(
                     s.caption,
                 )
                 if (s.caption.isNotEmpty()) {
-                    Text(s.caption, color = CarColors.TextDim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(s.caption, color = CarColors.TextDim, style = carText(12), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -109,7 +109,7 @@ private fun ScreenshotViewer(
                 Text(
                     "${i + 1} / ${shots.size}" + if (s.caption.isNotEmpty()) " · ${s.caption}" else "",
                     color = Color.White,
-                    fontSize = 16.sp,
+                    style = carText(16),
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

@@ -34,6 +34,7 @@ import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
+import org.librehu.ota.ui.components.carText
 
 /** Install from a USB key, offline ([Offline]): the folder picked, its files checked one by one, then installed. */
 @Composable
@@ -71,7 +72,7 @@ fun OfflinePanel() {
                     Text(
                         "${item.name} · ${Transfers.size(context, item.size)}",
                         color = CarColors.Text,
-                        fontSize = 15.sp,
+                        style = carText(15),
                         modifier = Modifier.weight(1f),
                     )
                     when {
@@ -103,8 +104,8 @@ fun OfflinePanel() {
                     }
                 }
                 when {
-                    r != null -> Text(r.first, color = if (r.second) CarColors.Accent else ErrorColor, fontSize = 14.sp)
-                    c != null -> Text(c.detail, color = if (c.ok) CarColors.TextDim else ErrorColor, fontSize = 14.sp)
+                    r != null -> Text(r.first, color = if (r.second) CarColors.Accent else ErrorColor, style = carText(14))
+                    c != null -> Text(c.detail, color = if (c.ok) CarColors.TextDim else ErrorColor, style = carText(14))
                 }
             }
         }

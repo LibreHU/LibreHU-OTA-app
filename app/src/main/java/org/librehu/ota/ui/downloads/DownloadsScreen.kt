@@ -37,6 +37,7 @@ import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
 import org.librehu.ota.ui.components.TaskProgress
 import org.librehu.ota.ui.components.TitleLine
+import org.librehu.ota.ui.components.carText
 import org.librehu.ota.ui.components.dateTime
 import org.librehu.ota.ui.components.updateLine
 import org.librehu.ota.ui.components.working
@@ -78,10 +79,10 @@ fun DownloadsScreen(
         items(history.take(100)) { e ->
             Card {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(e.name, color = CarColors.Text, fontSize = 16.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                    Text(e.name, color = CarColors.Text, style = carText(16), fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                     Hint(dateTime(e.time))
                 }
-                Text("${e.detail} · ${e.result}", color = if (e.ok) CarColors.TextDim else ErrorColor, fontSize = 14.sp)
+                Text("${e.detail} · ${e.result}", color = if (e.ok) CarColors.TextDim else ErrorColor, style = carText(14))
             }
         }
     }
@@ -95,7 +96,7 @@ private fun TransferCard(
 ) {
     Card(onClick = { show(s.app.packageName) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(s.app.packageName, s.installed, 44.dp)
+            AppIcon(s, 44.dp)
             Gap()
             Column(Modifier.weight(1f)) { TitleLine(s.app.name, if (s.release != null) updateLine(s) else null) }
             if (s.working) {

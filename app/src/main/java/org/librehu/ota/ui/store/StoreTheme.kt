@@ -99,6 +99,9 @@ data class StoreDims(
 
 val LocalStoreDims = staticCompositionLocalOf { StoreDims.Phone }
 
+/** True under [StoreTheme]: the pages shared with the car styles then take the store's type scale and targets. */
+val LocalInStore = staticCompositionLocalOf { false }
+
 /**
  * The head unit: LibreHU-service or the stock Jancar services installed, or an Autochips AC8257 / AC8227L board.
  * Elsewhere (phone, tablet) the store keeps Material's sizes, which are already readable at arm's length.
@@ -281,7 +284,7 @@ fun StoreTheme(content: @Composable () -> Unit) {
         CarColors.store = palette
         onDispose { CarColors.store = null }
     }
-    CompositionLocalProvider(LocalStoreDims provides if (car) StoreDims.Car else StoreDims.Phone) {
+    CompositionLocalProvider(LocalStoreDims provides if (car) StoreDims.Car else StoreDims.Phone, LocalInStore provides true) {
         MaterialExpressiveTheme(
             colorScheme = scheme,
             motionScheme = MotionScheme.expressive(),

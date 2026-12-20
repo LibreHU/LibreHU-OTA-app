@@ -47,6 +47,8 @@ import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Pill
+import org.librehu.ota.ui.components.carText
+import org.librehu.ota.ui.components.storeTarget
 
 /**
  * Cars page: car profiles by make for LibreHU service ([CarPacks]), one card per pack, installed with one touch. A
@@ -150,7 +152,7 @@ fun CarsList(
                     leadingIcon = { Icon(Icons.Default.Search, null, tint = CarColors.TextDim) },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
-                            IconButton(onClick = { onQuery("") }) { Icon(Icons.Default.Clear, stringResource(R.string.cars_clear), tint = CarColors.Text) }
+                            IconButton(onClick = { onQuery("") }, modifier = Modifier.storeTarget()) { Icon(Icons.Default.Clear, stringResource(R.string.cars_clear), tint = CarColors.Text) }
                         }
                     },
                     colors =
@@ -179,13 +181,13 @@ fun CarsList(
             Text(
                 if (installed == null) stringResource(R.string.cars_no_service) else stringResource(R.string.cars_hint),
                 color = if (installed == null) ErrorColor else CarColors.TextDim,
-                fontSize = 15.sp,
+                style = carText(15),
             )
             // Its page in the catalog installs or updates it (audit 19/12: the sentence alone had no action).
             if (installed == null) Pill(stringResource(R.string.cars_open_service), selected = true, onClick = onOpenService)
             if (running != null || (packs == null && problem == null)) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-            problem?.let { Text(stringResource(R.string.cars_failed, it), color = ErrorColor, fontSize = 15.sp) }
-            result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, fontSize = 15.sp) }
+            problem?.let { Text(stringResource(R.string.cars_failed, it), color = ErrorColor, style = carText(15)) }
+            result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, style = carText(15)) }
         }
         LazyColumn(
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -193,7 +195,7 @@ fun CarsList(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (packs != null && shown.isEmpty()) {
-                item { Text(stringResource(R.string.cars_none), color = CarColors.TextDim, fontSize = 16.sp) }
+                item { Text(stringResource(R.string.cars_none), color = CarColors.TextDim, style = carText(16)) }
             }
             items(shown, key = { it.pack.id }) { match ->
                 PackCard(match, installed, running, onInstall, onRemove)
@@ -216,7 +218,7 @@ private fun PackCard(
     // Same SHA-256 as the index: exactly the published pack.
     val upToDate = have != null && installed.upToDate(p)
     Card {
-        Text(p.name, color = CarColors.Text, fontSize = 18.sp)
+        Text(p.name, color = CarColors.Text, style = carText(18))
         Text(
             if (p.id == CarPacks.BOXES) {
                 stringResource(R.string.cars_box_types, p.profiles.size)
@@ -224,7 +226,7 @@ private fun PackCard(
                 stringResource(R.string.cars_count, p.cars) + " · " + p.makes.take(4).joinToString(", ") + if (p.makes.size > 4) "…" else ""
             },
             color = CarColors.TextDim,
-            fontSize = 14.sp,
+            style = carText(14),
         )
         // The models the search or the filters found in this pack.
         if (match.models.isNotEmpty()) {
@@ -232,7 +234,7 @@ private fun PackCard(
             Text(
                 stringResource(R.string.cars_models, names.take(MAX_MODELS).joinToString(", ") + if (names.size > MAX_MODELS) " (+${names.size - MAX_MODELS})" else ""),
                 color = CarColors.Accent,
-                fontSize = 14.sp,
+                style = carText(14),
             )
         }
         Text(
@@ -243,7 +245,7 @@ private fun PackCard(
                 else -> stringResource(R.string.cars_update_ready, p.revision)
             },
             color = if (installed != null && !readable) ErrorColor else if (have != null && !upToDate) CarColors.Accent else CarColors.TextDim,
-            fontSize = 14.sp,
+            style = carText(14),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (readable && !upToDate) {

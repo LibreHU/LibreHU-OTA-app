@@ -54,6 +54,7 @@ import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.ScreenshotStrip
 import org.librehu.ota.ui.components.SectionTitle
 import org.librehu.ota.ui.components.WarningColor
+import org.librehu.ota.ui.components.carText
 
 /** What a confirmation dialog is about to do. */
 private enum class ZipAction { FLASH, IMAGE }
@@ -101,14 +102,14 @@ fun ZipsPanel() {
                 Text(
                     stringResource(R.string.zips_hint),
                     color = CarColors.TextDim,
-                    fontSize = 15.sp,
+                    style = carText(15),
                     modifier = Modifier.weight(1f),
                 )
                 Pill(stringResource(R.string.check), icon = Icons.Default.Refresh, small = true, enabled = !loading) { reload++ }
             }
             if (loading || running != null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-            error?.let { Text(stringResource(R.string.zips_error, it), color = ErrorColor, fontSize = 14.sp) }
-            result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, fontSize = 15.sp) }
+            error?.let { Text(stringResource(R.string.zips_error, it), color = ErrorColor, style = carText(14)) }
+            result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, style = carText(15)) }
         }
         if (shown.isNotEmpty()) {
             item {
@@ -117,17 +118,17 @@ fun ZipsPanel() {
                     for (c in shown) Pill(c.name, selected = category == c.id, small = true) { category = c.id }
                 }
                 shown.firstOrNull { it.id == category }?.description?.takeIf { it.isNotEmpty() }?.let {
-                    Text(it, color = CarColors.TextDim, fontSize = 14.sp)
+                    Text(it, color = CarColors.TextDim, style = carText(14))
                 }
             }
         }
         if (!loading && idx != null && sections.isEmpty()) {
-            item { Text(stringResource(R.string.zips_empty), color = CarColors.TextDim, fontSize = 14.sp) }
+            item { Text(stringResource(R.string.zips_empty), color = CarColors.TextDim, style = carText(14)) }
         }
         for (sec in sections) {
             if (sec.categoryTitle.isNotEmpty()) {
                 item(key = "cat-${sec.key}") {
-                    Text(sec.categoryTitle, color = CarColors.Text, fontSize = 22.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 8.dp))
+                    Text(sec.categoryTitle, color = CarColors.Text, style = carText(22), fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 8.dp))
                 }
             }
             if (sec.title.isNotEmpty() || sec.other) {
@@ -289,27 +290,27 @@ private fun ZipCard(
     onAction: (FlashZip, ZipAction) -> Unit,
 ) {
     Card {
-        Text(g.title, color = CarColors.Text, fontSize = 18.sp, fontWeight = FontWeight.Medium)
-        if (g.description.isNotEmpty()) Text(g.description, color = CarColors.Text, fontSize = 15.sp)
+        Text(g.title, color = CarColors.Text, style = carText(18), fontWeight = FontWeight.Medium)
+        if (g.description.isNotEmpty()) Text(g.description, color = CarColors.Text, style = carText(15))
         ScreenshotStrip(g.zips.flatMap { it.screenshots }.distinct().map { Shot(it, "") }, height = 100)
         for (z in g.zips) {
             val open = z.id in expanded
             val restore = idx?.zips?.firstOrNull { it.id == z.restore }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (g.grouped) Text(z.variant.ifEmpty { z.name }, color = CarColors.Accent, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                if (g.grouped) Text(z.variant.ifEmpty { z.name }, color = CarColors.Accent, style = carText(16), fontWeight = FontWeight.Medium)
                 Text(
                     listOf(z.version, "%.1f Mo".format(z.size / 1048576.0)).filter { it.isNotEmpty() }.joinToString(" · "),
                     color = CarColors.TextDim,
-                    fontSize = 13.sp,
+                    style = carText(13),
                 )
                 if (!z.compatible) {
-                    Text(stringResource(R.string.zips_incompatible, Build.DEVICE, z.devices.joinToString()), color = ErrorColor, fontSize = 14.sp)
+                    Text(stringResource(R.string.zips_incompatible, Build.DEVICE, z.devices.joinToString()), color = ErrorColor, style = carText(14))
                 }
                 if (open) {
-                    if (g.grouped && z.description.isNotEmpty()) Text(z.description, color = CarColors.Text, fontSize = 14.sp)
-                    if (z.warning.isNotEmpty()) Text("⚠ " + z.warning, color = WarningColor, fontSize = 14.sp)
+                    if (g.grouped && z.description.isNotEmpty()) Text(z.description, color = CarColors.Text, style = carText(14))
+                    if (z.warning.isNotEmpty()) Text("⚠ " + z.warning, color = WarningColor, style = carText(14))
                     if (z.license.isNotEmpty() || z.upstream.isNotEmpty()) {
-                        Text(listOf(z.license, z.upstream).filter { it.isNotEmpty() }.joinToString(" · "), color = CarColors.TextDim, fontSize = 12.sp)
+                        Text(listOf(z.license, z.upstream).filter { it.isNotEmpty() }.joinToString(" · "), color = CarColors.TextDim, style = carText(12))
                     }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
