@@ -1,33 +1,30 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.store
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Badge
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -45,12 +42,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.librehu.ota.R
@@ -70,20 +69,21 @@ import org.librehu.ota.ui.zips.ZipsPanel
 /** Destinations of the store's navigation (rail on the head unit and tablets, bar at the bottom on phones). */
 enum class Dest(
     val label: Int,
-    val icon: ImageVector,
-    val selectedIcon: ImageVector,
+    @param:DrawableRes val icon: Int,
+    @param:DrawableRes val selectedIcon: Int,
 ) {
-    HOME(R.string.store_nav_home, Icons.Outlined.Home, Icons.Filled.Home),
-    MY_APPS(R.string.store_nav_my_apps, Icons.Outlined.Apps, Icons.Filled.Apps),
-    FILES(R.string.store_nav_files, Icons.Outlined.Folder, Icons.Filled.Folder),
-    SYSTEM(R.string.store_nav_system, Icons.Outlined.Memory, Icons.Filled.Memory),
-    SETTINGS(R.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings),
+    HOME(R.string.store_nav_home, R.drawable.ms_home, R.drawable.ms_home_fill1),
+    MY_APPS(R.string.store_nav_my_apps, R.drawable.ms_apps, R.drawable.ms_apps_fill1),
+    FILES(R.string.store_nav_files, R.drawable.ms_folder, R.drawable.ms_folder_fill1),
+    SYSTEM(R.string.store_nav_system, R.drawable.ms_memory, R.drawable.ms_memory_fill1),
+    SETTINGS(R.string.nav_settings, R.drawable.ms_settings, R.drawable.ms_settings_fill1),
 }
 
 /** Pages opened over a destination (back returns to it). */
 private object Sub {
     const val DOWNLOADS = "downloads"
     const val INFO = "info"
+    const val INSTALL = "install"
 }
 
 /**
@@ -123,8 +123,8 @@ fun StoreApp(
     }
     val menu =
         listOf(
-            MenuEntry(stringResource(R.string.nav_downloads), Icons.Default.Download) { sub = Sub.DOWNLOADS },
-            MenuEntry(stringResource(R.string.info_title), Icons.Default.Info) { sub = Sub.INFO },
+            MenuEntry(stringResource(R.string.nav_downloads), Symbols.Download) { sub = Sub.DOWNLOADS },
+            MenuEntry(stringResource(R.string.info_title), Symbols.Info) { sub = Sub.INFO },
         )
 
     val type =
@@ -142,7 +142,7 @@ fun StoreApp(
                 NavigationSuiteItem(
                     selected = selected,
                     onClick = { go(d) },
-                    icon = { Icon(if (selected) d.selectedIcon else d.icon, null) },
+                    icon = { Icon(ImageVector.vectorResource(if (selected) d.selectedIcon else d.icon), null) },
                     label = { Text(stringResource(d.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     navigationSuiteType = type,
                     badge = if (d == Dest.MY_APPS && updates > 0) ({ Badge { Text("$updates") } }) else null,
@@ -162,6 +162,7 @@ fun StoreApp(
                         Page(stringResource(R.string.nav_downloads), onBack = { sub = null }) { DownloadsScreen(repo, show) }
                     sub == Sub.INFO ->
                         Page(stringResource(R.string.info_title), onBack = { sub = null }) { InfoContent() }
+                    sub == Sub.INSTALL -> InstallGuidePage(onBack = { sub = null })
                     else ->
                         when (dest) {
                             Dest.HOME ->
@@ -177,15 +178,13 @@ fun StoreApp(
                                     stringResource(R.string.store_nav_my_apps),
                                     subtitle = status(context, busy, message, repo.lastCheck, offline),
                                     actions = {
-                                        IconButton(onClick = { repo.check() }, enabled = !busy, modifier = Modifier.size(dims.target)) {
-                                            Icon(Icons.Default.Refresh, stringResource(R.string.check))
-                                        }
+                                        StoreIconButton(Symbols.Refresh, stringResource(R.string.check), onClick = { repo.check() }, enabled = !busy)
                                         OverflowMenu(menu)
                                     },
                                 ) { MyAppsScreen(repo, open, show, myAppsTab) }
                             }
                             Dest.FILES -> Page(stringResource(R.string.store_nav_files), actions = { OverflowMenu(menu) }) { FilesScreen(show) }
-                            Dest.SYSTEM -> Page(stringResource(R.string.store_nav_system), actions = { OverflowMenu(menu) }) { SystemScreen(repo, onBulk) }
+                            Dest.SYSTEM -> Page(stringResource(R.string.store_nav_system), actions = { OverflowMenu(menu) }) { SystemScreen(repo, onBulk, onInstall = { sub = Sub.INSTALL }) }
                             Dest.SETTINGS -> Page(stringResource(R.string.nav_settings), actions = { OverflowMenu(menu) }) { SettingsScreen(repo) }
                         }
                 }
@@ -238,34 +237,40 @@ private fun FilesScreen(show: (String) -> Unit) {
 }
 
 /**
- * System: restart (normally or into TWRP), install several apps in /system at once, then the native code of the apps
- * (compilation). The LibreHU install guide for the stock ROM comes here next (plans of the redesign).
+ * System: the LibreHU install guide (UJC201 under its stock Android), restart (normally or into TWRP), install several
+ * apps in /system at once, then the native code of the apps (compilation).
  */
 @Composable
 private fun SystemScreen(
     repo: AppRepository,
     onBulk: () -> Unit,
+    onInstall: () -> Unit,
 ) {
     val dims = LocalStoreDims.current
+    val install = remember { InstallGuide.applies() }
     Column(Modifier.fillMaxSize()) {
+        if (install) {
+            Box(Modifier.padding(horizontal = dims.gutter, vertical = Space.sm)) { InstallCard(onInstall) }
+        }
         LazyRow(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = dims.gutter),
             horizontalArrangement = Arrangement.spacedBy(Space.sm),
             modifier = Modifier.padding(vertical = Space.sm),
         ) {
-            item { SystemButton(stringResource(R.string.reboot), Icons.Default.PowerSettingsNew) { repo.reboot() } }
-            item { SystemButton(stringResource(R.string.reboot_recovery), Icons.Default.RestartAlt) { repo.rebootRecovery() } }
-            item { SystemButton(stringResource(R.string.bulk_title), Icons.Default.SystemUpdateAlt, onBulk) }
+            item { SystemButton(stringResource(R.string.reboot), Symbols.PowerSettingsNew) { repo.reboot() } }
+            item { SystemButton(stringResource(R.string.reboot_recovery), Symbols.RestartAlt) { repo.rebootRecovery() } }
+            item { SystemButton(stringResource(R.string.bulk_title), Symbols.SystemUpdateAlt, onBulk) }
         }
         Text(
             stringResource(R.string.nav_compile),
-            style = MaterialTheme.typography.titleLarge.emphasized(),
+            style = MaterialTheme.typography.titleLargeEmphasized,
             modifier = Modifier.padding(start = dims.gutter, top = Space.sm),
         )
         Box(Modifier.weight(1f).fillMaxWidth()) { CompileScreen() }
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SystemButton(
     label: String,
@@ -273,8 +278,13 @@ private fun SystemButton(
     onClick: () -> Unit,
 ) {
     val dims = LocalStoreDims.current
-    FilledTonalButton(onClick = onClick, modifier = Modifier.heightIn(min = dims.target)) {
-        Icon(icon, null)
-        Text(label, modifier = Modifier.padding(start = Space.sm), maxLines = 1)
+    FilledTonalButton(
+        onClick = onClick,
+        shapes = ButtonDefaults.shapes(),
+        modifier = Modifier.heightIn(min = dims.target),
+    ) {
+        Icon(icon, null, Modifier.size(ButtonDefaults.IconSize))
+        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
     }
 }

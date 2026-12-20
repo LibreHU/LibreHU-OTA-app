@@ -1,7 +1,10 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.store
 
 import android.content.Context
 import android.os.Build
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -24,10 +27,14 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.librehu.ota.R
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.CarPalette
 
@@ -90,12 +97,14 @@ data class StoreDims(
     val heroIcon: Dp,
     /** Height of a screenshot in an app's page. */
     val shotHeight: Dp,
+    /** Height of the main buttons of an app's page (Material 3 Expressive button sizes: large in the car, medium else). */
+    val heroButton: Dp,
     /** Width of a large item of the featured carousel (its height is 9 / 16 of it, as the screenshots). */
     val featureWidth: Dp,
 ) {
     companion object {
-        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp, featureWidth = 440.dp)
-        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 120.dp, heroIcon = 72.dp, shotHeight = 200.dp, featureWidth = 320.dp)
+        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp, heroButton = 96.dp, featureWidth = 440.dp)
+        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 120.dp, heroIcon = 72.dp, shotHeight = 200.dp, heroButton = 56.dp, featureWidth = 320.dp)
     }
 }
 
@@ -215,34 +224,89 @@ private fun withAccent(
     )
 }
 
-private fun style(
-    size: Int,
-    line: Int,
-    weight: Int = 400,
-) = TextStyle(fontSize = size.sp, lineHeight = line.sp, fontWeight = FontWeight(weight))
+private fun flex(w: Int) = Font(R.font.google_sans_flex, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 
-/** Material's type scale enlarged for a screen read from the driver's seat (body 24 sp, nothing under 20 sp). */
-private val CarTypography =
+/** Google Sans Flex (SIL OFL 1.1, third_party/GoogleSansFlex-OFL.txt), as in LibreHU-service. */
+private val GoogleSansFlex = FontFamily(flex(400), flex(500), flex(600), flex(700))
+
+/** Material's type scale (with its emphasized styles) in Google Sans Flex: phones and tablets. */
+private val PhoneTypography: Typography = Typography().withFamily(GoogleSansFlex)
+
+/**
+ * The same scale enlarged for a screen read from the driver's seat: body 24 sp, nothing under 20 sp
+ * (headunit-car-ux). Weights, emphasized weights and letter spacing stay Material's.
+ */
+private val CarTypography: Typography =
+    Typography().withFamily(GoogleSansFlex).let { t ->
+        fun TextStyle.at(size: Int, line: Int) = copy(fontSize = size.sp, lineHeight = line.sp)
+        Typography(
+            displayLarge = t.displayLarge.at(72, 80),
+            displayMedium = t.displayMedium.at(60, 68),
+            displaySmall = t.displaySmall.at(52, 60),
+            headlineLarge = t.headlineLarge.at(44, 52),
+            headlineMedium = t.headlineMedium.at(36, 44),
+            headlineSmall = t.headlineSmall.at(30, 38),
+            titleLarge = t.titleLarge.at(28, 36),
+            titleMedium = t.titleMedium.at(26, 32),
+            titleSmall = t.titleSmall.at(24, 30),
+            bodyLarge = t.bodyLarge.at(24, 32),
+            bodyMedium = t.bodyMedium.at(22, 30),
+            bodySmall = t.bodySmall.at(20, 28),
+            labelLarge = t.labelLarge.at(22, 28),
+            labelMedium = t.labelMedium.at(20, 26),
+            labelSmall = t.labelSmall.at(20, 26),
+            displayLargeEmphasized = t.displayLargeEmphasized.at(72, 80),
+            displayMediumEmphasized = t.displayMediumEmphasized.at(60, 68),
+            displaySmallEmphasized = t.displaySmallEmphasized.at(52, 60),
+            headlineLargeEmphasized = t.headlineLargeEmphasized.at(44, 52),
+            headlineMediumEmphasized = t.headlineMediumEmphasized.at(36, 44),
+            headlineSmallEmphasized = t.headlineSmallEmphasized.at(30, 38),
+            titleLargeEmphasized = t.titleLargeEmphasized.at(28, 36),
+            titleMediumEmphasized = t.titleMediumEmphasized.at(26, 32),
+            titleSmallEmphasized = t.titleSmallEmphasized.at(24, 30),
+            bodyLargeEmphasized = t.bodyLargeEmphasized.at(24, 32),
+            bodyMediumEmphasized = t.bodyMediumEmphasized.at(22, 30),
+            bodySmallEmphasized = t.bodySmallEmphasized.at(20, 28),
+            labelLargeEmphasized = t.labelLargeEmphasized.at(22, 28),
+            labelMediumEmphasized = t.labelMediumEmphasized.at(20, 26),
+            labelSmallEmphasized = t.labelSmallEmphasized.at(20, 26),
+        )
+    }
+
+/** Every style of [this] (emphasized ones too) in [family]. */
+private fun Typography.withFamily(family: FontFamily): Typography =
     Typography(
-        displayLarge = style(72, 80),
-        displayMedium = style(60, 68),
-        displaySmall = style(52, 60),
-        headlineLarge = style(44, 52),
-        headlineMedium = style(36, 44),
-        headlineSmall = style(30, 38),
-        titleLarge = style(28, 36, 500),
-        titleMedium = style(26, 32, 500),
-        titleSmall = style(24, 30, 500),
-        bodyLarge = style(24, 32),
-        bodyMedium = style(22, 30),
-        bodySmall = style(20, 28),
-        labelLarge = style(22, 28, 500),
-        labelMedium = style(20, 26, 500),
-        labelSmall = style(20, 26, 500),
+        displayLarge = displayLarge.copy(fontFamily = family),
+        displayMedium = displayMedium.copy(fontFamily = family),
+        displaySmall = displaySmall.copy(fontFamily = family),
+        headlineLarge = headlineLarge.copy(fontFamily = family),
+        headlineMedium = headlineMedium.copy(fontFamily = family),
+        headlineSmall = headlineSmall.copy(fontFamily = family),
+        titleLarge = titleLarge.copy(fontFamily = family),
+        titleMedium = titleMedium.copy(fontFamily = family),
+        titleSmall = titleSmall.copy(fontFamily = family),
+        bodyLarge = bodyLarge.copy(fontFamily = family),
+        bodyMedium = bodyMedium.copy(fontFamily = family),
+        bodySmall = bodySmall.copy(fontFamily = family),
+        labelLarge = labelLarge.copy(fontFamily = family),
+        labelMedium = labelMedium.copy(fontFamily = family),
+        labelSmall = labelSmall.copy(fontFamily = family),
+        displayLargeEmphasized = displayLargeEmphasized.copy(fontFamily = family),
+        displayMediumEmphasized = displayMediumEmphasized.copy(fontFamily = family),
+        displaySmallEmphasized = displaySmallEmphasized.copy(fontFamily = family),
+        headlineLargeEmphasized = headlineLargeEmphasized.copy(fontFamily = family),
+        headlineMediumEmphasized = headlineMediumEmphasized.copy(fontFamily = family),
+        headlineSmallEmphasized = headlineSmallEmphasized.copy(fontFamily = family),
+        titleLargeEmphasized = titleLargeEmphasized.copy(fontFamily = family),
+        titleMediumEmphasized = titleMediumEmphasized.copy(fontFamily = family),
+        titleSmallEmphasized = titleSmallEmphasized.copy(fontFamily = family),
+        bodyLargeEmphasized = bodyLargeEmphasized.copy(fontFamily = family),
+        bodyMediumEmphasized = bodyMediumEmphasized.copy(fontFamily = family),
+        bodySmallEmphasized = bodySmallEmphasized.copy(fontFamily = family),
+        labelLargeEmphasized = labelLargeEmphasized.copy(fontFamily = family),
+        labelMediumEmphasized = labelMediumEmphasized.copy(fontFamily = family),
+        labelSmallEmphasized = labelSmallEmphasized.copy(fontFamily = family),
     )
-
-/** Emphasized variant of a type style (M3 Expressive): the same size, a heavier weight, for titles and key actions. */
-fun TextStyle.emphasized(): TextStyle = copy(fontWeight = FontWeight.SemiBold)
 
 /**
  * The store's theme over [content]. Colours: the launcher's light / dark and accent ([CarColors.source]), the
@@ -286,11 +350,26 @@ fun StoreTheme(content: @Composable () -> Unit) {
         CarColors.store = palette
         onDispose { CarColors.store = null }
     }
+    // Edge-to-edge while the store is shown (Android's and Material's rule): the bars draw over the app, the store's
+    // app bars and navigation take the insets. Back to the system bars for the car styles, whose frames are fixed.
+    val activity = context as? androidx.activity.ComponentActivity
+    DisposableEffect(activity, dark) {
+        activity?.let { a ->
+            val style =
+                if (dark) {
+                    androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                } else {
+                    androidx.activity.SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                }
+            a.enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+        }
+        onDispose { activity?.window?.let { androidx.core.view.WindowCompat.setDecorFitsSystemWindows(it, true) } }
+    }
     CompositionLocalProvider(LocalStoreDims provides if (car) StoreDims.Car else StoreDims.Phone, LocalInStore provides true) {
         MaterialExpressiveTheme(
             colorScheme = scheme,
             motionScheme = MotionScheme.expressive(),
-            typography = if (car) CarTypography else Typography(),
+            typography = if (car) CarTypography else PhoneTypography,
             content = content,
         )
     }

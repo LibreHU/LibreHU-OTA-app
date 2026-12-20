@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.store
 
 import androidx.compose.foundation.layout.Arrangement
@@ -6,43 +8,53 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Article
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.PhonelinkSetup
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalToggleButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.librehu.ota.R
 import org.librehu.ota.Transfers
@@ -102,34 +114,42 @@ fun AppPage(
 
     val menu =
         buildList {
-            if (s.installed) add(MenuEntry(stringResource(R.string.logs), Icons.AutoMirrored.Filled.Article) { logs = true })
-            if (s.installed && s.release != null && !s.updateAvailable && !s.working) {
-                add(MenuEntry(stringResource(R.string.reinstall), Icons.Default.Refresh) { repo.install(pkg) })
-            }
-            if (root && s.release != null && !s.working) {
-                add(MenuEntry(stringResource(R.string.system_install), Icons.Default.PhonelinkSetup) { repo.prepareSystem(pkg) })
-            }
+            if (s.installed) add(MenuEntry(stringResource(R.string.logs), Symbols.Article) { logs = true })
             if (s.installed) {
                 add(
                     MenuEntry(
                         stringResource(if (ignored) R.string.unignore else R.string.ignore),
-                        if (ignored) Icons.Default.NotificationsActive else Icons.Default.NotificationsOff,
+                        if (ignored) Symbols.NotificationsActive else Symbols.NotificationsOff,
                     ) { repo.setIgnored(pkg, !ignored) },
                 )
             }
-            if (s.task != Task.Idle && !s.working) add(MenuEntry(stringResource(R.string.dismiss), Icons.Default.Clear) { repo.dismiss(pkg) })
+            if (s.task != Task.Idle && !s.working) add(MenuEntry(stringResource(R.string.dismiss), Symbols.Close) { repo.dismiss(pkg) })
+        }
+
+    val list = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    // Index of the Versions item: the items before it, in the order of the list below.
+    val versionsIndex =
+        1 + listOf(shots.isNotEmpty(), s.app.description.isNotEmpty(), s.release?.let { s.updateAvailable || it.summary.isNotEmpty() } == true, hasBeta, true)
+            .count { it }
+    val more =
+        buildList {
+            add(MenuEntry(stringResource(R.string.versions), Symbols.History) { scope.launch { list.animateScrollToItem(versionsIndex) } })
+            if (s.installed && s.updateAvailable) add(MenuEntry(stringResource(R.string.open), null) { open(pkg) })
+            if (s.installed && s.release != null && !s.updateAvailable) add(MenuEntry(stringResource(R.string.reinstall), Symbols.Refresh) { repo.install(pkg) })
+            if (root && s.release != null) add(MenuEntry(stringResource(R.string.system_install), Symbols.PhonelinkSetup) { repo.prepareSystem(pkg) })
         }
 
     Column(Modifier.fillMaxSize()) {
         StoreTopBar("", onBack = onBack) { OverflowMenu(menu) }
         LazyColumn(
-            state = rememberLazyListState(),
+            state = list,
             modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(start = dims.gutter, end = dims.gutter, bottom = Space.xxl),
             verticalArrangement = Arrangement.spacedBy(Space.xxl),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            item(key = "head") { Head(s, beta, repo, open, onUninstall = { uninstall = true }) }
+            item(key = "head") { Head(s, beta, repo, open, more, onUninstall = { uninstall = true }) }
             if (shots.isNotEmpty()) {
                 item(key = "shots") { Box(Modifier.fillMaxWidth()) { ScreenshotStrip(shots, dims.shotHeight.value.toInt()) } }
             }
@@ -182,6 +202,7 @@ private fun Head(
     beta: Boolean,
     repo: AppRepository,
     open: (String) -> Unit,
+    more: List<MenuEntry>,
     onUninstall: () -> Unit,
 ) {
     val dims = LocalStoreDims.current
@@ -190,7 +211,7 @@ private fun Head(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.xl)) {
             StoreAppIcon(s, dims.heroIcon)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-                Text(s.app.name, style = MaterialTheme.typography.headlineMedium.emphasized(), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(s.app.name, style = MaterialTheme.typography.headlineMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(s.app.repo.substringBefore('/'), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 Text(statusLabel(s).first, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -205,16 +226,7 @@ private fun Head(
         Facts(facts)
         if (s.working || s.task != Task.Idle) TaskProgress(s)
         if (!s.working) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Space.md)) {
-                if (s.dataCode != null || s.systemCode != null) {
-                    OutlinedButton(onClick = onUninstall, modifier = Modifier.weight(1f).heightIn(min = dims.target)) {
-                        Text(stringResource(R.string.uninstall), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-                if (s.updateAvailable || s.canInstall || s.installed) {
-                    StoreAction(s, repo, open, Modifier.weight(1f), wide = true)
-                }
-            }
+            HeroActions(s, repo, open, more, onUninstall)
         } else {
             StoreAction(s, repo, open)
         }
@@ -247,7 +259,88 @@ private fun Section(
     }
 }
 
-/** Stable or beta, as a two-segment button (the beta replaces the stable app: same package, same data). */
+/**
+ * Uninstall (outlined) and the main action as a Material 3 Expressive split button: Install / Update / Open, and its
+ * menu (versions, open, reinstall, /system). Large buttons on the head unit, medium elsewhere; shapes morph on press.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun HeroActions(
+    s: AppState,
+    repo: AppRepository,
+    open: (String) -> Unit,
+    more: List<MenuEntry>,
+    onUninstall: () -> Unit,
+) {
+    val dims = LocalStoreDims.current
+    val h = dims.heroButton
+    val pkg = s.app.packageName
+    val text = ButtonDefaults.textStyleFor(h)
+    Row(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalAlignment = Alignment.CenterVertically) {
+        if (s.dataCode != null || s.systemCode != null) {
+            OutlinedButton(
+                onClick = onUninstall,
+                shapes = ButtonDefaults.shapesFor(h),
+                contentPadding = ButtonDefaults.contentPaddingFor(h),
+                modifier = Modifier.weight(1f).heightIn(min = h),
+            ) { Text(stringResource(R.string.uninstall), style = text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
+        val (label, action) =
+            when {
+                s.updateAvailable -> stringResource(R.string.update) to { repo.install(pkg) }
+                s.canInstall -> stringResource(R.string.install) to { repo.install(pkg) }
+                s.installed -> stringResource(R.string.open) to { open(pkg) }
+                else -> return@Row
+            }
+        var menu by remember { mutableStateOf(false) }
+        Box(Modifier.weight(1f)) {
+            SplitButtonLayout(
+                leadingButton = {
+                    SplitButtonDefaults.LeadingButton(
+                        onClick = action,
+                        shapes = SplitButtonDefaults.leadingButtonShapesFor(h),
+                        contentPadding = SplitButtonDefaults.leadingButtonContentPaddingFor(h),
+                        modifier = Modifier.heightIn(min = h),
+                    ) { Text(label, style = text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                },
+                trailingButton = {
+                    SplitButtonDefaults.TrailingButton(
+                        checked = menu,
+                        onCheckedChange = { menu = it },
+                        shapes = SplitButtonDefaults.trailingButtonShapesFor(h),
+                        contentPadding = SplitButtonDefaults.trailingButtonContentPaddingFor(h),
+                        modifier = Modifier.heightIn(min = h),
+                    ) {
+                        Icon(
+                            Symbols.KeyboardArrowDown,
+                            stringResource(R.string.store_more_options),
+                            Modifier.size(ButtonDefaults.iconSizeFor(h)).graphicsLayer { rotationZ = if (menu) 180f else 0f },
+                        )
+                    }
+                },
+            )
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                for (e in more) {
+                    DropdownMenuItem(
+                        text = { Text(e.label, style = MaterialTheme.typography.bodyLarge) },
+                        leadingIcon = e.icon?.let { { Icon(it, null) } },
+                        onClick = {
+                            menu = false
+                            e.onClick()
+                        },
+                        modifier = Modifier.heightIn(min = dims.target),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Stable or beta, as a Material 3 Expressive connected button group (it replaces the segmented button): two toggle
+ * buttons whose shape morphs when selected. The beta replaces the stable app (same package, same data).
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ChannelChoice(
     beta: Boolean,
@@ -255,15 +348,30 @@ private fun ChannelChoice(
 ) {
     val dims = LocalStoreDims.current
     val labels = listOf(R.string.store_channel_stable, R.string.store_channel_beta)
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+    Row(
+        Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
         labels.forEachIndexed { i, label ->
-            SegmentedButton(
-                selected = (i == 1) == beta,
-                onClick = { onChange(i == 1) },
-                shape = SegmentedButtonDefaults.itemShape(i, labels.size),
-                modifier = Modifier.heightIn(min = dims.target),
-                label = { Text(stringResource(label), style = MaterialTheme.typography.labelLarge) },
-            )
+            val selected = (i == 1) == beta
+            ToggleButton(
+                checked = selected,
+                onCheckedChange = { onChange(i == 1) },
+                shapes =
+                    if (i == 0) {
+                        ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    } else {
+                        ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    },
+                colors = FilledTonalToggleButtonDefaults.colors(),
+                modifier = Modifier.weight(1f).heightIn(min = dims.target).semantics { role = Role.RadioButton },
+            ) {
+                if (selected) {
+                    Icon(Symbols.Check, null, Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                }
+                Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
+            }
         }
     }
 }

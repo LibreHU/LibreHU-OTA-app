@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.store
 
 import android.graphics.drawable.Drawable
@@ -18,24 +20,27 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Shape
@@ -57,6 +63,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.max
 import androidx.core.graphics.drawable.toBitmap
 import org.librehu.ota.R
 import org.librehu.ota.Transfers
@@ -128,39 +135,73 @@ fun stateLine(s: AppState): String {
 }
 
 /**
- * The main action of an app, as in an app store: Install / Update (filled), Open (tonal); while it works, the progress
- * with pause / resume and cancel. [wide]: the buttons take the whole width (an app's page).
+ * Material 3 Expressive icon button (shape morph on press) at the store's touch target (76 dp on the head unit).
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun StoreIconButton(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+) {
+    val dims = LocalStoreDims.current
+    IconButton(
+        onClick = onClick,
+        shapes = IconButtonDefaults.shapes(),
+        enabled = enabled,
+        modifier = Modifier.size(dims.target),
+    ) { Icon(icon, label) }
+}
+
+/**
+ * The main action of an app, as in an app store: Install / Update (filled), Open (tonal), Material 3 Expressive
+ * buttons whose shape morphs on press; while it works, the progress with pause / resume and cancel. [height]: the
+ * button size (the store's touch target by default, larger on an app's page).
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun StoreAction(
     s: AppState,
     repo: AppRepository,
     open: (String) -> Unit,
     modifier: Modifier = Modifier,
-    wide: Boolean = false,
+    height: Dp = LocalStoreDims.current.target,
 ) {
-    val dims = LocalStoreDims.current
     val pkg = s.app.packageName
-    val button = modifier.heightIn(min = dims.target).then(if (wide) Modifier.fillMaxWidth() else Modifier)
+    val h = max(height, LocalStoreDims.current.target)
+    val button = modifier.heightIn(min = h)
+    val padding = ButtonDefaults.contentPaddingFor(h)
+    val text = ButtonDefaults.textStyleFor(h)
     when (val t = s.task) {
         is Task.Downloading ->
             ProgressControls(t.progress, paused = false, onToggle = { repo.pause(pkg) }, onCancel = { repo.cancel(pkg) }, modifier = modifier)
         is Task.Paused ->
             ProgressControls(t.progress, paused = true, onToggle = { repo.resume(pkg) }, onCancel = { repo.cancel(pkg) }, modifier = modifier)
         Task.Queued, Task.Installing ->
-            Box(modifier.size(dims.target), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            Box(modifier.size(LocalStoreDims.current.target), contentAlignment = Alignment.Center) {
+                LoadingIndicator(Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
         else ->
             when {
-                s.updateAvailable -> Button(onClick = { repo.install(pkg) }, modifier = button) { Text(stringResource(R.string.update), maxLines = 1) }
-                s.canInstall -> Button(onClick = { repo.install(pkg) }, modifier = button) { Text(stringResource(R.string.install), maxLines = 1) }
-                s.installed -> FilledTonalButton(onClick = { open(pkg) }, modifier = button) { Text(stringResource(R.string.open), maxLines = 1) }
+                s.updateAvailable ->
+                    Button(onClick = { repo.install(pkg) }, shapes = ButtonDefaults.shapesFor(h), modifier = button, contentPadding = padding) {
+                        Text(stringResource(R.string.update), style = text, maxLines = 1)
+                    }
+                s.canInstall ->
+                    Button(onClick = { repo.install(pkg) }, shapes = ButtonDefaults.shapesFor(h), modifier = button, contentPadding = padding) {
+                        Text(stringResource(R.string.install), style = text, maxLines = 1)
+                    }
+                s.installed ->
+                    FilledTonalButton(onClick = { open(pkg) }, shapes = ButtonDefaults.shapesFor(h), modifier = button, contentPadding = padding) {
+                        Text(stringResource(R.string.open), style = text, maxLines = 1)
+                    }
             }
     }
 }
 
-/** A download: its ring with the percentage, then pause or resume, and cancel. */
+/** A download: its wavy ring with the percentage (Material 3 Expressive), then pause or resume, and cancel. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ProgressControls(
     progress: Float,
@@ -174,22 +215,18 @@ private fun ProgressControls(
         Box(Modifier.size(dims.target), contentAlignment = Alignment.Center) {
             val color = if (paused) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary
             if (progress >= 0) {
-                CircularProgressIndicator(progress = { progress }, color = color)
+                CircularWavyProgressIndicator(progress = { progress }, color = color)
                 Text("${(progress * 100).toInt()}", style = MaterialTheme.typography.labelSmall)
             } else {
-                CircularProgressIndicator(color = color)
+                CircularWavyProgressIndicator(color = color)
             }
         }
-        IconButton(onClick = onToggle, modifier = Modifier.size(dims.target)) {
-            if (paused) {
-                Icon(Icons.Default.PlayArrow, stringResource(R.string.tr_resume), tint = MaterialTheme.colorScheme.primary)
-            } else {
-                Icon(Icons.Default.Pause, stringResource(R.string.tr_pause))
-            }
+        if (paused) {
+            StoreIconButton(Symbols.PlayArrow, stringResource(R.string.tr_resume), onToggle)
+        } else {
+            StoreIconButton(Symbols.Pause, stringResource(R.string.tr_pause), onToggle)
         }
-        IconButton(onClick = onCancel, modifier = Modifier.size(dims.target)) {
-            Icon(Icons.Default.Close, stringResource(android.R.string.cancel))
-        }
+        StoreIconButton(Symbols.Close, stringResource(android.R.string.cancel), onCancel)
     }
 }
 
@@ -226,7 +263,11 @@ fun AppTile(
     }
 }
 
-/** An app in a list: icon, name, a line under it, and its action at the end; the row opens the app's page. */
+/**
+ * An app in a list: a Material 3 Expressive list item (its shape morphs on press) with the icon, name, a line under it
+ * and its action at the end; the item opens the app's page.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AppRow(
     s: AppState,
@@ -235,27 +276,21 @@ fun AppRow(
     trailing: @Composable RowScope.() -> Unit,
 ) {
     val dims = LocalStoreDims.current
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = dims.target)
-            .storeFocus(Corner.large)
-            .clip(Corner.large)
-            .clickable(onClick = onClick)
-            .padding(horizontal = Space.sm, vertical = Space.sm),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Space.lg),
+    ListItem(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = dims.target),
+        leadingContent = { StoreAppIcon(s, dims.rowIcon) },
+        supportingContent = { Text(line, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        trailingContent = { Row(verticalAlignment = Alignment.CenterVertically, content = trailing) },
+        shapes = ListItemDefaults.shapes(),
+        // Transparent: the row takes the colour of what holds it (page, search view); the pressed shape still shows.
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     ) {
-        StoreAppIcon(s, dims.rowIcon)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
-            Text(s.app.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        }
-        trailing()
+        Text(s.app.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
-/** Title of a section (a heading for screen readers). */
+/** Title of a section (a heading for screen readers), in Material's emphasized title style. */
 @Composable
 fun SectionHeader(
     text: String,
@@ -263,7 +298,7 @@ fun SectionHeader(
 ) {
     Text(
         text,
-        style = MaterialTheme.typography.titleLarge.emphasized(),
+        style = MaterialTheme.typography.titleLargeEmphasized,
         modifier = modifier.semantics { heading() },
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
@@ -284,9 +319,7 @@ fun OverflowMenu(entries: List<MenuEntry>) {
     val dims = LocalStoreDims.current
     var open by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { open = true }, modifier = Modifier.size(dims.target)) {
-            Icon(Icons.Default.MoreVert, stringResource(R.string.store_more_options))
-        }
+        StoreIconButton(Symbols.MoreVert, stringResource(R.string.store_more_options), { open = true })
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             for (e in entries) {
                 DropdownMenuItem(
@@ -303,7 +336,11 @@ fun OverflowMenu(entries: List<MenuEntry>) {
     }
 }
 
-/** Top bar of a page: back (sub-pages), title, a line of state under it, and actions at the end. */
+/**
+ * Top app bar of a page: Material 3 Expressive small top app bar with its subtitle (the state of the last check),
+ * back on sub-pages, actions at the end. Taller on the head unit (its touch target).
+ */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun StoreTopBar(
     title: String,
@@ -312,45 +349,35 @@ fun StoreTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val dims = LocalStoreDims.current
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = dims.target)
-            .padding(start = if (onBack != null) Space.xs else dims.gutter, end = Space.xs, top = Space.xs, bottom = Space.xs),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (onBack != null) {
-            IconButton(onClick = onBack, modifier = Modifier.size(dims.target)) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
-            }
-        }
-        Column(Modifier.weight(1f)) {
-            Text(
-                title,
-                style = MaterialTheme.typography.headlineSmall.emphasized(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.semantics { heading() },
-            )
-            if (subtitle != null) {
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
-        }
-        actions()
+    val height = max(TopAppBarDefaults.TopAppBarExpandedHeight, dims.target)
+    val navigation: @Composable () -> Unit = {
+        if (onBack != null) StoreIconButton(Symbols.ArrowBack, stringResource(R.string.back), onBack)
+    }
+    val colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+    val titleText: @Composable () -> Unit = {
+        Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
+    }
+    if (subtitle != null) {
+        TopAppBar(
+            title = titleText,
+            subtitle = {
+                Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            },
+            navigationIcon = navigation,
+            actions = actions,
+            expandedHeight = height,
+            colors = colors,
+        )
+    } else {
+        TopAppBar(title = titleText, navigationIcon = navigation, actions = actions, expandedHeight = height, colors = colors)
     }
 }
 
 /**
  * Downloads under every page while one runs (the downloads list is no longer a page of its own): the first app, its
- * progress, how many wait after it, and the button that opens the list.
+ * wavy progress (Material 3 Expressive), how many wait after it, and the button that opens the list.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DownloadBar(
     apps: List<AppState>,
@@ -376,9 +403,9 @@ fun DownloadBar(
                 when (val t = first.task) {
                     is Task.Downloading -> {
                         if (t.progress >= 0) {
-                            LinearProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth())
+                            LinearWavyProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth())
                         } else {
-                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                            LinearWavyProgressIndicator(Modifier.fillMaxWidth())
                         }
                         Text(
                             Transfers.progressText(context, t.progress, t.done, t.total, t.speed, t.etaS),
@@ -391,7 +418,7 @@ fun DownloadBar(
                     else -> Text(statusLabel(first).first, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            TextButton(onClick = onOpen, modifier = Modifier.heightIn(min = dims.target)) {
+            TextButton(onClick = onOpen, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
                 Text(stringResource(R.string.store_downloads_open))
             }
         }
@@ -399,6 +426,7 @@ fun DownloadBar(
 }
 
 /** A page with nothing to show: one sentence, and the action that fills it when there is one. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun EmptyBlock(
     title: String,
@@ -415,7 +443,7 @@ fun EmptyBlock(
         Text(title, style = MaterialTheme.typography.titleMedium)
         if (hint != null) Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (action != null) {
-            FilledTonalButton(onClick = onAction, modifier = Modifier.heightIn(min = dims.target)) { Text(action) }
+            FilledTonalButton(onClick = onAction, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) { Text(action) }
         }
     }
 }

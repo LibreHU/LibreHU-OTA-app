@@ -60,6 +60,7 @@
 
     <application
         android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/librehu_m3_icon"
         android:label="@string/app_name"
         android:supportsRtl="true"

@@ -14,8 +14,15 @@ de [LibreHU Launcher](https://github.com/LibreHU/LibreHU-Launcher-App).
 | **Accueil** | recherche (nom, description, paquet ; sans majuscules ni accents), état de la dernière vérification, carte des **mises à jour** (Tout mettre à jour, Tout voir), puis les applis **par rayon** (Indispensables, Son / radio / appels, Projection du téléphone, Outils) : icône, nom, état ou taille |
 | **Mes applis** (badge) | onglets *Mises à jour* (Tout mettre à jour, une ligne par appli avec versions et taille, les ignorées à part) et *Installées* |
 | **Fichiers** | onglets Zips flashables, Fichiers de configuration, Voitures |
-| **Système** | Redémarrer, Redémarrer en TWRP, installation dans /system en lot, Compilation |
+| **Système** | carte **Installer LibreHU** (UJC201 sous l'Android d'origine seulement), Redémarrer, Redémarrer en TWRP, installation dans /system en lot, Compilation |
 | **Réglages** | comme avant ; ⋮ : Téléchargements, Infos |
+
+**Installer LibreHU** (guide en 5 étapes, d'après les tutoriels 5 à 7 et la page LineageOS du site) : parcours
+*Noyau + applis* ou *LineageOS* ; 1 bon autoradio (modèle, eMMC, root), 2 sauvegarde SP Flash Tool (PC, case à cocher),
+3 TWRP (écrit par root via le zip `twrp-ujc201` : SHA-256 vérifié, ancien recovery gardé, relu ; ou les 3 commandes
+PC), 4 vbmeta (**toujours sur le PC**, commandes affichées ; l'appli lit ses drapeaux, ne l'écrit jamais), 5 noyau
+`kernel-stable-…` passé à TWRP, ou LineageOS (zip sur clé USB, Format Data, jamais /vendor). Les étapes déjà faites
+sont lues sur l'autoradio (root, lecture seule) et cochées.
 
 Fiche d'une appli : icône, nom, état, ligne de faits (version, taille, canal), **Désinstaller** + action principale,
 captures, À propos, Nouveautés, **canal Stable / Bêta**, infos, toutes les versions ; ⋮ : journal, réinstaller,

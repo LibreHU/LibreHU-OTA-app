@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.components
 
 import android.content.Context
@@ -18,12 +20,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +38,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -43,6 +52,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -74,7 +84,7 @@ import org.librehu.ota.ui.store.LocalInStore
 import org.librehu.ota.ui.store.LocalStoreDims
 import org.librehu.ota.ui.store.Space
 import org.librehu.ota.ui.store.StoreAppIcon
-import org.librehu.ota.ui.store.emphasized
+import org.librehu.ota.ui.store.Symbols
 import org.librehu.ota.ui.store.storeFocus
 
 /**
@@ -130,19 +140,26 @@ fun Card(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (LocalInStore.current) {
-        // Store: a Material 3 Expressive container (extra large corners, surface container), focus outline when clickable.
-        Column(
-            modifier =
-                modifier
-                    .fillMaxWidth()
-                    .then(if (onClick != null) Modifier.storeFocus(Corner.extraLarge) else Modifier)
-                    .clip(Corner.extraLarge)
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
-                    .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                    .padding(horizontal = Space.xl, vertical = Space.lg),
-            verticalArrangement = Arrangement.spacedBy(Space.md),
-            content = content,
-        )
+        // Store: a Material 3 card (filled, surface container, extra large corners); focus outline when clickable.
+        val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+        val inner: @Composable ColumnScope.() -> Unit = {
+            Column(
+                Modifier.padding(horizontal = Space.xl, vertical = Space.lg),
+                verticalArrangement = Arrangement.spacedBy(Space.md),
+                content = content,
+            )
+        }
+        if (onClick != null) {
+            androidx.compose.material3.Card(
+                onClick = onClick,
+                shape = Corner.extraLarge,
+                colors = colors,
+                modifier = modifier.fillMaxWidth().storeFocus(Corner.extraLarge),
+                content = inner,
+            )
+        } else {
+            androidx.compose.material3.Card(shape = Corner.extraLarge, colors = colors, modifier = modifier.fillMaxWidth(), content = inner)
+        }
         return
     }
     Column(
@@ -210,15 +227,16 @@ private fun StorePill(
     val modifier = Modifier.heightIn(min = target).kitSelected(selected)
     val content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
         if (icon != null) {
-            Icon(icon, null)
-            Spacer(Modifier.width(Space.sm))
+            Icon(icon, null, Modifier.size(ButtonDefaults.IconSize))
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
         }
         Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
+    // Material 3 Expressive buttons: round at rest, the shape morphs when pressed.
     if (selected) {
-        Button(onClick = onClick, enabled = enabled, modifier = modifier, content = content)
+        Button(onClick = onClick, shapes = ButtonDefaults.shapes(), enabled = enabled, modifier = modifier, content = content)
     } else {
-        FilledTonalButton(onClick = onClick, enabled = enabled, modifier = modifier, content = content)
+        FilledTonalButton(onClick = onClick, shapes = ButtonDefaults.shapes(), enabled = enabled, modifier = modifier, content = content)
     }
 }
 
@@ -230,9 +248,53 @@ fun <T> Choices(
     selected: T,
     onSelect: (T) -> Unit,
 ) {
-    val gap = if (LocalInStore.current) Space.sm else 10.dp
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
+    if (LocalInStore.current) return StoreChoices(options, selected, onSelect)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         for ((value, label) in options) Pill(label, selected = value == selected, small = true) { onSelect(value) }
+    }
+}
+
+/**
+ * Store look of [Choices]: a Material 3 Expressive button group of toggle buttons (it replaces the segmented button);
+ * connected when the options fit on one line (up to 3), standard otherwise so a long list can wrap.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> StoreChoices(
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+) {
+    val target = LocalStoreDims.current.target
+    val connected = options.size <= 3
+    val gap = if (connected) ButtonGroupDefaults.ConnectedSpaceBetween else Space.sm
+    FlowRow(
+        Modifier.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(gap),
+        verticalArrangement = Arrangement.spacedBy(Space.sm),
+    ) {
+        options.forEachIndexed { i, (value, label) ->
+            val checked = value == selected
+            ToggleButton(
+                checked = checked,
+                onCheckedChange = { onSelect(value) },
+                shapes =
+                    when {
+                        !connected -> ToggleButtonDefaults.shapesFor(ButtonDefaults.MinHeight)
+                        i == 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                        i == options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                    },
+                colors = FilledTonalToggleButtonDefaults.colors(),
+                modifier = Modifier.heightIn(min = target).semantics { role = Role.RadioButton },
+            ) {
+                if (checked) {
+                    Icon(Symbols.Check, null, Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                }
+                Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+            }
+        }
     }
 }
 
@@ -245,7 +307,7 @@ fun SectionTitle(
     // LibreHU Launcher's car styles: the title over the accent line, or in thin letters.
     RetroLook.factory -> FactoryListTitle(text, modifier)
     RetroLook.ambient -> Text(text, color = KitLight, style = carText(21), fontWeight = FontWeight.Light, modifier = modifier)
-    else -> Text(text, color = CarColors.Accent, style = if (LocalInStore.current) MaterialTheme.typography.titleMedium.emphasized() else carText(17), fontWeight = FontWeight.Medium, modifier = modifier)
+    else -> Text(text, color = CarColors.Accent, style = if (LocalInStore.current) MaterialTheme.typography.titleMediumEmphasized else carText(17), fontWeight = FontWeight.Medium, modifier = modifier)
 }
 
 @Composable
@@ -275,12 +337,22 @@ fun SwitchLine(
             if (hint != null) Hint(hint)
         }
         Spacer(Modifier.width(12.dp))
-        Switch(
-            checked = checked,
-            enabled = enabled,
-            onCheckedChange = null,
-            colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
-        )
+        if (LocalInStore.current) {
+            // Store: Material's switch with its theme colours and the check icon in the thumb when on.
+            Switch(
+                checked = checked,
+                enabled = enabled,
+                onCheckedChange = null,
+                thumbContent = if (checked) ({ Icon(Symbols.Check, null, Modifier.size(SwitchDefaults.IconSize)) }) else null,
+            )
+        } else {
+            Switch(
+                checked = checked,
+                enabled = enabled,
+                onCheckedChange = null,
+                colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
+            )
+        }
     }
 }
 

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.store
 
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
@@ -135,7 +138,7 @@ private fun LazyGridScope.updatesTab(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
-                Button(onClick = { repo.updateAll() }, modifier = Modifier.heightIn(min = dims.target)) { Text(stringResource(R.string.update_all)) }
+                Button(onClick = { repo.updateAll() }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) { Text(stringResource(R.string.update_all)) }
             }
         }
     }
@@ -152,7 +155,7 @@ private fun LazyGridScope.updatesTab(
         items(ignored, key = { "x-" + it.app.packageName }) { s ->
             val dims = LocalStoreDims.current
             AppRow(s, updateLine(s), onClick = { show(s.app.packageName) }) {
-                TextButton(onClick = { repo.setIgnored(s.app.packageName, false) }, modifier = Modifier.heightIn(min = dims.target)) {
+                TextButton(onClick = { repo.setIgnored(s.app.packageName, false) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
                     Text(stringResource(R.string.unignore))
                 }
             }

@@ -16,8 +16,30 @@ screenshots, about, what's new, channel, details, versions).
   on Android 12 and later, then the blue seed scheme of LibreHU-service. Only `MaterialTheme.colorScheme` roles in the
   store screens; `on-X` text on `X` surfaces only.
 - Navigation: Material's navigation suite (`NavigationSuiteScaffold`): wide rail with labels on the head unit, the
-  suite's default elsewhere (bar on a phone, rail on a tablet). Five destinations: Home, My apps, Files, System,
-  Settings. Downloads are a bar under every page, not a destination.
+  suite's default elsewhere (short navigation bar on a phone, rail on a tablet). Five destinations: Home, My apps,
+  Files, System, Settings. Downloads are a bar under every page, not a destination.
+- Type: Material's type scale **and its emphasized styles** (`typography.titleLargeEmphasized`…) in Google Sans Flex
+  (`res/font/google_sans_flex.ttf`, SIL OFL 1.1, `third_party/GoogleSansFlex-OFL.txt`); on the head unit the same
+  styles, enlarged. No hand-made bold: the emphasized style is the one step up.
+- Edge to edge while the store is shown (`enableEdgeToEdge`), insets from the components; predictive back on.
+
+## Components (Material 3 Expressive, material3 1.5.0)
+
+| Need | Component |
+|---|---|
+| Any button | `Button` / `FilledTonalButton` / `OutlinedButton` / `TextButton` **with `shapes`** (`ButtonDefaults.shapes()`, or `shapesFor(height)` + `contentPaddingFor` + `textStyleFor` for the large ones): round at rest, the shape morphs when pressed |
+| Icon button | `IconButton(shapes = IconButtonDefaults.shapes())` (`StoreIconButton`) |
+| Main action of an app with more choices | split button (`SplitButtonLayout`, leading + trailing toggle opening its menu), large (96 dp) on the head unit, medium (56 dp) elsewhere |
+| One choice among 2 or 3 | connected button group of `ToggleButton`s (`ButtonGroupDefaults.connected*ButtonShapes`), tonal colours; the segmented button is not used (replaced, m3.material.io Button groups) |
+| One choice among more | standard button group of `ToggleButton`s that wraps |
+| Search | `AppBarWithSearch` + `ExpandedFullScreenSearchBar` (`SearchBarDefaults.InputField`) |
+| Page title | `TopAppBar` with its subtitle (live region) |
+| App list rows | `ListItem` with `onClick` and `shapes` (press morph), transparent container |
+| Grouped content | `Card` (filled, `surfaceContainer`, extra large corners) |
+| Short wait | `LoadingIndicator`; progress: `LinearWavyProgressIndicator` / `CircularWavyProgressIndicator` |
+| Featured apps | `HorizontalMultiBrowseCarousel` with `maskClip` |
+| Decorative shapes | `MaterialShapes` (Cookie9Sided around a count or a symbol), never around text or an action |
+| Switch | `Switch` with the check icon in the thumb when on |
 
 ## Two sizes (`StoreDims`)
 
@@ -47,8 +69,12 @@ board. Every interactive element takes `LocalStoreDims.current.target` as its mi
 5. Every list has its empty state with the action that fills it (Check now…), and a loading state.
 6. Motion: Material's components and the expressive motion scheme only; no custom durations or curves, no looping
    animation except the loading indicator (short waits).
-7. Icons: Material Symbols; an app that is not installed shows its own store icon (`res/drawable/store_icon_*`), an
-   app outside LibreHU a symbol on a tonal square.
+7. Icons: **Material Symbols Outlined** as vector drawables (`res/drawable/ms_*.xml`, Apache 2.0, google/material-
+   design-icons), read through `ui/store/Symbols.kt`; the filled variant (`*Fill1`) for the selected destination. An
+   app that is not installed shows its own store icon (`res/drawable/store_icon_*`), an app outside LibreHU a symbol
+   on a tonal square.
+8. Risky actions (writing a partition): the risk said in an error container before the button, a confirmation
+   dialog, the old partition saved, nothing written without its SHA-256; vbmeta is never written by the app.
 
 ## Banned (anti-slop)
 

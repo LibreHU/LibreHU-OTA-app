@@ -1,10 +1,12 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.store
 
 import androidx.annotation.StringRes
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.librehu.ota.R
 import org.librehu.ota.data.AppState
@@ -66,11 +68,12 @@ private val ICONS: Map<String, Pair<Int, Int>> =
 fun storeIcon(id: String): Pair<Int, Int>? = ICONS[id]
 
 /** Symbol shown for an app with no store icon (outside LibreHU), on a tonal square. */
+@Composable
 fun storeSymbol(id: String): ImageVector =
     when (id) {
-        "mcutools" -> Icons.Default.Memory
-        "kernelsu-next" -> Icons.Default.Security
-        else -> Icons.Default.Apps
+        "mcutools" -> Symbols.Memory
+        "kernelsu-next" -> Symbols.Security
+        else -> Symbols.Apps
     }
 
 /** Name without the "LibreHU " every app carries, for the tiles where room is short; the full name elsewhere. */
