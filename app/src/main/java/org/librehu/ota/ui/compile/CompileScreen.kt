@@ -44,7 +44,7 @@ import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
-import org.librehu.ota.ui.components.SectionTitle
+import org.librehu.ota.ui.components.Setting
 import org.librehu.ota.ui.components.SwitchLine
 import org.librehu.ota.ui.components.carText
 
@@ -74,20 +74,21 @@ fun CompileScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Card {
-                SectionTitle(stringResource(R.string.aot_title))
+            Card(title = stringResource(R.string.aot_title)) {
                 Hint(stringResource(R.string.aot_hint))
                 if (service) {
                     Body(stringResource(R.string.aot_service))
                 } else {
                     SwitchLine(stringResource(R.string.aot_auto), auto, stringResource(R.string.aot_auto_hint)) { compiler.setAuto(it) }
                 }
-                if (noRoot) Body(stringResource(R.string.aot_no_root), ErrorColor)
-                if (apps.isNotEmpty()) Body(stringResource(R.string.aot_count, native, apps.size), if (native == apps.size) CarColors.Accent else CarColors.Text)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Pill(stringResource(R.string.aot_now), selected = true) { compiler.compileAll() }
-                    Pill(stringResource(R.string.aot_add)) { adding = true }
-                    Pill(stringResource(R.string.aot_refresh)) { compiler.refresh() }
+                Setting {
+                    if (noRoot) Body(stringResource(R.string.aot_no_root), ErrorColor)
+                    if (apps.isNotEmpty()) Body(stringResource(R.string.aot_count, native, apps.size), if (native == apps.size) CarColors.Accent else CarColors.Text)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Pill(stringResource(R.string.aot_now), selected = true) { compiler.compileAll() }
+                        Pill(stringResource(R.string.aot_add)) { adding = true }
+                        Pill(stringResource(R.string.aot_refresh)) { compiler.refresh() }
+                    }
                 }
             }
         }

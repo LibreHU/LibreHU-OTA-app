@@ -40,6 +40,7 @@ screenshots, about, what's new, channel, details, versions).
 | Featured apps | `HorizontalMultiBrowseCarousel` with `maskClip` |
 | Decorative shapes | `MaterialShapes` (Cookie9Sided around a count or a symbol), never around text or an action |
 | Switch | `Switch` with the check icon in the thumb when on |
+| Settings-like pages (Settings, System, Files) | **as LibreHU-service** (Android 16 Settings): `PageTitle` (headline large) instead of a top app bar; `Card(title = …)` = header (title small, primary) + block of rows (surface container high, 24 dp outside, 4 dp between rows, 2 dp apart, rows of 88 dp in the car); one setting's parts in `Setting { }`; `NavRow` (symbol in a tonal circle, arrow when it opens a page) in a `RowGroup`. Home, My apps and an app's page keep the app-store look |
 
 ## Two sizes (`StoreDims`)
 

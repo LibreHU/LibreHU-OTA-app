@@ -51,7 +51,6 @@ import org.librehu.ota.ui.components.Choices
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.Ring
-import org.librehu.ota.ui.components.SectionTitle
 import org.librehu.ota.ui.components.carText
 import org.librehu.ota.ui.components.statusLabel
 
@@ -119,8 +118,7 @@ fun QuickSetup(repo: AppRepository) {
             when (step) {
                 0 ->
                     item {
-                        Card {
-                            SectionTitle(stringResource(R.string.setup_edition))
+                        Card(title = stringResource(R.string.setup_edition)) {
                             Choices(
                                 listOf(
                                     Edition.LIBREHU_SERVICE to stringResource(R.string.edition_service),
@@ -143,8 +141,7 @@ fun QuickSetup(repo: AppRepository) {
                     }
                 1 ->
                     item {
-                        Card {
-                            SectionTitle(stringResource(R.string.setup_root))
+                        Card(title = stringResource(R.string.setup_root)) {
                             Body(
                                 stringResource(
                                     when (root) {
@@ -160,8 +157,7 @@ fun QuickSetup(repo: AppRepository) {
                     }
                 2 -> {
                     item {
-                        Card {
-                            SectionTitle(stringResource(R.string.setup_apps))
+                        Card(title = stringResource(R.string.setup_apps)) {
                             Hint(stringResource(R.string.setup_apps_hint))
                             if (busy) Body(stringResource(R.string.setup_checking))
                             if (!busy && offered.isEmpty()) Body(stringResource(R.string.setup_apps_none))
@@ -176,8 +172,7 @@ fun QuickSetup(repo: AppRepository) {
                 else -> {
                     val list = apps.filter { it.app.packageName in started }
                     item {
-                        Card {
-                            SectionTitle(stringResource(R.string.setup_install))
+                        Card(title = stringResource(R.string.setup_install)) {
                             val running = list.count { it.task is Task.Downloading || it.task == Task.Queued || it.task == Task.Installing }
                             Body(stringResource(if (running > 0) R.string.setup_installing else R.string.setup_installed, list.size - running, list.size))
                             Hint(stringResource(R.string.setup_install_hint))

@@ -39,6 +39,7 @@ import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
+import org.librehu.ota.ui.components.Setting
 import org.librehu.ota.ui.components.carText
 
 /**
@@ -114,44 +115,48 @@ fun ConfigsPanel() {
             }
         }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.cfg_local_file))
-                Text(stringResource(R.string.cfg_local_file_hint), color = CarColors.TextDim, style = carText(14))
-                OutlinedTextField(
-                    value = dest,
-                    onValueChange = { dest = it.trim() },
-                    singleLine = true,
-                    label = { Text(stringResource(R.string.cfg_dest)) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    for (p in listOf(
-                        "/vendor/etc/audio_policy_configuration.xml",
-                        "/vendor/etc/audio_effects.xml",
-                        "/jancar/config/can_config.json",
-                        "/jancar/config/ivi-customer.ini",
-                    )) {
-                        Pill(p.substringAfterLast('/'), selected = dest == p, small = true) { dest = p }
+            Card(title = stringResource(R.string.cfg_local_file)) {
+                Setting {
+                    Text(stringResource(R.string.cfg_local_file_hint), color = CarColors.TextDim, style = carText(14))
+                    OutlinedTextField(
+                        value = dest,
+                        onValueChange = { dest = it.trim() },
+                        singleLine = true,
+                        label = { Text(stringResource(R.string.cfg_dest)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        for (p in listOf(
+                            "/vendor/etc/audio_policy_configuration.xml",
+                            "/vendor/etc/audio_effects.xml",
+                            "/jancar/config/can_config.json",
+                            "/jancar/config/ivi-customer.ini",
+                        )) {
+                            Pill(p.substringAfterLast('/'), selected = dest == p, small = true) { dest = p }
+                        }
                     }
                 }
-                OutlinedTextField(
-                    value = mode,
-                    onValueChange = { mode = it.filter { c -> c in '0'..'7' }.take(4) },
-                    singleLine = true,
-                    label = { Text(stringResource(R.string.cfg_mode)) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Pill(stringResource(R.string.cfg_pick_file), enabled = running == null && dest.startsWith("/")) {
-                    pickFile.launch(arrayOf("*/*"))
+                Setting {
+                    OutlinedTextField(
+                        value = mode,
+                        onValueChange = { mode = it.filter { c -> c in '0'..'7' }.take(4) },
+                        singleLine = true,
+                        label = { Text(stringResource(R.string.cfg_mode)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Pill(stringResource(R.string.cfg_pick_file), enabled = running == null && dest.startsWith("/")) {
+                        pickFile.launch(arrayOf("*/*"))
+                    }
                 }
             }
         }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.cfg_local_zip))
-                Text(stringResource(R.string.cfg_local_zip_hint), color = CarColors.TextDim, style = carText(14))
-                Pill(stringResource(R.string.cfg_pick_zip), enabled = running == null) {
-                    pickZip.launch(arrayOf("application/zip", "application/octet-stream"))
+            Card(title = stringResource(R.string.cfg_local_zip)) {
+                Setting {
+                    Text(stringResource(R.string.cfg_local_zip_hint), color = CarColors.TextDim, style = carText(14))
+                    Pill(stringResource(R.string.cfg_pick_zip), enabled = running == null) {
+                        pickZip.launch(arrayOf("application/zip", "application/octet-stream"))
+                    }
                 }
             }
         }

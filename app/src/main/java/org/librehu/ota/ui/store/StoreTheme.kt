@@ -22,6 +22,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
@@ -78,6 +79,29 @@ object Corner {
     val full = RoundedCornerShape(50)
 }
 
+/**
+ * Settings blocks as LibreHU-service draws them (the grouped lists of Android 16 Settings): rows of one block rounded
+ * outside ([outer]), nearly square between rows ([inner]), [gap] apart.
+ */
+object Group {
+    val outer: Dp = 24.dp
+    val inner: Dp = 4.dp
+    val gap: Dp = 2.dp
+
+    /** Shape of row [i] of [count] in a block. */
+    fun shape(
+        i: Int,
+        count: Int,
+    ): Shape {
+        val top = if (i == 0) outer else inner
+        val bottom = if (i == count - 1) outer else inner
+        return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
+    }
+
+    /** A block of one row. */
+    val single: Shape = RoundedCornerShape(outer)
+}
+
 /** Sizes that differ between the head unit and a phone or tablet. */
 @Immutable
 data class StoreDims(
@@ -101,10 +125,18 @@ data class StoreDims(
     val heroButton: Dp,
     /** Width of a large item of the featured carousel (its height is 9 / 16 of it, as the screenshots). */
     val featureWidth: Dp,
+    /** Smallest row of a settings block (88 dp in the car, as LibreHU-service; Material's one-line list item else). */
+    val settingRow: Dp,
+    /** Inner padding of a settings row, sides and top / bottom (LibreHU-service: 24 and 14 dp in the car). */
+    val rowPadH: Dp,
+    val rowPadV: Dp,
+    /** Tonal circle of a row's symbol, and the arrow of a row that opens a page (LibreHU-service: 52 and 32 dp). */
+    val rowBadge: Dp,
+    val rowArrow: Dp,
 ) {
     companion object {
-        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp, heroButton = 96.dp, featureWidth = 440.dp)
-        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 120.dp, heroIcon = 72.dp, shotHeight = 200.dp, heroButton = 56.dp, featureWidth = 320.dp)
+        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp, heroButton = 96.dp, featureWidth = 440.dp, settingRow = 88.dp, rowPadH = 24.dp, rowPadV = 14.dp, rowBadge = 52.dp, rowArrow = 32.dp)
+        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 120.dp, heroIcon = 72.dp, shotHeight = 200.dp, heroButton = 56.dp, featureWidth = 320.dp, settingRow = 56.dp, rowPadH = 16.dp, rowPadV = 12.dp, rowBadge = 40.dp, rowArrow = 24.dp)
     }
 }
 

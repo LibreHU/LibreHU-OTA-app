@@ -33,7 +33,7 @@ import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
-import org.librehu.ota.ui.components.SectionTitle
+import org.librehu.ota.ui.components.Setting
 import org.librehu.ota.ui.components.carText
 
 /** Install from a USB key, offline ([Offline]): the folder picked, its files checked one by one, then installed. */
@@ -58,54 +58,57 @@ fun OfflinePanel() {
             }
         }
 
-    Card {
-        SectionTitle(stringResource(R.string.offline_title))
-        Hint(stringResource(R.string.offline_hint))
-        Pill(stringResource(R.string.offline_pick), selected = items == null, small = true, enabled = !busy) { runCatching { pick.launch(null) } }
-        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+    Card(title = stringResource(R.string.offline_title)) {
+        Setting {
+            Hint(stringResource(R.string.offline_hint))
+            Pill(stringResource(R.string.offline_pick), selected = items == null, small = true, enabled = !busy) { runCatching { pick.launch(null) } }
+            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+        }
         items?.let { list ->
             if (list.isEmpty()) Hint(stringResource(R.string.offline_empty))
             for (item in list) {
-                val c = checked[item.uri]
-                val r = results[item.uri]
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        "${item.name} · ${Transfers.size(context, item.size)}",
-                        color = CarColors.Text,
-                        style = carText(15),
-                        modifier = Modifier.weight(1f),
-                    )
-                    when {
-                        r != null -> {
-                            Unit
-                        }
+                Setting {
+                    val c = checked[item.uri]
+                    val r = results[item.uri]
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            "${item.name} · ${Transfers.size(context, item.size)}",
+                            color = CarColors.Text,
+                            style = carText(15),
+                            modifier = Modifier.weight(1f),
+                        )
+                        when {
+                            r != null -> {
+                                Unit
+                            }
 
-                        c == null -> {
-                            Pill(stringResource(R.string.offline_check), small = true, enabled = !busy) {
-                                busy = true
-                                scope.launch {
-                                    checked[item.uri] = withContext(Dispatchers.IO) { Offline.check(context, item) }
-                                    busy = false
+                            c == null -> {
+                                Pill(stringResource(R.string.offline_check), small = true, enabled = !busy) {
+                                    busy = true
+                                    scope.launch {
+                                        checked[item.uri] = withContext(Dispatchers.IO) { Offline.check(context, item) }
+                                        busy = false
+                                    }
                                 }
                             }
-                        }
 
-                        c.ok -> {
-                            Pill(stringResource(R.string.offline_install), selected = true, small = true, enabled = !busy) {
-                                busy = true
-                                scope.launch {
-                                    val out = withContext(Dispatchers.IO) { Offline.install(context, c) }
-                                    results[item.uri] = out
-                                    if (out.second && item.kind == Offline.Kind.ZIP) askReboot = true
-                                    busy = false
+                            c.ok -> {
+                                Pill(stringResource(R.string.offline_install), selected = true, small = true, enabled = !busy) {
+                                    busy = true
+                                    scope.launch {
+                                        val out = withContext(Dispatchers.IO) { Offline.install(context, c) }
+                                        results[item.uri] = out
+                                        if (out.second && item.kind == Offline.Kind.ZIP) askReboot = true
+                                        busy = false
+                                    }
                                 }
                             }
                         }
                     }
-                }
-                when {
-                    r != null -> Text(r.first, color = if (r.second) CarColors.Accent else ErrorColor, style = carText(14))
-                    c != null -> Text(c.detail, color = if (c.ok) CarColors.TextDim else ErrorColor, style = carText(14))
+                    when {
+                        r != null -> Text(r.first, color = if (r.second) CarColors.Accent else ErrorColor, style = carText(14))
+                        c != null -> Text(c.detail, color = if (c.ok) CarColors.TextDim else ErrorColor, style = carText(14))
+                    }
                 }
             }
         }

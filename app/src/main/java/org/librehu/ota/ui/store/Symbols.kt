@@ -107,4 +107,7 @@ object Symbols {
 
     val OpenInNew: ImageVector
         @Composable get() = ImageVector.vectorResource(R.drawable.ms_open_in_new)
+
+    val KeyboardArrowRight: ImageVector
+        @Composable get() = ImageVector.vectorResource(R.drawable.ms_keyboard_arrow_right)
 }

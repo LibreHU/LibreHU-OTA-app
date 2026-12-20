@@ -8,13 +8,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
@@ -84,6 +87,7 @@ private object Sub {
     const val DOWNLOADS = "downloads"
     const val INFO = "info"
     const val INSTALL = "install"
+    const val COMPILE = "compile"
 }
 
 /**
@@ -163,6 +167,7 @@ fun StoreApp(
                     sub == Sub.INFO ->
                         Page(stringResource(R.string.info_title), onBack = { sub = null }) { InfoContent() }
                     sub == Sub.INSTALL -> InstallGuidePage(onBack = { sub = null })
+                    sub == Sub.COMPILE -> Page(stringResource(R.string.nav_compile), onBack = { sub = null }) { CompileScreen() }
                     else ->
                         when (dest) {
                             Dest.HOME ->
@@ -183,9 +188,9 @@ fun StoreApp(
                                     },
                                 ) { MyAppsScreen(repo, open, show, myAppsTab) }
                             }
-                            Dest.FILES -> Page(stringResource(R.string.store_nav_files), actions = { OverflowMenu(menu) }) { FilesScreen(show) }
-                            Dest.SYSTEM -> Page(stringResource(R.string.store_nav_system), actions = { OverflowMenu(menu) }) { SystemScreen(repo, onBulk, onInstall = { sub = Sub.INSTALL }) }
-                            Dest.SETTINGS -> Page(stringResource(R.string.nav_settings), actions = { OverflowMenu(menu) }) { SettingsScreen(repo) }
+                            Dest.FILES -> SettingsPage(stringResource(R.string.store_nav_files), menu) { FilesScreen(show) }
+                            Dest.SYSTEM -> SettingsPage(stringResource(R.string.store_nav_system), menu) { SystemScreen(repo, onBulk, onInstall = { sub = Sub.INSTALL }, onCompile = { sub = Sub.COMPILE }) }
+                            Dest.SETTINGS -> SettingsPage(stringResource(R.string.nav_settings), menu) { SettingsScreen(repo) }
                         }
                 }
             }
@@ -205,6 +210,19 @@ private fun Page(
 ) {
     Column(Modifier.fillMaxSize()) {
         StoreTopBar(title, subtitle, onBack, actions)
+        Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+    }
+}
+
+/** A settings-like destination (Settings, System, Files), as LibreHU-service's pages: a large title, then the page. */
+@Composable
+private fun SettingsPage(
+    title: String,
+    menu: List<MenuEntry>,
+    content: @Composable () -> Unit,
+) {
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+        PageTitle(title) { OverflowMenu(menu) }
         Box(Modifier.weight(1f).fillMaxWidth()) { content() }
     }
 }
@@ -237,54 +255,41 @@ private fun FilesScreen(show: (String) -> Unit) {
 }
 
 /**
- * System: the LibreHU install guide (UJC201 under its stock Android), restart (normally or into TWRP), install several
- * apps in /system at once, then the native code of the apps (compilation).
+ * System, as LibreHU-service's pages: the LibreHU install guide (UJC201 under its stock Android), then rows to restart
+ * (normally or into TWRP) and to install several apps in /system at once, then the row of the compilation page.
  */
 @Composable
 private fun SystemScreen(
     repo: AppRepository,
     onBulk: () -> Unit,
     onInstall: () -> Unit,
+    onCompile: () -> Unit,
 ) {
     val dims = LocalStoreDims.current
     val install = remember { InstallGuide.applies() }
-    Column(Modifier.fillMaxSize()) {
-        if (install) {
-            Box(Modifier.padding(horizontal = dims.gutter, vertical = Space.sm)) { InstallCard(onInstall) }
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = dims.gutter, end = dims.gutter, top = Space.sm, bottom = Space.xxl),
+        verticalArrangement = Arrangement.spacedBy(Space.lg),
+    ) {
+        if (install) item { InstallCard(onInstall) }
+        item {
+            val reboot = stringResource(R.string.reboot)
+            val recovery = stringResource(R.string.reboot_recovery)
+            val bulk = stringResource(R.string.bulk_title)
+            RowGroup(
+                listOf(
+                    { shape -> NavRow(reboot, null, shape, Symbols.PowerSettingsNew, opens = false) { repo.reboot() } },
+                    { shape -> NavRow(recovery, null, shape, Symbols.RestartAlt, opens = false) { repo.rebootRecovery() } },
+                    { shape -> NavRow(bulk, null, shape, Symbols.SystemUpdateAlt, onClick = onBulk) },
+                ),
+            )
         }
-        LazyRow(
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = dims.gutter),
-            horizontalArrangement = Arrangement.spacedBy(Space.sm),
-            modifier = Modifier.padding(vertical = Space.sm),
-        ) {
-            item { SystemButton(stringResource(R.string.reboot), Symbols.PowerSettingsNew) { repo.reboot() } }
-            item { SystemButton(stringResource(R.string.reboot_recovery), Symbols.RestartAlt) { repo.rebootRecovery() } }
-            item { SystemButton(stringResource(R.string.bulk_title), Symbols.SystemUpdateAlt, onBulk) }
+        item {
+            val title = stringResource(R.string.nav_compile)
+            val text = stringResource(R.string.aot_title)
+            RowGroup(listOf { shape -> NavRow(title, text, shape, Symbols.Memory, onClick = onCompile) })
         }
-        Text(
-            stringResource(R.string.nav_compile),
-            style = MaterialTheme.typography.titleLargeEmphasized,
-            modifier = Modifier.padding(start = dims.gutter, top = Space.sm),
-        )
-        Box(Modifier.weight(1f).fillMaxWidth()) { CompileScreen() }
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun SystemButton(
-    label: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-) {
-    val dims = LocalStoreDims.current
-    FilledTonalButton(
-        onClick = onClick,
-        shapes = ButtonDefaults.shapes(),
-        modifier = Modifier.heightIn(min = dims.target),
-    ) {
-        Icon(icon, null, Modifier.size(ButtonDefaults.IconSize))
-        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
-    }
-}

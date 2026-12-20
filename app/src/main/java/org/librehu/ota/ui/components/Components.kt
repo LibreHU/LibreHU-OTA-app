@@ -41,22 +41,37 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.ParentDataModifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -80,6 +95,7 @@ import java.text.DateFormat
 import java.time.Instant
 import java.util.Date
 import org.librehu.ota.ui.store.Corner
+import org.librehu.ota.ui.store.Group
 import org.librehu.ota.ui.store.LocalInStore
 import org.librehu.ota.ui.store.LocalStoreDims
 import org.librehu.ota.ui.store.Space
@@ -132,33 +148,30 @@ fun AppIcon(
     if (LocalInStore.current) StoreAppIcon(s, size) else AppIcon(s.app.packageName, s.installed, size)
 }
 
-/** Rounded block, Android Auto style. [onClick] makes the whole card a touch target. */
+/**
+ * Rounded block, Android Auto style. [onClick] makes the whole card a touch target. [title] heads the card: inside it
+ * in the car styles (as before), above it in the store.
+ *
+ * Store (as LibreHU-service, the grouped lists of Android 16 Settings): with a [title], the header then a block whose
+ * every direct child is a row (rounded outside, nearly square between rows, 2 dp apart, 88 dp in the car); without, one
+ * row of its own. Put the parts of one setting in a [Setting] to keep them on one row.
+ */
 @Composable
 fun Card(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    title: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     if (LocalInStore.current) {
-        // Store: a Material 3 card (filled, surface container, extra large corners); focus outline when clickable.
-        val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-        val inner: @Composable ColumnScope.() -> Unit = {
-            Column(
-                Modifier.padding(horizontal = Space.xl, vertical = Space.lg),
-                verticalArrangement = Arrangement.spacedBy(Space.md),
-                content = content,
-            )
-        }
-        if (onClick != null) {
-            androidx.compose.material3.Card(
-                onClick = onClick,
-                shape = Corner.extraLarge,
-                colors = colors,
-                modifier = modifier.fillMaxWidth().storeFocus(Corner.extraLarge),
-                content = inner,
-            )
+        if (title != null) {
+            Column(modifier.fillMaxWidth()) {
+                SectionTitle(title, Modifier.padding(top = Space.sm, bottom = Space.sm).semantics { heading() })
+                val scope = this
+                StoreGroup { scope.content() }
+            }
         } else {
-            androidx.compose.material3.Card(shape = Corner.extraLarge, colors = colors, modifier = modifier.fillMaxWidth(), content = inner)
+            StoreBlock(modifier, onClick, content)
         }
         return
     }
@@ -170,8 +183,110 @@ fun Card(
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
-        content = content,
-    )
+    ) {
+        if (title != null) SectionTitle(title)
+        content()
+    }
+}
+
+/** The parts of one setting (label, choices, hint…): one row of a store block, a plain column in the car styles. */
+@Composable
+fun Setting(content: @Composable ColumnScope.() -> Unit) =
+    Column(verticalArrangement = Arrangement.spacedBy(if (LocalInStore.current) Space.sm else 10.dp), content = content)
+
+/** True inside a row of a store block: texts there take the row's styles, no extra margins. */
+private val LocalInRow = staticCompositionLocalOf { false }
+
+/** A row drawn edge to edge by itself (its own padding and touch area), placed so by [StoreGroup]. */
+private object FullBleed : ParentDataModifier {
+    override fun Density.modifyParentData(parentData: Any?): Any = FullBleed
+}
+
+/** Store card without a title: a block of one row (filled card, surface container high, as the service's rows). */
+@Composable
+private fun StoreBlock(
+    modifier: Modifier,
+    onClick: (() -> Unit)?,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val dims = LocalStoreDims.current
+    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+    val inner: @Composable ColumnScope.() -> Unit = {
+        CompositionLocalProvider(LocalInRow provides true) {
+            Column(
+                Modifier.fillMaxWidth().heightIn(min = dims.settingRow).padding(horizontal = dims.rowPadH, vertical = dims.rowPadV),
+                verticalArrangement = Arrangement.spacedBy(Space.sm, Alignment.CenterVertically),
+                content = content,
+            )
+        }
+    }
+    if (onClick != null) {
+        androidx.compose.material3.Card(
+            onClick = onClick,
+            shape = Group.single,
+            colors = colors,
+            modifier = modifier.fillMaxWidth().storeFocus(Group.single),
+            content = inner,
+        )
+    } else {
+        androidx.compose.material3.Card(shape = Group.single, colors = colors, modifier = modifier.fillMaxWidth(), content = inner)
+    }
+}
+
+/**
+ * Block of rows of a titled store card: each direct child of [content] gets a row (surface container high, the
+ * service's padding and minimum height) shaped by its place in the block; a [FullBleed] child fills its row itself.
+ */
+@Composable
+private fun StoreGroup(content: @Composable () -> Unit) {
+    val dims = LocalStoreDims.current
+    val color = MaterialTheme.colorScheme.surfaceContainerHigh
+    // Top and height of each row, from the last placement, for the backgrounds.
+    var rows by remember { mutableStateOf<List<Pair<Float, Float>>>(emptyList()) }
+    Layout(
+        content = { CompositionLocalProvider(LocalInRow provides true, content = content) },
+        modifier =
+            Modifier.fillMaxWidth().drawBehind {
+                rows.forEachIndexed { i, (top, height) ->
+                    val outline = Group.shape(i, rows.size).createOutline(Size(size.width, height), layoutDirection, this)
+                    translate(top = top) { drawOutline(outline, color) }
+                }
+            },
+    ) { measurables, constraints ->
+        val w = constraints.maxWidth
+        val padH = dims.rowPadH.roundToPx()
+        val padV = dims.rowPadV.roundToPx()
+        val minH = dims.settingRow.roundToPx()
+        val gap = Group.gap.roundToPx()
+        val placed =
+            measurables.map { m ->
+                val full = m.parentData == FullBleed
+                val c = if (full) Constraints(minWidth = w, maxWidth = w, minHeight = minH) else Constraints(maxWidth = (w - 2 * padH).coerceAtLeast(0))
+                m.measure(c) to full
+            }
+        val heights = placed.map { (p, full) -> if (full) p.height else maxOf(minH, p.height + 2 * padV) }
+        val total = heights.sum() + gap * (heights.size - 1).coerceAtLeast(0)
+        layout(w, total) {
+            var y = 0
+            val next = ArrayList<Pair<Float, Float>>(heights.size)
+            placed.forEachIndexed { i, (p, full) ->
+                val h = heights[i]
+                if (full) {
+                    // Clipped to its row's shape, so its press ripple and focus stay inside the block.
+                    val shape = Group.shape(i, placed.size)
+                    p.placeWithLayer(0, y) {
+                        this.shape = shape
+                        clip = true
+                    }
+                } else {
+                    p.place(padH, y + (h - p.height) / 2)
+                }
+                next += y.toFloat() to h.toFloat()
+                y += h + gap
+            }
+            if (next != rows) rows = next
+        }
+    }
 }
 
 /** Rounded button: [selected] = accent (the main action), else a quiet surface button. */
@@ -307,7 +422,15 @@ fun SectionTitle(
     // LibreHU Launcher's car styles: the title over the accent line, or in thin letters.
     RetroLook.factory -> FactoryListTitle(text, modifier)
     RetroLook.ambient -> Text(text, color = KitLight, style = carText(21), fontWeight = FontWeight.Light, modifier = modifier)
-    else -> Text(text, color = CarColors.Accent, style = if (LocalInStore.current) MaterialTheme.typography.titleMediumEmphasized else carText(17), fontWeight = FontWeight.Medium, modifier = modifier)
+    // Store: the block header of LibreHU-service (title small, primary), lined up with the text of the rows.
+    LocalInStore.current ->
+        Text(
+            text,
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.titleSmall,
+            modifier = modifier.padding(start = if (LocalInRow.current) 0.dp else LocalStoreDims.current.rowPadH),
+        )
+    else -> Text(text, color = CarColors.Accent, style = carText(17), fontWeight = FontWeight.Medium, modifier = modifier)
 }
 
 @Composable
@@ -317,7 +440,13 @@ fun Hint(text: String) = Text(text, color = CarColors.TextDim, style = carText(1
 fun Body(
     text: String,
     color: Color = CarColors.Text,
-) = Text(text, color = color, style = carText(16))
+) = Text(
+    text,
+    color = color,
+    style = carText(16),
+    // In a store row: the row title of LibreHU-service (body large, medium).
+    fontWeight = if (LocalInStore.current && LocalInRow.current) FontWeight.Medium else null,
+)
 
 @Composable
 fun SwitchLine(
@@ -328,6 +457,7 @@ fun SwitchLine(
     onChange: (Boolean) -> Unit,
 ) {
     if (carStyled) return StyledSwitchRow(title, hint, checked, enabled, onChange)
+    if (LocalInStore.current && LocalInRow.current) return StoreSwitchRow(title, checked, hint, enabled, onChange)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).heightIn(min = if (LocalInStore.current) LocalStoreDims.current.target else KIT_TARGET).kitFocus().toggleable(value = checked, enabled = enabled, role = Role.Switch) { onChange(it) },
@@ -356,12 +486,65 @@ fun SwitchLine(
     }
 }
 
-/** Label on the left, value on the right (details of an app). */
+/**
+ * A switch row of a store block, as LibreHU-service's: the whole row toggles, title (body large, medium) and hint,
+ * the switch with its check icon (larger in the car).
+ */
+@Composable
+private fun StoreSwitchRow(
+    title: String,
+    checked: Boolean,
+    hint: String?,
+    enabled: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    val dims = LocalStoreDims.current
+    val c = MaterialTheme.colorScheme
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            Modifier
+                .then(FullBleed)
+                .fillMaxWidth()
+                .heightIn(min = dims.settingRow)
+                .storeFocus(RoundedCornerShape(Group.inner))
+                .toggleable(value = checked, enabled = enabled, role = Role.Switch) { onChange(it) }
+                .padding(horizontal = dims.rowPadH, vertical = dims.rowPadV),
+    ) {
+        Column(Modifier.weight(1f).padding(end = Space.lg)) {
+            Text(
+                title,
+                color = if (enabled) c.onSurface else c.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (hint != null) Text(hint, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        }
+        Switch(
+            checked = checked,
+            enabled = enabled,
+            onCheckedChange = null,
+            modifier = if (dims.car) Modifier.scale(1.25f).padding(horizontal = Space.sm) else Modifier,
+            thumbContent = if (checked) ({ Icon(Symbols.Check, null, Modifier.size(SwitchDefaults.IconSize)) }) else null,
+        )
+    }
+}
+
+/** Label on the left, value on the right (details of an app); in a store block, the title over its value. */
 @Composable
 fun InfoRow(
     label: String,
     value: String,
 ) {
+    if (LocalInStore.current && LocalInRow.current) {
+        Column(Modifier.fillMaxWidth()) {
+            Text(label, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+            Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        }
+        return
+    }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         // Store: the label takes 40 % (car type scale), so long labels and values both wrap at a word.
         val labelWidth = if (LocalInStore.current) Modifier.weight(0.4f) else Modifier.width(170.dp)

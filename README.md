@@ -14,8 +14,10 @@ de [LibreHU Launcher](https://github.com/LibreHU/LibreHU-Launcher-App).
 | **Accueil** | recherche (nom, description, paquet ; sans majuscules ni accents), état de la dernière vérification, carte des **mises à jour** (Tout mettre à jour, Tout voir), puis les applis **par rayon** (Indispensables, Son / radio / appels, Projection du téléphone, Outils) : icône, nom, état ou taille |
 | **Mes applis** (badge) | onglets *Mises à jour* (Tout mettre à jour, une ligne par appli avec versions et taille, les ignorées à part) et *Installées* |
 | **Fichiers** | onglets Zips flashables, Fichiers de configuration, Voitures |
-| **Système** | carte **Installer LibreHU** (UJC201 sous l'Android d'origine seulement), Redémarrer, Redémarrer en TWRP, installation dans /system en lot, Compilation |
+| **Système** | carte **Installer LibreHU** (UJC201 sous l'Android d'origine seulement), lignes Redémarrer, Redémarrer en TWRP, installation dans /system en lot, puis la page Compilation |
 | **Réglages** | comme avant ; ⋮ : Téléchargements, Infos |
+
+Réglages, Système et Fichiers ont le style des pages de LibreHU-service (Réglages d'Android 16) : grand titre, blocs de lignes groupées (88 dp sur l'autoradio). Accueil, Mes applis et la fiche d'une appli gardent le style magasin.
 
 **Installer LibreHU** (guide en 5 étapes, d'après les tutoriels 5 à 7 et la page LineageOS du site) : parcours
 *Noyau + applis* ou *LineageOS* ; 1 bon autoradio (modèle, eMMC, root), 2 sauvegarde SP Flash Tool (PC, case à cocher),

@@ -46,6 +46,7 @@ import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.InfoRow
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
+import org.librehu.ota.ui.components.Setting
 import org.librehu.ota.ui.components.SwitchLine
 import java.io.File
 import org.librehu.ota.ui.components.carText
@@ -75,18 +76,19 @@ fun SettingsScreen(repo: AppRepository) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Card {
-                SectionTitle(stringResource(R.string.set_general))
-                Body(stringResource(R.string.edition))
-                Choices(
-                    listOf(
-                        Edition.LIBREHU_SERVICE to stringResource(R.string.edition_service),
-                        Edition.IVI to stringResource(R.string.edition_ivi),
-                        Edition.GENERIC to stringResource(R.string.edition_generic),
-                    ),
-                    edition,
-                ) { repo.setEdition(it) }
-                Hint(stringResource(R.string.edition_hint))
+            Card(title = stringResource(R.string.set_general)) {
+                Setting {
+                    Body(stringResource(R.string.edition))
+                    Choices(
+                        listOf(
+                            Edition.LIBREHU_SERVICE to stringResource(R.string.edition_service),
+                            Edition.IVI to stringResource(R.string.edition_ivi),
+                            Edition.GENERIC to stringResource(R.string.edition_generic),
+                        ),
+                        edition,
+                    ) { repo.setEdition(it) }
+                    Hint(stringResource(R.string.edition_hint))
+                }
                 Pill(stringResource(R.string.setup_open), small = true) { org.librehu.ota.ui.setup.QuickSetupState.open() }
                 Hint(
                     stringResource(
@@ -100,13 +102,14 @@ fun SettingsScreen(repo: AppRepository) {
             }
         }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.set_checks))
+            Card(title = stringResource(R.string.set_checks)) {
                 SwitchLine(stringResource(R.string.auto_check), s.autoCheck) { on -> set(true) { it.copy(autoCheck = on) } }
                 if (s.autoCheck) {
-                    Body(stringResource(R.string.set_interval))
-                    Choices(OtaSettings.INTERVALS.map { h -> h to if (h % 24 == 0) stringResource(R.string.set_days, h / 24) else "$h h" }, s.intervalH) { h ->
-                        set(true) { it.copy(intervalH = h) }
+                    Setting {
+                        Body(stringResource(R.string.set_interval))
+                        Choices(OtaSettings.INTERVALS.map { h -> h to if (h % 24 == 0) stringResource(R.string.set_days, h / 24) else "$h h" }, s.intervalH) { h ->
+                            set(true) { it.copy(intervalH = h) }
+                        }
                     }
                     SwitchLine(stringResource(R.string.set_wifi_only), s.wifiOnly) { on -> set(true) { it.copy(wifiOnly = on) } }
                     SwitchLine(stringResource(R.string.set_notify), s.notify) { on -> set { it.copy(notify = on) } }
@@ -120,58 +123,66 @@ fun SettingsScreen(repo: AppRepository) {
             }
         }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.set_install))
-                Body(stringResource(R.string.set_method))
-                Choices(
-                    listOf(
-                        InstallMethod.AUTO to stringResource(R.string.set_method_auto),
-                        InstallMethod.ROOT to stringResource(R.string.set_method_root),
-                        InstallMethod.ANDROID to stringResource(R.string.set_method_android),
-                    ),
-                    s.method,
-                ) { m -> set { it.copy(method = m) } }
+            Card(title = stringResource(R.string.set_install)) {
+                Setting {
+                    Body(stringResource(R.string.set_method))
+                    Choices(
+                        listOf(
+                            InstallMethod.AUTO to stringResource(R.string.set_method_auto),
+                            InstallMethod.ROOT to stringResource(R.string.set_method_root),
+                            InstallMethod.ANDROID to stringResource(R.string.set_method_android),
+                        ),
+                        s.method,
+                    ) { m -> set { it.copy(method = m) } }
+                }
                 SwitchLine(stringResource(R.string.set_compile), s.compile, stringResource(R.string.set_compile_hint)) { on -> set { it.copy(compile = on) } }
-                Body(stringResource(R.string.set_parallel))
-                Choices((1..4).map { it to "$it" }, s.parallelDownloads) { n -> set { it.copy(parallelDownloads = n) } }
-                Hint(stringResource(R.string.set_parallel_hint))
+                Setting {
+                    Body(stringResource(R.string.set_parallel))
+                    Choices((1..4).map { it to "$it" }, s.parallelDownloads) { n -> set { it.copy(parallelDownloads = n) } }
+                    Hint(stringResource(R.string.set_parallel_hint))
+                }
                 if (s.ignored.isNotEmpty()) {
-                    Body(stringResource(R.string.set_ignored, s.ignored.size))
-                    for (pkg in s.ignored.sorted()) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(apps.firstOrNull { it.app.packageName == pkg }?.app?.name ?: pkg, color = CarColors.Text, style = carText(15), modifier = Modifier.weight(1f))
-                            Pill(stringResource(R.string.unignore), small = true) { repo.setIgnored(pkg, false) }
+                    Setting {
+                        Body(stringResource(R.string.set_ignored, s.ignored.size))
+                        for (pkg in s.ignored.sorted()) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(apps.firstOrNull { it.app.packageName == pkg }?.app?.name ?: pkg, color = CarColors.Text, style = carText(15), modifier = Modifier.weight(1f))
+                                Pill(stringResource(R.string.unignore), small = true) { repo.setIgnored(pkg, false) }
+                            }
                         }
                     }
                 }
             }
         }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.set_system))
+            Card(title = stringResource(R.string.set_system)) {
                 SwitchLine(stringResource(R.string.set_system_auto), s.systemAuto, stringResource(R.string.set_system_auto_hint), enabled = root == true) { on ->
                     set { it.copy(systemAuto = on) }
                 }
                 if (s.systemAuto) {
-                    Body(stringResource(R.string.set_system_scope))
-                    Choices(
-                        listOf(
-                            SystemScope.SYSTEM_APPS to stringResource(R.string.set_system_scope_system),
-                            SystemScope.ALL to stringResource(R.string.set_system_scope_all),
-                        ),
-                        s.systemScope,
-                    ) { v -> set { it.copy(systemScope = v) } }
-                    Body(stringResource(R.string.set_system_way))
-                    Choices(
-                        listOf(
-                            SystemWay.AUTO to stringResource(R.string.set_system_way_auto),
-                            SystemWay.MODULE to stringResource(R.string.set_system_way_module),
-                            SystemWay.DIRECT to stringResource(R.string.set_system_way_direct),
-                            SystemWay.RECOVERY to stringResource(R.string.set_system_way_recovery),
-                        ),
-                        s.systemWay,
-                    ) { v -> set { it.copy(systemWay = v) } }
-                    Hint(stringResource(R.string.set_system_way_hint))
+                    Setting {
+                        Body(stringResource(R.string.set_system_scope))
+                        Choices(
+                            listOf(
+                                SystemScope.SYSTEM_APPS to stringResource(R.string.set_system_scope_system),
+                                SystemScope.ALL to stringResource(R.string.set_system_scope_all),
+                            ),
+                            s.systemScope,
+                        ) { v -> set { it.copy(systemScope = v) } }
+                    }
+                    Setting {
+                        Body(stringResource(R.string.set_system_way))
+                        Choices(
+                            listOf(
+                                SystemWay.AUTO to stringResource(R.string.set_system_way_auto),
+                                SystemWay.MODULE to stringResource(R.string.set_system_way_module),
+                                SystemWay.DIRECT to stringResource(R.string.set_system_way_direct),
+                                SystemWay.RECOVERY to stringResource(R.string.set_system_way_recovery),
+                            ),
+                            s.systemWay,
+                        ) { v -> set { it.copy(systemWay = v) } }
+                        Hint(stringResource(R.string.set_system_way_hint))
+                    }
                 }
                 // Every /system install: automatic, by hand, by TWRP, in bulk
                 SwitchLine(stringResource(R.string.set_system_data), s.systemAlsoData, stringResource(R.string.set_system_data_hint), enabled = root == true) { on ->
@@ -181,21 +192,22 @@ fun SettingsScreen(repo: AppRepository) {
         }
         item { OfflinePanel() }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.set_github))
+            Card(title = stringResource(R.string.set_github)) {
                 var token by remember { mutableStateOf(s.githubToken) }
-                OutlinedTextField(
-                    value = token,
-                    onValueChange = { v ->
-                        token = v.trim()
-                        set { it.copy(githubToken = token) }
-                    },
-                    singleLine = true,
-                    label = { Text(stringResource(R.string.set_token)) },
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Hint(stringResource(R.string.set_token_hint))
+                Setting {
+                    OutlinedTextField(
+                        value = token,
+                        onValueChange = { v ->
+                            token = v.trim()
+                            set { it.copy(githubToken = token) }
+                        },
+                        singleLine = true,
+                        label = { Text(stringResource(R.string.set_token)) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Hint(stringResource(R.string.set_token_hint))
+                }
                 var zipsUrl by remember { mutableStateOf(s.zipsIndexUrl) }
                 OutlinedTextField(
                     value = zipsUrl,
@@ -211,8 +223,7 @@ fun SettingsScreen(repo: AppRepository) {
             }
         }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.set_storage))
+            Card(title = stringResource(R.string.set_storage)) {
                 SwitchLine(stringResource(R.string.set_keep_apks), s.keepApks) { on -> set { it.copy(keepApks = on) } }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.set_cache_size, Transfers.size(context, cacheSize)), color = CarColors.TextDim, style = carText(14), modifier = Modifier.weight(1f))
@@ -224,8 +235,7 @@ fun SettingsScreen(repo: AppRepository) {
             }
         }
         item {
-            Card {
-                SectionTitle(stringResource(R.string.set_about))
+            Card(title = stringResource(R.string.set_about)) {
                 val me = apps.firstOrNull { it.app.packageName == context.packageName }
                 InfoRow(stringResource(R.string.app_name), me?.installedName ?: "?")
                 InfoRow(stringResource(R.string.set_about_catalog), Catalog.REMOTE_URL.substringAfter("://"))

@@ -58,9 +58,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.max
@@ -445,5 +447,79 @@ fun EmptyBlock(
         if (action != null) {
             FilledTonalButton(onClick = onAction, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) { Text(action) }
         }
+    }
+}
+
+/** Rows of one settings block (LibreHU-service's grouped lists): each row drawn with the shape of its place. */
+@Composable
+fun RowGroup(rows: List<@Composable (Shape) -> Unit>) {
+    Column(verticalArrangement = Arrangement.spacedBy(Group.gap)) {
+        rows.forEachIndexed { i, row -> row(Group.shape(i, rows.size)) }
+    }
+}
+
+/**
+ * A row that opens a page or runs an action, as LibreHU-service's: symbol in a tonal circle, title (body large,
+ * medium) and supporting text, an arrow when it opens a page.
+ */
+@Composable
+fun NavRow(
+    title: String,
+    supporting: String?,
+    shape: Shape,
+    icon: ImageVector,
+    opens: Boolean = true,
+    onClick: () -> Unit,
+) {
+    val dims = LocalStoreDims.current
+    val c = MaterialTheme.colorScheme
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = dims.settingRow)
+            .clip(shape)
+            .background(c.surfaceContainerHigh)
+            .storeFocus(shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = dims.rowPadH, vertical = dims.rowPadV),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val badge = dims.rowBadge
+        Box(Modifier.size(badge).clip(Corner.full).background(c.secondaryContainer), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = c.onSecondaryContainer, modifier = Modifier.size(badge * 0.54f))
+        }
+        Column(Modifier.weight(1f).padding(horizontal = Space.lg)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (!supporting.isNullOrEmpty()) {
+                Text(supporting, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (opens) Icon(Symbols.KeyboardArrowRight, null, tint = c.onSurfaceVariant, modifier = Modifier.size(dims.rowArrow))
+    }
+}
+
+/**
+ * Title of a settings-like page (Settings, System, Files), as LibreHU-service's pages: headline large, a heading for
+ * screen readers, the page's actions at its end.
+ */
+@Composable
+fun PageTitle(
+    title: String,
+    actions: @Composable RowScope.() -> Unit = {},
+) {
+    val dims = LocalStoreDims.current
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = dims.target).padding(start = dims.gutter, end = Space.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            title,
+            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        actions()
     }
 }
