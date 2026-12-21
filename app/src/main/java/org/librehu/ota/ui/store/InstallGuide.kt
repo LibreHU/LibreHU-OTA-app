@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -35,8 +34,9 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -231,8 +231,8 @@ fun InstallCard(onOpen: () -> Unit) {
                 Text(stringResource(R.string.install_title), style = MaterialTheme.typography.titleLargeEmphasized)
                 Text(stringResource(R.string.install_card_text), style = MaterialTheme.typography.bodyMedium)
             }
-            Button(onClick = onOpen, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
-                Text(stringResource(R.string.install_start), style = MaterialTheme.typography.labelLarge)
+            Button(onClick = onOpen, shapes = ButtonDefaults.shapesFor(dims.button), contentPadding = ButtonDefaults.contentPaddingFor(dims.button), modifier = Modifier.heightIn(min = dims.button)) {
+                Text(stringResource(R.string.install_start), style = ButtonDefaults.textStyleFor(dims.button))
             }
         }
     }
@@ -493,16 +493,16 @@ private fun StepCard(
                 }
                 1 -> {
                     Text(stringResource(R.string.install_s2_text), style = MaterialTheme.typography.bodyLarge)
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = dims.target)
-                            .storeFocus(Corner.large)
-                            .toggleable(value = backup, role = Role.Checkbox) { onBackup(it) },
+                    // A Material 3 Expressive list item that toggles (the whole row), its checkbox at the start.
+                    ListItem(
+                        checked = backup,
+                        onCheckedChange = onBackup,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = dims.target).storeFocus(Corner.large).semantics { role = Role.Checkbox },
+                        leadingContent = { Checkbox(checked = backup, onCheckedChange = null) },
                         verticalAlignment = Alignment.CenterVertically,
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent, selectedContainerColor = Color.Transparent),
                     ) {
-                        Checkbox(checked = backup, onCheckedChange = null)
-                        Text(stringResource(R.string.install_s2_done), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = Space.md))
+                        Text(stringResource(R.string.install_s2_done), style = MaterialTheme.typography.bodyLarge)
                     }
                     Actions { Outlined(stringResource(R.string.install_open_guide), Symbols.OpenInNew) { link(InstallGuide.SITE + "tutorials.html#t-backup") } }
                 }
@@ -667,12 +667,12 @@ private fun Filled(
     onClick: () -> Unit,
 ) {
     val dims = LocalStoreDims.current
-    Button(onClick = onClick, enabled = enabled, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
+    Button(onClick = onClick, enabled = enabled, shapes = ButtonDefaults.shapesFor(dims.button), contentPadding = ButtonDefaults.contentPaddingFor(dims.button), modifier = Modifier.heightIn(min = dims.button)) {
         if (icon != null) {
-            Icon(icon, null, Modifier.size(ButtonDefaults.IconSize))
+            Icon(icon, null, Modifier.size(ButtonDefaults.iconSizeFor(dims.button)))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
         }
-        Text(label, style = MaterialTheme.typography.labelLarge)
+        Text(label, style = ButtonDefaults.textStyleFor(dims.button))
     }
 }
 
@@ -683,11 +683,11 @@ private fun Outlined(
     onClick: () -> Unit,
 ) {
     val dims = LocalStoreDims.current
-    OutlinedButton(onClick = onClick, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
+    OutlinedButton(onClick = onClick, shapes = ButtonDefaults.shapesFor(dims.button), contentPadding = ButtonDefaults.contentPaddingFor(dims.button), modifier = Modifier.heightIn(min = dims.button)) {
         if (icon != null) {
-            Icon(icon, null, Modifier.size(ButtonDefaults.IconSize))
+            Icon(icon, null, Modifier.size(ButtonDefaults.iconSizeFor(dims.button)))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
         }
-        Text(label, style = MaterialTheme.typography.labelLarge)
+        Text(label, style = ButtonDefaults.textStyleFor(dims.button))
     }
 }

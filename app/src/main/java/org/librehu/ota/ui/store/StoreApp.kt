@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -29,12 +28,8 @@ import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
@@ -62,7 +57,6 @@ import org.librehu.ota.ui.InfoContent
 import org.librehu.ota.ui.RecoveryBanner
 import org.librehu.ota.ui.cars.CarsScreen
 import org.librehu.ota.ui.compile.CompileScreen
-import org.librehu.ota.ui.components.working
 import org.librehu.ota.ui.downloads.DownloadsScreen
 import org.librehu.ota.ui.settings.SettingsScreen
 import org.librehu.ota.ui.status
@@ -276,16 +270,12 @@ private fun FilesScreen(show: (String) -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val tabs = listOf(R.string.zips_tab_zips, R.string.zips_tab_configs, R.string.nav_cars)
     Column(Modifier.fillMaxSize()) {
-        PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.surface) {
-            tabs.forEachIndexed { i, label ->
-                Tab(
-                    selected = tab == i,
-                    onClick = { tab = i },
-                    modifier = Modifier.heightIn(min = dims.target),
-                    text = { Text(stringResource(label), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                )
-            }
-        }
+        // The tabs as a Material 3 Expressive connected button group (betas: no tab row).
+        StoreTabs(
+            tabs.map { stringResource(it) },
+            tab,
+            Modifier.padding(horizontal = dims.gutter, vertical = Space.sm),
+        ) { tab = it }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
                 0 -> ZipsPanel()
@@ -321,10 +311,10 @@ private fun SystemScreen(
                 Button(onClick = {
                     confirm = null
                     if (recovery) repo.rebootRecovery() else repo.reboot()
-                }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) { Text(label) }
+                }, shapes = ButtonDefaults.shapes()) { Text(label) }
             },
             dismissButton = {
-                TextButton(onClick = { confirm = null }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
+                TextButton(onClick = { confirm = null }, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.cfg_reboot_later))
                 }
             },

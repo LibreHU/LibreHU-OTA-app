@@ -1,8 +1,8 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.zips
 
-import org.librehu.ota.ui.CarAlertDialog
 import android.os.Build
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,12 +15,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,7 +37,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -47,10 +46,12 @@ import org.librehu.ota.data.FlashZip
 import org.librehu.ota.data.Shot
 import org.librehu.ota.data.ZipIndex
 import org.librehu.ota.data.Zips
+import org.librehu.ota.ui.CarAlertDialog
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
-import org.librehu.ota.ui.components.ErrorColor
+import org.librehu.ota.ui.components.Choices
 import org.librehu.ota.ui.components.DimText
+import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.ScreenshotStrip
@@ -105,16 +106,14 @@ fun ZipsPanel() {
                 Box(Modifier.weight(1f)) { DimText(stringResource(R.string.zips_hint), 15) }
                 Pill(stringResource(R.string.check), icon = Icons.Default.Refresh, small = true, enabled = !loading) { reload++ }
             }
-            if (loading || running != null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+            if (loading || running != null) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
             error?.let { Text(stringResource(R.string.zips_error, it), color = ErrorColor, style = carText(14)) }
             result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, style = carText(15)) }
         }
         if (shown.isNotEmpty()) {
             item {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Pill(stringResource(R.string.zips_all), selected = category.isEmpty(), small = true) { category = "" }
-                    for (c in shown) Pill(c.name, selected = category == c.id, small = true) { category = c.id }
-                }
+                // Connected button group for 4 categories at most that fit, a drop-down list otherwise (control 25).
+                Choices(listOf("" to stringResource(R.string.zips_all)) + shown.map { it.id to it.name }, category) { category = it }
                 shown.firstOrNull { it.id == category }?.description?.takeIf { it.isNotEmpty() }?.let {
                     Text(it, color = CarColors.TextDim, style = carText(14))
                 }
@@ -164,7 +163,7 @@ fun ZipsPanel() {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                     confirm = null
                     running = z.id
                     result = null
@@ -198,7 +197,7 @@ fun ZipsPanel() {
                     }
                 }) { Text(stringResource(android.R.string.ok)) }
             },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(android.R.string.cancel)) } },
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirm = null }) { Text(stringResource(android.R.string.cancel)) } },
         )
     }
     if (askReboot) {
@@ -207,12 +206,12 @@ fun ZipsPanel() {
             title = { Text(stringResource(R.string.cfg_reboot_title)) },
             text = { Text(stringResource(R.string.cfg_reboot_text)) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                     askReboot = false
                     scope.launch(Dispatchers.IO) { Configs.rebootRecovery() }
                 }) { Text(stringResource(R.string.cfg_reboot_now)) }
             },
-            dismissButton = { TextButton(onClick = { askReboot = false }) { Text(stringResource(R.string.cfg_reboot_later)) } },
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { askReboot = false }) { Text(stringResource(R.string.cfg_reboot_later)) } },
         )
     }
 }

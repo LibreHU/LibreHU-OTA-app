@@ -2,44 +2,60 @@
 
 package org.librehu.ota.ui.store
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonColors
 import androidx.compose.material3.ToggleButtonDefaults
-import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.SubcomposeLayout
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.librehu.ota.R
 
@@ -73,22 +89,24 @@ fun LongText(
         return
     }
     var open by rememberSaveable(text) { mutableStateOf(false) }
-    val c = MaterialTheme.colorScheme
-    val shape = MaterialTheme.shapes.medium
     val label = stringResource(if (open) R.string.store_less else R.string.store_more)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = LocalStoreDims.current.target)
-            .clip(shape)
-            .storeFocus(shape)
-            .clickable(role = Role.Button, onClickLabel = label) { open = !open },
-        verticalArrangement = Arrangement.Center,
-    ) {
+    val h = LocalStoreDims.current.button
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
         Text(if (open) text else head, style = style, color = color)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, style = MaterialTheme.typography.labelLarge, color = c.primary)
-            Icon(Symbols.KeyboardArrowDown, null, tint = c.primary, modifier = Modifier.size(24.dp).graphicsLayer { rotationZ = if (open) 180f else 0f })
+        // A Material 3 Expressive text button (its shape morphs on press), at the store's button size; its touch area
+        // is the store's target.
+        TextButton(
+            onClick = { open = !open },
+            shapes = ButtonDefaults.shapesFor(h),
+            contentPadding = ButtonDefaults.contentPaddingFor(h),
+            modifier = Modifier.heightIn(min = h),
+        ) {
+            Text(label, style = ButtonDefaults.textStyleFor(h))
+            Icon(
+                Symbols.KeyboardArrowDown,
+                null,
+                modifier = Modifier.padding(start = ButtonDefaults.IconSpacing).size(ButtonDefaults.iconSizeFor(h)).graphicsLayer { rotationZ = if (open) 180f else 0f },
+            )
         }
     }
 }
@@ -127,6 +145,7 @@ fun choiceColors(): ToggleButtonColors =
 fun FitGroup(
     count: Int,
     modifier: Modifier = Modifier,
+    fallback: (@Composable () -> Unit)? = null,
     item: @Composable (i: Int, connected: Boolean) -> Unit,
 ) {
     // The slots outlive one measure and are recomposed on their own: they read the current count, never the one
@@ -141,6 +160,9 @@ fun FitGroup(
             subcompose("content") {
                 if (connected) {
                     Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) { for (i in 0 until n) item(i, true) }
+                } else if (fallback != null) {
+                    // Too wide for one line: the caller's drop-down list (control 25 of librehu-ui-checklist).
+                    fallback()
                 } else {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                         for (i in 0 until n) item(i, false)
@@ -149,6 +171,101 @@ fun FitGroup(
             }.map { it.measure(constraints.copy(minWidth = 0)) }
         // At least the minimum width: a smaller layout would be centred by its parent (fillMaxWidth).
         layout(maxOf(content.maxOfOrNull { it.width } ?: 0, constraints.minWidth), content.maxOfOrNull { it.height } ?: 0) { content.forEach { it.placeRelative(0, 0) } }
+    }
+}
+
+/**
+ * Shapes of button [i] of [n] in a group: Material's connected shapes (the chosen one turns round), or the toggle
+ * button's own shapes at [height] when the buttons stand apart.
+ */
+@Composable
+fun groupShapes(
+    i: Int,
+    n: Int,
+    connected: Boolean,
+    height: Dp,
+): ToggleButtonShapes =
+    when {
+        !connected || n == 1 -> ToggleButtonDefaults.shapesFor(height)
+        i == 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+        i == n - 1 -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+    }
+
+/**
+ * Tabs of a page: a Material 3 Expressive connected button group (toggle buttons at the store's button size), or
+ * separate buttons over several lines when they do not fit. Replaces the tab row (rule of 21/12/2026: choices and tabs
+ * are connected button groups on the betas).
+ */
+@Composable
+fun StoreTabs(
+    labels: List<String>,
+    selected: Int,
+    modifier: Modifier = Modifier,
+    onSelect: (Int) -> Unit,
+) {
+    val h = LocalStoreDims.current.button
+    FitGroup(labels.size, modifier.selectableGroup()) { i, connected ->
+        ToggleButton(
+            checked = i == selected,
+            onCheckedChange = { onSelect(i) },
+            shapes = groupShapes(i, labels.size, connected, h),
+            colors = choiceColors(),
+            contentPadding = ButtonDefaults.contentPaddingFor(h),
+            modifier = Modifier.heightIn(min = h).semantics { role = Role.Tab },
+        ) {
+            Text(labels[i], style = ButtonDefaults.textStyleFor(h), maxLines = 1)
+        }
+    }
+}
+
+/**
+ * A choice among many (more than 4, or too wide for one line): a Material 3 Expressive drop-down list (control 25 of
+ * librehu-ui-checklist). The field shows the value in use; the menu lists the choices with the Expressive item shapes
+ * and ticks the chosen one; items at the store's touch height.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun <T> StoreDropdown(
+    options: List<Pair<T, String>>,
+    selected: T,
+    modifier: Modifier = Modifier,
+    onSelect: (T) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    val shown = options.firstOrNull { it.first == selected }?.second.orEmpty()
+    val target = LocalStoreDims.current.target
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = modifier) {
+        TextField(
+            value = shown,
+            onValueChange = {},
+            readOnly = true,
+            singleLine = true,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
+            colors = ExposedDropdownMenuDefaults.textFieldColors(),
+            textStyle = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth().storeFocus(MaterialTheme.shapes.extraSmall),
+        )
+        ExposedDropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            shape = MenuDefaults.standaloneGroupShape,
+            containerColor = MenuDefaults.groupStandardContainerColor,
+        ) {
+            options.forEachIndexed { i, (v, text) ->
+                SelectableDropdownMenuItem(
+                    selected = v == selected,
+                    onClick = {
+                        onSelect(v)
+                        open = false
+                    },
+                    text = { Text(text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                    shapes = MenuDefaults.itemShape(i, options.size),
+                    selectedLeadingIcon = { Icon(Symbols.Check, contentDescription = null) },
+                    modifier = Modifier.heightIn(min = target),
+                )
+            }
+        }
     }
 }
 

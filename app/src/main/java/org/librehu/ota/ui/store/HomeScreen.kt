@@ -214,11 +214,11 @@ private fun UpdatesCard(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalAlignment = Alignment.CenterVertically) {
-                Button(onClick = onUpdateAll, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
-                    Text(stringResource(R.string.update_all))
+                Button(onClick = onUpdateAll, shapes = ButtonDefaults.shapesFor(dims.button), contentPadding = ButtonDefaults.contentPaddingFor(dims.button), modifier = Modifier.heightIn(min = dims.button)) {
+                    Text(stringResource(R.string.update_all), style = ButtonDefaults.textStyleFor(dims.button))
                 }
-                TextButton(onClick = onSee, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
-                    Text(stringResource(R.string.store_see_updates))
+                TextButton(onClick = onSee, shapes = ButtonDefaults.shapesFor(dims.button), contentPadding = ButtonDefaults.contentPaddingFor(dims.button), modifier = Modifier.heightIn(min = dims.button)) {
+                    Text(stringResource(R.string.store_see_updates), style = ButtonDefaults.textStyleFor(dims.button))
                 }
             }
         }

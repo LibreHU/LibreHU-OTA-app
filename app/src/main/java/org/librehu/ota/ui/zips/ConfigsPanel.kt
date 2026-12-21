@@ -1,18 +1,19 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.zips
 
-import org.librehu.ota.ui.CarAlertDialog
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -26,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -34,8 +34,10 @@ import org.librehu.ota.R
 import org.librehu.ota.data.ConfigItem
 import org.librehu.ota.data.ConfigType
 import org.librehu.ota.data.Configs
+import org.librehu.ota.ui.CarAlertDialog
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
+import org.librehu.ota.ui.components.Choices
 import org.librehu.ota.ui.components.DimText
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Pill
@@ -96,7 +98,7 @@ fun ConfigsPanel() {
     ) {
         item {
             DimText(stringResource(R.string.cfg_hint), 15)
-            if (running != null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+            if (running != null) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
             result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, style = carText(15)) }
         }
         item { SectionTitle(stringResource(R.string.cfg_catalog)) }
@@ -126,16 +128,16 @@ fun ConfigsPanel() {
                         label = { Text(stringResource(R.string.cfg_dest)) },
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        for (p in listOf(
+                    // Connected button group when the names fit on one line, a drop-down list otherwise (control 25).
+                    Choices(
+                        listOf(
                             "/vendor/etc/audio_policy_configuration.xml",
                             "/vendor/etc/audio_effects.xml",
                             "/jancar/config/can_config.json",
                             "/jancar/config/ivi-customer.ini",
-                        )) {
-                            Pill(p.substringAfterLast('/'), selected = dest == p, small = true) { dest = p }
-                        }
-                    }
+                        ).map { it to it.substringAfterLast('/') },
+                        dest,
+                    ) { dest = it }
                 }
                 Setting {
                     OutlinedTextField(
@@ -177,13 +179,13 @@ fun ConfigsPanel() {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                     confirm = null
                     running = c.id
                     scope.launch { outcome(withContext(Dispatchers.IO) { Configs.apply(context, c) }, c.type == ConfigType.RECOVERY_ZIP) }
                 }) { Text(stringResource(android.R.string.ok)) }
             },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(android.R.string.cancel)) } },
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { confirm = null }) { Text(stringResource(android.R.string.cancel)) } },
         )
     }
     if (askReboot) {
@@ -192,12 +194,12 @@ fun ConfigsPanel() {
             title = { Text(stringResource(R.string.cfg_reboot_title)) },
             text = { Text(stringResource(R.string.cfg_reboot_text)) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = {
                     askReboot = false
                     scope.launch(Dispatchers.IO) { Configs.rebootRecovery() }
                 }) { Text(stringResource(R.string.cfg_reboot_now)) }
             },
-            dismissButton = { TextButton(onClick = { askReboot = false }) { Text(stringResource(R.string.cfg_reboot_later)) } },
+            dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { askReboot = false }) { Text(stringResource(R.string.cfg_reboot_later)) } },
         )
     }
 }

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.updates
 
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +17,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,7 +33,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.librehu.ota.R
 import org.librehu.ota.Transfers
@@ -172,7 +173,7 @@ fun ChangesList(
     val c = changes
     when {
         !s.installed || r.versionCode == s.installedCode -> {}
-        c == null -> LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+        c == null -> LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
         c.isFailure -> Hint(errorText(context, c.exceptionOrNull()))
         c.getOrNull() == null -> Hint(stringResource(R.string.changes_unknown))
         else -> {

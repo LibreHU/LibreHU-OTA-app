@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.settings
 
 import android.net.Uri
@@ -6,7 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -62,7 +63,7 @@ fun OfflinePanel() {
         Setting {
             Hint(stringResource(R.string.offline_hint))
             Pill(stringResource(R.string.offline_pick), selected = items == null, small = true, enabled = !busy) { runCatching { pick.launch(null) } }
-            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+            if (busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
         }
         items?.let { list ->
             if (list.isEmpty()) Hint(stringResource(R.string.offline_empty))

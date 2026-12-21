@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +37,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,9 +50,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -58,11 +60,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.max
@@ -148,12 +148,14 @@ fun StoreIconButton(
     enabled: Boolean = true,
 ) {
     val dims = LocalStoreDims.current
+    // Material 3 Expressive icon button sizes (m3.material.io, Icon buttons › Specs): M (56 dp, icon 24 dp) in the car,
+    // S (40 dp) else; the touch area around it is the store's target (LocalMinimumInteractiveComponentSize).
     IconButton(
         onClick = onClick,
         shapes = IconButtonDefaults.shapes(),
         enabled = enabled,
-        modifier = Modifier.size(dims.target),
-    ) { Icon(icon, label) }
+        modifier = if (dims.car) Modifier.size(IconButtonDefaults.mediumContainerSize()) else Modifier,
+    ) { Icon(icon, label, Modifier.size(if (dims.car) IconButtonDefaults.mediumIconSize else IconButtonDefaults.smallIconSize)) }
 }
 
 /**
@@ -168,10 +170,11 @@ fun StoreAction(
     repo: AppRepository,
     open: (String) -> Unit,
     modifier: Modifier = Modifier,
-    height: Dp = LocalStoreDims.current.target,
+    height: Dp = LocalStoreDims.current.button,
 ) {
     val pkg = s.app.packageName
-    val h = max(height, LocalStoreDims.current.target)
+    // A Material 3 Expressive button size (S, M or L); its touch area is the store's target.
+    val h = height
     val button = modifier.heightIn(min = h)
     val padding = ButtonDefaults.contentPaddingFor(h)
     val text = ButtonDefaults.textStyleFor(h)
@@ -239,15 +242,14 @@ fun AppTile(
     onClick: () -> Unit,
 ) {
     val dims = LocalStoreDims.current
-    Column(
-        Modifier
-            .width(dims.tileWidth)
-            .storeFocus(Corner.large)
-            .clip(Corner.large)
-            .clickable(onClick = onClick)
-            .padding(Space.sm),
-        verticalArrangement = Arrangement.spacedBy(Space.sm),
+    // A Material surface that is a button (ripple, focus, role), the colour of the page under it.
+    Surface(
+        onClick = onClick,
+        shape = Corner.large,
+        color = Color.Transparent,
+        modifier = Modifier.width(dims.tileWidth).storeFocus(Corner.large),
     ) {
+    Column(Modifier.padding(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         StoreAppIcon(s, dims.tileIcon)
         Text(
             shortName(s.app.name),
@@ -262,6 +264,7 @@ fun AppTile(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+    }
     }
 }
 
@@ -288,7 +291,8 @@ fun AppRow(
         // Transparent: the row takes the colour of what holds it (page, search view); the pressed shape still shows.
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     ) {
-        Text(s.app.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        // Two lines: the name stays whole on a phone (360 dp, font 130 %).
+        Text(s.app.name, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -322,15 +326,22 @@ fun OverflowMenu(entries: List<MenuEntry>) {
     var open by remember { mutableStateOf(false) }
     Box {
         StoreIconButton(Symbols.MoreVert, stringResource(R.string.store_more_options), { open = true })
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            for (e in entries) {
+        // Material 3 Expressive menu: the standalone group shape and colour, item shapes by their place.
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            shape = MenuDefaults.standaloneGroupShape,
+            containerColor = MenuDefaults.groupStandardContainerColor,
+        ) {
+            entries.forEachIndexed { i, e ->
                 DropdownMenuItem(
-                    text = { Text(e.label, style = MaterialTheme.typography.bodyLarge) },
-                    leadingIcon = e.icon?.let { { Icon(it, null) } },
                     onClick = {
                         open = false
                         e.onClick()
                     },
+                    text = { Text(e.label, style = MaterialTheme.typography.bodyLarge) },
+                    shape = MenuDefaults.itemShape(i, entries.size).shape,
+                    leadingIcon = e.icon?.let { { Icon(it, null) } },
                     modifier = Modifier.heightIn(min = dims.target),
                 )
             }
@@ -423,8 +434,13 @@ fun DownloadBar(
                     else -> Text(statusLabel(first).first, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            TextButton(onClick = onOpen, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
-                Text(stringResource(R.string.store_downloads_open))
+            TextButton(
+                onClick = onOpen,
+                shapes = ButtonDefaults.shapesFor(dims.button),
+                contentPadding = ButtonDefaults.contentPaddingFor(dims.button),
+                modifier = Modifier.heightIn(min = dims.button),
+            ) {
+                Text(stringResource(R.string.store_downloads_open), style = ButtonDefaults.textStyleFor(dims.button))
             }
         }
     }
@@ -448,7 +464,12 @@ fun EmptyBlock(
         Text(title, style = MaterialTheme.typography.titleMedium)
         if (hint != null) Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (action != null) {
-            FilledTonalButton(onClick = onAction, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) { Text(action) }
+            FilledTonalButton(
+                onClick = onAction,
+                shapes = ButtonDefaults.shapesFor(dims.button),
+                contentPadding = ButtonDefaults.contentPaddingFor(dims.button),
+                modifier = Modifier.heightIn(min = dims.button),
+            ) { Text(action, style = ButtonDefaults.textStyleFor(dims.button)) }
         }
     }
 }
@@ -476,29 +497,29 @@ fun NavRow(
 ) {
     val dims = LocalStoreDims.current
     val c = MaterialTheme.colorScheme
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = dims.settingRow)
-            .clip(shape)
-            .background(c.surfaceContainerHigh)
-            .storeFocus(shape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = dims.rowPadH, vertical = dims.rowPadV),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val badge = dims.rowBadge
-        Box(Modifier.size(badge).clip(Corner.full).background(c.secondaryContainer), contentAlignment = Alignment.Center) {
-            Icon(icon, null, tint = c.onSecondaryContainer, modifier = Modifier.size(badge * 0.54f))
-        }
-        Column(Modifier.weight(1f).padding(horizontal = Space.lg)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (!supporting.isNullOrEmpty()) {
-                // Never cut with "…" (UX audit 20/12/2026): a long text is shortened by its caller.
-                Text(supporting, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+    // A Material 3 Expressive list item: the shape of its place in the block, morphing when pressed.
+    ListItem(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = dims.settingRow).storeFocus(shape),
+        leadingContent = {
+            Surface(shape = Corner.full, color = c.secondaryContainer, contentColor = c.onSecondaryContainer, modifier = Modifier.size(dims.rowBadge)) {
+                Box(contentAlignment = Alignment.Center) { Icon(icon, null, modifier = Modifier.size(dims.rowBadge * 0.54f)) }
             }
-        }
-        if (opens) Icon(Symbols.KeyboardArrowRight, null, tint = c.onSurfaceVariant, modifier = Modifier.size(dims.rowArrow))
+        },
+        supportingContent =
+            if (supporting.isNullOrEmpty()) {
+                null
+            } else {
+                // Never cut with "…" (UX audit 20/12/2026): a long text is shortened by its caller.
+                { Text(supporting, style = MaterialTheme.typography.bodyMedium) }
+            },
+        trailingContent = if (opens) ({ Icon(Symbols.KeyboardArrowRight, null, modifier = Modifier.size(dims.rowArrow)) }) else null,
+        verticalAlignment = Alignment.CenterVertically,
+        shapes = ListItemDefaults.shapes(shape = shape),
+        colors = ListItemDefaults.colors(containerColor = c.surfaceContainerHigh, supportingContentColor = c.onSurfaceVariant, trailingContentColor = c.onSurfaceVariant),
+        contentPadding = PaddingValues(horizontal = dims.rowPadH, vertical = dims.rowPadV),
+    ) {
+        Text(title, style = MaterialTheme.typography.bodyLargeEmphasized, color = c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

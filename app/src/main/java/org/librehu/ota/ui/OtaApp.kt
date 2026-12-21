@@ -2,43 +2,25 @@ package org.librehu.ota.ui
 
 import android.content.Context
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PowerSettingsNew
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.SystemUpdate
-import androidx.compose.material.icons.filled.SystemUpdateAlt
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -51,10 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.librehu.ota.R
 import org.librehu.ota.data.AppRepository
@@ -175,29 +154,39 @@ fun OtaApp(
     }
 }
 
-/** /system installs waiting for TWRP, and the button that reboots into it. */
+/**
+ * /system installs waiting for TWRP, and the button that reboots into it: a Material surface in the primary
+ * container colour (large increased corners), the action a Material 3 Expressive button at the store's size.
+ */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun RecoveryBanner(
     apps: List<String>,
     reboot: () -> Unit,
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 6.dp)
-            .background(CarColors.Accent, androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    val c = androidx.compose.material3.MaterialTheme.colorScheme
+    val h = org.librehu.ota.ui.store.LocalStoreDims.current.button
+    androidx.compose.material3.Surface(
+        color = c.primaryContainer,
+        contentColor = c.onPrimaryContainer,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
     ) {
-        Text(
-            stringResource(R.string.recovery_waiting, apps.joinToString(", ")),
-            color = CarColors.OnAccent,
-            fontSize = 15.sp,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(12.dp))
-        androidx.compose.material3.TextButton(onClick = reboot) {
-            Text(stringResource(R.string.recovery_reboot), color = CarColors.OnAccent, fontWeight = FontWeight.Medium)
+        Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.recovery_waiting, apps.joinToString(", ")),
+                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(12.dp))
+            androidx.compose.material3.Button(
+                onClick = reboot,
+                shapes = androidx.compose.material3.ButtonDefaults.shapesFor(h),
+                contentPadding = androidx.compose.material3.ButtonDefaults.contentPaddingFor(h),
+                modifier = Modifier.heightIn(min = h),
+            ) {
+                Text(stringResource(R.string.recovery_reboot), style = androidx.compose.material3.ButtonDefaults.textStyleFor(h))
+            }
         }
     }
 }

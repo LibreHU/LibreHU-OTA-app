@@ -19,8 +19,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.librehu.ota.R
 import org.librehu.ota.Transfers
@@ -66,20 +63,12 @@ fun MyAppsScreen(
     val installed = apps.filter { it.installed }
 
     Column(Modifier.fillMaxSize()) {
-        PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.surface) {
-            Tab(
-                selected = tab == 0,
-                onClick = { tab = 0 },
-                modifier = Modifier.heightIn(min = dims.target),
-                text = { Text(stringResource(R.string.store_tab_updates, updates.size), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            )
-            Tab(
-                selected = tab == 1,
-                onClick = { tab = 1 },
-                modifier = Modifier.heightIn(min = dims.target),
-                text = { Text(stringResource(R.string.apps_installed, installed.size), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            )
-        }
+        // The tabs as a Material 3 Expressive connected button group (betas: no tab row).
+        StoreTabs(
+            listOf(stringResource(R.string.store_tab_updates, updates.size), stringResource(R.string.apps_installed, installed.size)),
+            tab,
+            Modifier.padding(horizontal = dims.gutter, vertical = Space.sm),
+        ) { tab = it }
         val grid = rememberLazyGridState()
         LazyVerticalGrid(
             columns = GridCells.Adaptive(RowMinWidth),
@@ -144,7 +133,7 @@ private fun LazyGridScope.updatesTab(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
-                Button(onClick = { repo.updateAll() }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) { Text(stringResource(R.string.update_all)) }
+                Button(onClick = { repo.updateAll() }, shapes = ButtonDefaults.shapesFor(dims.button), contentPadding = ButtonDefaults.contentPaddingFor(dims.button), modifier = Modifier.heightIn(min = dims.button)) { Text(stringResource(R.string.update_all), style = ButtonDefaults.textStyleFor(dims.button)) }
             }
         }
     }
@@ -161,8 +150,8 @@ private fun LazyGridScope.updatesTab(
         items(ignored, key = { "x-" + it.app.packageName }) { s ->
             val dims = LocalStoreDims.current
             AppRow(s, updateLine(s), onClick = { show(s.app.packageName) }) {
-                TextButton(onClick = { repo.setIgnored(s.app.packageName, false) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
-                    Text(stringResource(R.string.unignore))
+                TextButton(onClick = { repo.setIgnored(s.app.packageName, false) }, shapes = ButtonDefaults.shapesFor(dims.button), contentPadding = ButtonDefaults.contentPaddingFor(dims.button), modifier = Modifier.heightIn(min = dims.button)) {
+                    Text(stringResource(R.string.unignore), style = ButtonDefaults.textStyleFor(dims.button))
                 }
             }
         }

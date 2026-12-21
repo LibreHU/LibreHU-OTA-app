@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.cars
 
 import androidx.compose.foundation.layout.Arrangement
@@ -8,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
@@ -18,7 +19,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -36,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -45,6 +45,7 @@ import org.librehu.ota.data.CarFilter
 import org.librehu.ota.data.CarPacks
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
+import org.librehu.ota.ui.components.Choices
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.carText
@@ -168,15 +169,10 @@ fun CarsList(
                 Pill(stringResource(R.string.cars_refresh), icon = Icons.Default.Refresh, small = true, enabled = running == null, onClick = onRefresh)
             }
             // Makes, then the models of the one chosen: the list below follows them.
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { Pill(stringResource(R.string.cars_all_makes), selected = make == null, small = true) { onMake(null) } }
-                items(makes, key = { it }) { m -> Pill(m, selected = make == m, small = true) { onMake(if (make == m) null else m) } }
-            }
+            // Many makes and models: drop-down lists (control 25), a connected button group when there are few.
+            Choices(listOf<Pair<String?, String>>(null to stringResource(R.string.cars_all_makes)) + makes.map { it to it }, make) { onMake(it) }
             if (make != null && models.isNotEmpty()) {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item { Pill(stringResource(R.string.cars_all_models), selected = model == null, small = true) { onModel(null) } }
-                    items(models, key = { it }) { m -> Pill(m, selected = model == m, small = true) { onModel(if (model == m) null else m) } }
-                }
+                Choices(listOf<Pair<String?, String>>(null to stringResource(R.string.cars_all_models)) + models.map { it to it }, model) { onModel(it) }
             }
             Text(
                 if (installed == null) stringResource(R.string.cars_no_service) else stringResource(R.string.cars_hint),
@@ -185,7 +181,7 @@ fun CarsList(
             )
             // Its page in the catalog installs or updates it (audit 19/12: the sentence alone had no action).
             if (installed == null) Pill(stringResource(R.string.cars_open_service), selected = true, onClick = onOpenService)
-            if (running != null || (packs == null && problem == null)) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+            if (running != null || (packs == null && problem == null)) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
             problem?.let { Text(stringResource(R.string.cars_failed, it), color = ErrorColor, style = carText(15)) }
             result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, style = carText(15)) }
         }

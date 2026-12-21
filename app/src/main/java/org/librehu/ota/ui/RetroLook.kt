@@ -37,8 +37,13 @@ object RetroLook {
     /** The sound to play on taps: the launcher's choice, else the default of its style. */
     val clickSound: String get() = click ?: KeyClick.default(style)
 
-    val factory: Boolean get() = style == "factory"
-    val ambient: Boolean get() = style == "ambient"
+    /*
+     * Beta: the app no longer draws the launcher's factory and ambient styles. Decision of 21/12/2026: one Material 3
+     * Expressive look in every app, no factory / LHU-Link styles; LibreHU Apps keeps its store look, whatever the
+     * launcher's style ([style] still picks the default key click).
+     */
+    val factory: Boolean get() = false
+    val ambient: Boolean get() = false
 
     /** Styles whose palette the app takes from the launcher. */
     private fun styled(s: String?) = s != null && (s.startsWith("retro") || s == "factory" || s == "ambient")

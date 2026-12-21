@@ -2,7 +2,6 @@ package org.librehu.ota.ui
 
 import android.content.Context
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,7 +12,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,19 +25,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.pm.PackageInfoCompat
 import org.librehu.ota.R
 import org.librehu.ota.ui.components.carText
+import org.librehu.ota.ui.store.LocalStoreDims
 
 /*
  * Infos: the Appropriate Legal Notices of the app (GNU AGPL v3 section 5 d) and the notices of the other projects it
@@ -201,36 +203,38 @@ private fun InfoParagraph(text: String) {
     Text(text, color = infoText, style = carText(16))
 }
 
+/** A Material 3 Expressive tonal button at the store's button size (its touch area: the store's target). */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun InfoChip(label: String, onClick: () -> Unit) {
-    Row(
-        Modifier
-            .heightIn(min = 76.dp)
-            .clip(RoundedCornerShape(50))
-            .background(infoChip)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    val h = LocalStoreDims.current.button
+    FilledTonalButton(
+        onClick = onClick,
+        shapes = ButtonDefaults.shapesFor(h),
+        contentPadding = ButtonDefaults.contentPaddingFor(h),
+        modifier = Modifier.heightIn(min = h),
     ) {
-        Text(label, color = infoText, style = carText(17), fontWeight = FontWeight.Medium)
+        Text(label, style = ButtonDefaults.textStyleFor(h))
     }
 }
 
+/** A third-party notice: a Material 3 Expressive list item, that opens the licence text when there is one. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun NoticeRow(n: InfoNotice, open: (Int) -> Unit) {
-    val click = n.text?.let { res -> Modifier.clickable { open(res) } } ?: Modifier
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 76.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(infoChip)
-            .then(click)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(n.name, color = infoText, style = carText(17), fontWeight = FontWeight.Medium)
-        Text("${n.author} · ${n.licence}", color = infoDim, style = carText(15))
-        n.attribution?.let { Text(it, color = infoAccent, style = carText(15)) }
+    val modifier = Modifier.fillMaxWidth().heightIn(min = LocalStoreDims.current.target)
+    val colors = ListItemDefaults.colors(containerColor = infoChip, contentColor = infoText, supportingContentColor = infoDim)
+    val supporting: @Composable () -> Unit = {
+        Column {
+            Text("${n.author} · ${n.licence}", style = carText(15))
+            n.attribution?.let { Text(it, color = infoAccent, style = carText(15)) }
+        }
+    }
+    val title: @Composable () -> Unit = { Text(n.name, style = carText(17), fontWeight = FontWeight.Medium) }
+    val res = n.text
+    if (res != null) {
+        ListItem(onClick = { open(res) }, modifier = modifier, supportingContent = supporting, shapes = ListItemDefaults.segmentedShapes(0, 1), colors = colors, content = title)
+    } else {
+        ListItem(modifier = modifier, supportingContent = supporting, shapes = ListItemDefaults.segmentedShapes(0, 1), colors = colors, content = title)
     }
 }

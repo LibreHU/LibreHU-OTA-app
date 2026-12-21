@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,19 +28,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -87,14 +88,9 @@ import org.librehu.ota.ui.RetroLook
 import org.librehu.ota.ui.StyledPill
 import org.librehu.ota.ui.StyledSwitchRow
 import org.librehu.ota.ui.carPanel
-import org.librehu.ota.ui.carShape
 import org.librehu.ota.ui.carStyled
 import org.librehu.ota.ui.kitFocus
 import org.librehu.ota.ui.kitSelected
-import java.text.DateFormat
-import java.time.Instant
-import java.util.Date
-import org.librehu.ota.ui.store.Corner
 import org.librehu.ota.ui.store.Group
 import org.librehu.ota.ui.store.LocalInStore
 import org.librehu.ota.ui.store.LocalStoreDims
@@ -102,6 +98,9 @@ import org.librehu.ota.ui.store.Space
 import org.librehu.ota.ui.store.StoreAppIcon
 import org.librehu.ota.ui.store.Symbols
 import org.librehu.ota.ui.store.storeFocus
+import java.text.DateFormat
+import java.time.Instant
+import java.util.Date
 
 /**
  * Text style for a size given in sp by the pages shared with the car styles. In the store (Material 3 Expressive) the
@@ -126,9 +125,13 @@ fun carText(sp: Int): TextStyle {
     return role.copy(fontWeight = FontWeight.Normal)
 }
 
-/** Smallest touch target of an icon button in the store (76 dp on the head unit); unchanged in the car styles. */
+/**
+ * Size of an icon button in the store: the Material 3 Expressive medium icon button (56 dp) on the head unit, the
+ * default (40 dp) else; its touch area is the store's target (LocalMinimumInteractiveComponentSize).
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun Modifier.storeTarget(): Modifier = if (LocalInStore.current) size(LocalStoreDims.current.target) else this
+fun Modifier.storeTarget(): Modifier = if (LocalInStore.current && LocalStoreDims.current.car) size(IconButtonDefaults.mediumContainerSize()) else this
 
 /**
  * Red of errors and amber of warnings. Car styles: the light shades of their dark screens. Store: the scheme's error
@@ -338,20 +341,23 @@ private fun StorePill(
     icon: ImageVector?,
     onClick: () -> Unit,
 ) {
-    val target = LocalStoreDims.current.target
-    val modifier = Modifier.heightIn(min = target).kitSelected(selected)
+    // Material 3 Expressive button size from the spec (M in the car, S else) with its shapes, padding, icon and text
+    // sizes; the touch area around it is the store's target (LocalMinimumInteractiveComponentSize).
+    val h = LocalStoreDims.current.button
+    val modifier = Modifier.heightIn(min = h).kitSelected(selected)
+    val padding = ButtonDefaults.contentPaddingFor(h)
     val content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
         if (icon != null) {
-            Icon(icon, null, Modifier.size(ButtonDefaults.IconSize))
+            Icon(icon, null, Modifier.size(ButtonDefaults.iconSizeFor(h)))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
         }
-        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, style = ButtonDefaults.textStyleFor(h), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     // Material 3 Expressive buttons: round at rest, the shape morphs when pressed.
     if (selected) {
-        Button(onClick = onClick, shapes = ButtonDefaults.shapes(), enabled = enabled, modifier = modifier, content = content)
+        Button(onClick = onClick, shapes = ButtonDefaults.shapesFor(h), enabled = enabled, modifier = modifier, contentPadding = padding, content = content)
     } else {
-        FilledTonalButton(onClick = onClick, shapes = ButtonDefaults.shapes(), enabled = enabled, modifier = modifier, content = content)
+        FilledTonalButton(onClick = onClick, shapes = ButtonDefaults.shapesFor(h), enabled = enabled, modifier = modifier, contentPadding = padding, content = content)
     }
 }
 
@@ -380,30 +386,29 @@ private fun <T> StoreChoices(
     selected: T,
     onSelect: (T) -> Unit,
 ) {
-    val target = LocalStoreDims.current.target
-    org.librehu.ota.ui.store.FitGroup(options.size, Modifier.selectableGroup()) { i, connected ->
+    // More than 4 choices, or too wide for one line: a drop-down list (control 25 of librehu-ui-checklist).
+    val dropdown: @Composable () -> Unit = {
+        org.librehu.ota.ui.store.StoreDropdown(options, selected, Modifier.fillMaxWidth(), onSelect)
+    }
+    if (options.size > 4) return dropdown()
+    // Buttons of the Material 3 Expressive button size (M in the car, S else); touch area: the store's target.
+    val h = LocalStoreDims.current.button
+    org.librehu.ota.ui.store.FitGroup(options.size, Modifier.selectableGroup(), fallback = dropdown) { i, connected ->
         val (value, label) = options[i]
-        run {
-            val checked = value == selected
-            ToggleButton(
-                checked = checked,
-                onCheckedChange = { onSelect(value) },
-                shapes =
-                    when {
-                        !connected -> ToggleButtonDefaults.shapesFor(ButtonDefaults.MinHeight)
-                        i == 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                        i == options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                    },
-                colors = org.librehu.ota.ui.store.choiceColors(),
-                modifier = Modifier.heightIn(min = target).semantics { role = Role.RadioButton },
-            ) {
-                if (checked) {
-                    Icon(Symbols.Check, null, Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                }
-                Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        val checked = value == selected
+        ToggleButton(
+            checked = checked,
+            onCheckedChange = { onSelect(value) },
+            shapes = org.librehu.ota.ui.store.groupShapes(i, options.size, connected, h),
+            colors = org.librehu.ota.ui.store.choiceColors(),
+            contentPadding = ButtonDefaults.contentPaddingFor(h),
+            modifier = Modifier.heightIn(min = h).semantics { role = Role.RadioButton },
+        ) {
+            if (checked) {
+                Icon(Symbols.Check, null, Modifier.size(ButtonDefaults.iconSizeFor(h)))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             }
+            Text(label, style = ButtonDefaults.textStyleFor(h), maxLines = 1)
         }
     }
 }
@@ -509,35 +514,43 @@ private fun StoreSwitchRow(
 ) {
     val dims = LocalStoreDims.current
     val c = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
+    // A Material 3 Expressive list item that toggles (the whole row), on the block's own background (drawn by
+    // StoreGroup); the switch at its spec size (52 x 32 dp), the row gives the touch area.
+    val clear = Color.Transparent
+    ListItem(
+        checked = checked,
+        onCheckedChange = onChange,
+        enabled = enabled,
         modifier =
             Modifier
                 .then(FullBleed)
                 .fillMaxWidth()
                 .heightIn(min = dims.settingRow)
                 .storeFocus(RoundedCornerShape(Group.inner))
-                .toggleable(value = checked, enabled = enabled, role = Role.Switch) { onChange(it) }
-                .padding(horizontal = dims.rowPadH, vertical = dims.rowPadV),
-    ) {
-        Column(Modifier.weight(1f).padding(end = Space.lg)) {
-            Text(
-                title,
-                color = if (enabled) c.onSurface else c.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                .semantics { role = Role.Switch },
+        supportingContent = hint?.let { { Text(it, style = MaterialTheme.typography.bodyMedium) } },
+        trailingContent = {
+            Switch(
+                checked = checked,
+                enabled = enabled,
+                onCheckedChange = null,
+                thumbContent = if (checked) ({ Icon(Symbols.Check, null, Modifier.size(SwitchDefaults.IconSize)) }) else null,
             )
-            if (hint != null) Text(hint, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-        }
-        Switch(
-            checked = checked,
-            enabled = enabled,
-            onCheckedChange = null,
-            modifier = if (dims.car) Modifier.scale(1.25f).padding(horizontal = Space.sm) else Modifier,
-            thumbContent = if (checked) ({ Icon(Symbols.Check, null, Modifier.size(SwitchDefaults.IconSize)) }) else null,
-        )
+        },
+        verticalAlignment = Alignment.CenterVertically,
+        colors =
+            ListItemDefaults.colors(
+                containerColor = clear,
+                selectedContainerColor = clear,
+                disabledContainerColor = clear,
+                contentColor = c.onSurface,
+                selectedContentColor = c.onSurface,
+                supportingContentColor = c.onSurfaceVariant,
+                selectedSupportingContentColor = c.onSurfaceVariant,
+            ),
+        contentPadding = PaddingValues(horizontal = dims.rowPadH, vertical = dims.rowPadV),
+    ) {
+        Text(title, style = MaterialTheme.typography.bodyLargeEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

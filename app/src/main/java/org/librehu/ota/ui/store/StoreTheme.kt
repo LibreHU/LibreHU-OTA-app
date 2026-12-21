@@ -6,8 +6,10 @@ import android.content.Context
 import android.os.Build
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Typography
@@ -81,10 +83,11 @@ object Corner {
 
 /**
  * Settings blocks as LibreHU-service draws them (the grouped lists of Android 16 Settings): rows of one block rounded
- * outside ([outer]), nearly square between rows ([inner]), [gap] apart.
+ * outside ([outer]), nearly square between rows ([inner]), [gap] apart. Corners of the Material 3 Expressive segmented
+ * list (m3.material.io, Lists › Specs: 16 dp outer, 4 dp inner).
  */
 object Group {
-    val outer: Dp = 24.dp
+    val outer: Dp = 16.dp
     val inner: Dp = 4.dp
     val gap: Dp = 2.dp
 
@@ -133,10 +136,16 @@ data class StoreDims(
     /** Tonal circle of a row's symbol, and the arrow of a row that opens a page (LibreHU-service: 52 and 32 dp). */
     val rowBadge: Dp,
     val rowArrow: Dp,
+    /**
+     * Height of the buttons that are not the page's main action, from the Material 3 Expressive button sizes
+     * (m3.material.io, Buttons › Specs): M (56 dp) in the car, S (40 dp) else. The touch area around them is
+     * [target] (LocalMinimumInteractiveComponentSize), so they stay easy to hit while keeping the spec's size.
+     */
+    val button: Dp,
 ) {
     companion object {
-        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp, heroButton = 96.dp, featureWidth = 440.dp, settingRow = 88.dp, rowPadH = 24.dp, rowPadV = 14.dp, rowBadge = 52.dp, rowArrow = 32.dp)
-        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 120.dp, heroIcon = 72.dp, shotHeight = 200.dp, heroButton = 56.dp, featureWidth = 320.dp, settingRow = 56.dp, rowPadH = 16.dp, rowPadV = 12.dp, rowBadge = 40.dp, rowArrow = 24.dp)
+        val Car = StoreDims(car = true, target = 76.dp, gutter = 24.dp, rowIcon = 64.dp, tileIcon = 96.dp, tileWidth = 160.dp, heroIcon = 112.dp, shotHeight = 240.dp, heroButton = 96.dp, featureWidth = 440.dp, settingRow = 88.dp, rowPadH = 24.dp, rowPadV = 14.dp, rowBadge = 52.dp, rowArrow = 32.dp, button = ButtonDefaults.MediumContainerHeight)
+        val Phone = StoreDims(car = false, target = 48.dp, gutter = 16.dp, rowIcon = 48.dp, tileIcon = 72.dp, tileWidth = 120.dp, heroIcon = 72.dp, shotHeight = 200.dp, heroButton = 56.dp, featureWidth = 320.dp, settingRow = 56.dp, rowPadH = 16.dp, rowPadV = 12.dp, rowBadge = 40.dp, rowArrow = 24.dp, button = ButtonDefaults.MinHeight)
     }
 }
 
@@ -397,12 +406,16 @@ fun StoreTheme(content: @Composable () -> Unit) {
         }
         onDispose { activity?.window?.let { androidx.core.view.WindowCompat.setDecorFitsSystemWindows(it, true) } }
     }
-    CompositionLocalProvider(LocalStoreDims provides if (car) StoreDims.Car else StoreDims.Phone, LocalInStore provides true) {
+    val dims = if (car) StoreDims.Car else StoreDims.Phone
+    CompositionLocalProvider(LocalStoreDims provides dims, LocalInStore provides true) {
         MaterialExpressiveTheme(
             colorScheme = scheme,
             motionScheme = MotionScheme.expressive(),
             typography = if (car) CarTypography else PhoneTypography,
-            content = content,
-        )
+        ) {
+            // Touch area of every Material component: 76 dp in the car (Design for Driving), 48 dp else. Components
+            // keep their Material 3 Expressive size (button M, icon button M…) inside it.
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides dims.target, content = content)
+        }
     }
 }

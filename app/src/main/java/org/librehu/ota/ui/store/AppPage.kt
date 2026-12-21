@@ -27,9 +27,9 @@ import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
@@ -323,15 +323,22 @@ private fun HeroActions(
                     }
                 },
             )
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                for (e in more) {
+            // Material 3 Expressive menu: the standalone group shape and colour, item shapes by their place.
+            DropdownMenu(
+                expanded = menu,
+                onDismissRequest = { menu = false },
+                shape = MenuDefaults.standaloneGroupShape,
+                containerColor = MenuDefaults.groupStandardContainerColor,
+            ) {
+                more.forEachIndexed { i, e ->
                     DropdownMenuItem(
-                        text = { Text(e.label, style = MaterialTheme.typography.bodyLarge) },
-                        leadingIcon = e.icon?.let { { Icon(it, null) } },
                         onClick = {
                             menu = false
                             e.onClick()
                         },
+                        text = { Text(e.label, style = MaterialTheme.typography.bodyLarge) },
+                        shape = MenuDefaults.itemShape(i, more.size).shape,
+                        leadingIcon = e.icon?.let { { Icon(it, null) } },
                         modifier = Modifier.heightIn(min = dims.target),
                     )
                 }

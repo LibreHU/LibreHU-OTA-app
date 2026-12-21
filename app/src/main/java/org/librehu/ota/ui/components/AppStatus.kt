@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package org.librehu.ota.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
@@ -12,10 +14,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,7 +28,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.librehu.ota.R
 import org.librehu.ota.Transfers
 import org.librehu.ota.data.AppRepository
@@ -122,10 +123,10 @@ fun Ring(
     androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
         val color = if (paused) CarColors.TextDim else CarColors.Accent
         if (progress >= 0) {
-            CircularProgressIndicator(progress = { progress }, color = color, trackColor = CarColors.SurfaceHigh, modifier = Modifier.size(44.dp))
+            CircularWavyProgressIndicator(progress = { progress }, color = color, trackColor = CarColors.SurfaceHigh)
             Text("${(progress * 100).toInt()}", color = CarColors.Text, style = carText(12))
         } else {
-            CircularProgressIndicator(color = color, trackColor = CarColors.SurfaceHigh, modifier = Modifier.size(44.dp))
+            CircularWavyProgressIndicator(color = color, trackColor = CarColors.SurfaceHigh)
         }
     }
 }
@@ -138,9 +139,9 @@ fun TaskProgress(s: AppState) {
         is Task.Downloading ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (t.progress >= 0) {
-                    LinearProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth(), color = CarColors.Accent)
+                    LinearWavyProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth(), color = CarColors.Accent)
                 } else {
-                    LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+                    LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
                 }
                 Hint(Transfers.progressText(context, t.progress, t.done, t.total, t.speed, t.etaS))
             }
@@ -148,14 +149,14 @@ fun TaskProgress(s: AppState) {
         is Task.Paused ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (t.progress >= 0) {
-                    LinearProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth(), color = CarColors.TextDim)
+                    LinearWavyProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth(), color = CarColors.TextDim)
                 }
                 Hint(stringResource(R.string.tr_paused, Transfers.percent(t.progress), Transfers.size(context, t.done), Transfers.size(context, t.total)))
             }
 
         Task.Installing ->
             Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
+                LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
                 Hint(stringResource(R.string.tr_installing))
             }
 
