@@ -426,4 +426,8 @@
     <string name="install_s5_kernel_todo">Stock kernel: %1$s</string>
     <string name="install_s5_lineage_short">Zip on a USB drive, installed in TWRP</string>
     <string name="install_s5_lineage_text">Download the zip from the site, check its SHA-256 and copy it to a USB drive. In TWRP: Wipe › Format Data (first install), Install › the zip, Reboot › System. Never format /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">More details</string>
+    <string name="store_less">Fewer details</string>
+    <string name="reboot_confirm_text">Music, navigation and the camera stop until the head unit has restarted.</string>
 </resources>

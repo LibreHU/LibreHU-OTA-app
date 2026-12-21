@@ -114,7 +114,7 @@ fun HomeScreen(
             val text = query.text.toString()
             val found = if (text.isBlank()) apps else apps.filter { it.matches(text) }
             LazyColumn(contentPadding = PaddingValues(horizontal = dims.gutter - Space.sm, vertical = Space.sm)) {
-                if (found.isEmpty()) item { EmptyBlock(stringResource(R.string.store_search_none, text.trim())) }
+                if (found.isEmpty()) item { EmptyBlock(stringResource(R.string.store_search_none, text.trim()), action = stringResource(R.string.store_search_clear)) { query.clearText() } }
                 items(found, key = { "q-" + it.app.packageName }) { s ->
                     AppRow(s, stateLine(s), onClick = {
                         scope.launch { search.animateToCollapsed() }

@@ -427,4 +427,8 @@
     <string name="install_s5_kernel_todo">Kernel originale: %1$s</string>
     <string name="install_s5_lineage_short">Zip su una chiavetta USB, installato in TWRP</string>
     <string name="install_s5_lineage_text">Scarica lo zip dal sito, verifica il suo SHA-256 e copialo su una chiavetta USB. In TWRP: Wipe › Format Data (prima installazione), Install › lo zip, Reboot › System. Non formattare mai /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Più dettagli</string>
+    <string name="store_less">Meno dettagli</string>
+    <string name="reboot_confirm_text">Musica, navigazione e telecamera si fermano finché l\'autoradio non si è riavviata.</string>
 </resources>

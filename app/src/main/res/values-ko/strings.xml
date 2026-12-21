@@ -425,4 +425,8 @@
     <string name="install_s5_kernel_todo">순정 커널: %1$s</string>
     <string name="install_s5_lineage_short">USB 드라이브의 zip, TWRP에서 설치</string>
     <string name="install_s5_lineage_text">사이트에서 zip을 받아 SHA-256을 확인하고 USB 드라이브에 복사하세요. TWRP에서: Wipe › Format Data(첫 설치), Install › zip, Reboot › System. /vendor는 절대 포맷하지 마세요.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">자세히 보기</string>
+    <string name="store_less">간단히 보기</string>
+    <string name="reboot_confirm_text">헤드 유닛이 다시 시작될 때까지 음악, 내비게이션, 카메라가 멈춥니다.</string>
 </resources>

@@ -389,6 +389,9 @@ fun DownloadBar(
     val first = running.firstOrNull() ?: return
     val dims = LocalStoreDims.current
     val context = LocalContext.current
+    // Short screen (1024 × 600): one text line, the percentage after the name, so the page keeps its room.
+    val compact = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 700
+    val percent = (first.task as? Task.Downloading)?.progress?.takeIf { it >= 0 }?.let { "  ·  ${(it * 100).toInt()} %" } ?: ""
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
         Row(
             Modifier
@@ -401,7 +404,7 @@ fun DownloadBar(
             StoreAppIcon(first, dims.rowIcon / 4 * 3)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                 val more = if (running.size > 1) "  ·  " + stringResource(R.string.store_downloads_more, running.size - 1) else ""
-                Text(first.app.name + more, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(first.app.name + more + (if (compact) percent else ""), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 when (val t = first.task) {
                     is Task.Downloading -> {
                         if (t.progress >= 0) {
@@ -409,7 +412,7 @@ fun DownloadBar(
                         } else {
                             LinearWavyProgressIndicator(Modifier.fillMaxWidth())
                         }
-                        Text(
+                        if (!compact) Text(
                             Transfers.progressText(context, t.progress, t.done, t.total, t.speed, t.etaS),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -491,7 +494,8 @@ fun NavRow(
         Column(Modifier.weight(1f).padding(horizontal = Space.lg)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = c.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (!supporting.isNullOrEmpty()) {
-                Text(supporting, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                // Never cut with "…" (UX audit 20/12/2026): a long text is shortened by its caller.
+                Text(supporting, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
             }
         }
         if (opens) Icon(Symbols.KeyboardArrowRight, null, tint = c.onSurfaceVariant, modifier = Modifier.size(dims.rowArrow))

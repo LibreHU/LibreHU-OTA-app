@@ -431,4 +431,8 @@
     <string name="install_s5_kernel_todo">Штатне ядро: %1$s</string>
     <string name="install_s5_lineage_short">Zip на USB-флешці, встановлення в TWRP</string>
     <string name="install_s5_lineage_text">Завантажте zip із сайту, перевірте SHA-256 і скопіюйте на USB-флешку. У TWRP: Wipe › Format Data (перше встановлення), Install › zip, Reboot › System. Ніколи не форматуйте /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Докладніше</string>
+    <string name="store_less">Згорнути</string>
+    <string name="reboot_confirm_text">Музика, навігація і камера зупиняться до перезапуску магнітоли.</string>
 </resources>

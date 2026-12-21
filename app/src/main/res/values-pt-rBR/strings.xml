@@ -427,4 +427,8 @@
     <string name="install_s5_kernel_todo">Kernel original: %1$s</string>
     <string name="install_s5_lineage_short">Zip em um pendrive, instalado no TWRP</string>
     <string name="install_s5_lineage_text">Baixe o zip do site, verifique o SHA-256 e copie-o para um pendrive. No TWRP: Wipe › Format Data (primeira instalação), Install › o zip, Reboot › System. Nunca formate o /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Mais detalhes</string>
+    <string name="store_less">Menos detalhes</string>
+    <string name="reboot_confirm_text">Música, navegação e câmera param até o rádio reiniciar.</string>
 </resources>

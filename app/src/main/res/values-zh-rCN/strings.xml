@@ -425,4 +425,8 @@
     <string name="install_s5_kernel_todo">原厂内核：%1$s</string>
     <string name="install_s5_lineage_short">zip 放在 U 盘中，在 TWRP 里安装</string>
     <string name="install_s5_lineage_text">从网站下载 zip，校验其 SHA-256，再复制到 U 盘。在 TWRP 中：Wipe › Format Data（首次安装），Install › 该 zip，Reboot › System。切勿格式化 /vendor。</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">更多详情</string>
+    <string name="store_less">收起详情</string>
+    <string name="reboot_confirm_text">在主机重启完成前，音乐、导航和摄像头都会停止。</string>
 </resources>

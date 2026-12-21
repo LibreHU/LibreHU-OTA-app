@@ -425,4 +425,8 @@
     <string name="install_s5_kernel_todo">เคอร์เนลเดิม: %1$s</string>
     <string name="install_s5_lineage_short">ไฟล์ zip ในแฟลชไดรฟ์ ติดตั้งใน TWRP</string>
     <string name="install_s5_lineage_text">ดาวน์โหลด zip จากเว็บไซต์ ตรวจ SHA-256 แล้วคัดลอกลงแฟลชไดรฟ์ ใน TWRP: Wipe › Format Data (ติดตั้งครั้งแรก), Install › ไฟล์ zip, Reboot › System ห้ามฟอร์แมต /vendor เด็ดขาด</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">รายละเอียดเพิ่มเติม</string>
+    <string name="store_less">ซ่อนรายละเอียด</string>
+    <string name="reboot_confirm_text">เพลง การนำทาง และกล้องจะหยุดจนกว่าเครื่องเสียงรถจะรีสตาร์ทเสร็จ</string>
 </resources>

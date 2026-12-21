@@ -36,6 +36,7 @@ import org.librehu.ota.data.ConfigType
 import org.librehu.ota.data.Configs
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
+import org.librehu.ota.ui.components.DimText
 import org.librehu.ota.ui.components.ErrorColor
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.SectionTitle
@@ -94,7 +95,7 @@ fun ConfigsPanel() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(stringResource(R.string.cfg_hint), color = CarColors.TextDim, style = carText(15))
+            DimText(stringResource(R.string.cfg_hint), 15)
             if (running != null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
             result?.let { (text, ok) -> Text(text, color = if (ok) CarColors.Accent else ErrorColor, style = carText(15)) }
         }
@@ -117,7 +118,7 @@ fun ConfigsPanel() {
         item {
             Card(title = stringResource(R.string.cfg_local_file)) {
                 Setting {
-                    Text(stringResource(R.string.cfg_local_file_hint), color = CarColors.TextDim, style = carText(14))
+                    DimText(stringResource(R.string.cfg_local_file_hint), 14)
                     OutlinedTextField(
                         value = dest,
                         onValueChange = { dest = it.trim() },
@@ -153,7 +154,7 @@ fun ConfigsPanel() {
         item {
             Card(title = stringResource(R.string.cfg_local_zip)) {
                 Setting {
-                    Text(stringResource(R.string.cfg_local_zip_hint), color = CarColors.TextDim, style = carText(14))
+                    DimText(stringResource(R.string.cfg_local_zip_hint), 14)
                     Pill(stringResource(R.string.cfg_pick_zip), enabled = running == null) {
                         pickZip.launch(arrayOf("application/zip", "application/octet-stream"))
                     }

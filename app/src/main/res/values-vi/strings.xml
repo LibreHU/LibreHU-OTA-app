@@ -425,4 +425,8 @@
     <string name="install_s5_kernel_todo">Kernel gốc: %1$s</string>
     <string name="install_s5_lineage_short">Zip trên USB, cài trong TWRP</string>
     <string name="install_s5_lineage_text">Tải zip từ trang web, kiểm tra SHA-256 và chép vào USB. Trong TWRP: Wipe › Format Data (lần cài đầu), Install › tệp zip, Reboot › System. Không bao giờ format /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Thêm chi tiết</string>
+    <string name="store_less">Ẩn chi tiết</string>
+    <string name="reboot_confirm_text">Nhạc, dẫn đường và camera sẽ dừng cho đến khi đầu xe khởi động lại xong.</string>
 </resources>

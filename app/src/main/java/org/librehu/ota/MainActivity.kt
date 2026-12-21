@@ -44,7 +44,18 @@ class MainActivity : ComponentActivity() {
         runCatching {
             getSystemService(android.net.ConnectivityManager::class.java)?.registerDefaultNetworkCallback(network)
         }
+        readLaunch(intent)
         setContent { CarTheme { OtaApp(repo, ::open) } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        readLaunch(intent)
+    }
+
+    /** Opened on an app's page by another app (LibreHU-service's "Install"). */
+    private fun readLaunch(intent: Intent?) {
+        intent?.getStringExtra(org.librehu.ota.ui.store.StoreLaunch.EXTRA)?.let { org.librehu.ota.ui.store.StoreLaunch.pkg = it }
     }
 
     private val network =

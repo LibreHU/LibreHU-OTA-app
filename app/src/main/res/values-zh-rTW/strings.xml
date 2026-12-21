@@ -425,4 +425,8 @@
     <string name="install_s5_kernel_todo">原廠核心：%1$s</string>
     <string name="install_s5_lineage_short">zip 放在 USB 隨身碟，在 TWRP 中安裝</string>
     <string name="install_s5_lineage_text">從網站下載 zip，驗證其 SHA-256，再複製到 USB 隨身碟。在 TWRP 中：Wipe › Format Data（首次安裝），Install › 該 zip，Reboot › System。切勿格式化 /vendor。</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">更多詳細資訊</string>
+    <string name="store_less">收合詳細資訊</string>
+    <string name="reboot_confirm_text">在主機重新啟動完成前，音樂、導航和攝影機都會停止。</string>
 </resources>

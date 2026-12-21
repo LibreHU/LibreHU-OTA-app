@@ -427,4 +427,8 @@
     <string name="install_s5_kernel_todo">Orijinal çekirdek: %1$s</string>
     <string name="install_s5_lineage_short">USB bellekte zip, TWRP\'de yüklenir</string>
     <string name="install_s5_lineage_text">Zip\'i siteden indirin, SHA-256\'sını doğrulayın ve bir USB belleğe kopyalayın. TWRP\'de: Wipe › Format Data (ilk kurulum), Install › zip, Reboot › System. /vendor\'u asla biçimlendirmeyin.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Daha fazla ayrıntı</string>
+    <string name="store_less">Daha az ayrıntı</string>
+    <string name="reboot_confirm_text">Müzik, navigasyon ve kamera, teyp yeniden başlayana kadar durur.</string>
 </resources>

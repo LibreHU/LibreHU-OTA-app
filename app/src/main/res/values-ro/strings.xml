@@ -429,4 +429,8 @@
     <string name="install_s5_kernel_todo">Kernel original: %1$s</string>
     <string name="install_s5_lineage_short">Zip pe un stick USB, instalat în TWRP</string>
     <string name="install_s5_lineage_text">Descarcă zip-ul de pe site, verifică SHA-256 și copiază-l pe un stick USB. În TWRP: Wipe › Format Data (prima instalare), Install › zip-ul, Reboot › System. Nu formata niciodată /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Mai multe detalii</string>
+    <string name="store_less">Mai puține detalii</string>
+    <string name="reboot_confirm_text">Muzica, navigația și camera se opresc până la repornirea unității.</string>
 </resources>

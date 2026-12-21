@@ -212,8 +212,11 @@ object Transfers {
         if (bytes < 0) {
             "?"
         } else {
+            // Narrow / thin spaces (some languages) shown as a plain no-break space: every font has it.
             android.text.format.Formatter
                 .formatShortFileSize(context, bytes)
+                .replace('\u202F', '\u00A0')
+                .replace('\u2009', '\u00A0')
         }
 
     fun duration(s: Long): String =

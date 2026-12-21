@@ -427,4 +427,8 @@
     <string name="install_s5_kernel_todo">Originele kernel: %1$s</string>
     <string name="install_s5_lineage_short">Zip op een usb-stick, geïnstalleerd in TWRP</string>
     <string name="install_s5_lineage_text">Download de zip van de site, controleer de SHA-256 en kopieer hem naar een usb-stick. In TWRP: Wipe › Format Data (eerste installatie), Install › de zip, Reboot › System. Formatteer nooit /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Meer details</string>
+    <string name="store_less">Minder details</string>
+    <string name="reboot_confirm_text">Muziek, navigatie en camera stoppen tot de autoradio opnieuw is gestart.</string>
 </resources>

@@ -371,7 +371,7 @@ fun <T> Choices(
 
 /**
  * Store look of [Choices]: a Material 3 Expressive button group of toggle buttons (it replaces the segmented button);
- * connected when the options fit on one line (up to 3), standard otherwise so a long list can wrap.
+ * connected when the options fit on one line, separate buttons over several lines otherwise (FitGroup).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -381,14 +381,9 @@ private fun <T> StoreChoices(
     onSelect: (T) -> Unit,
 ) {
     val target = LocalStoreDims.current.target
-    val connected = options.size <= 3
-    val gap = if (connected) ButtonGroupDefaults.ConnectedSpaceBetween else Space.sm
-    FlowRow(
-        Modifier.selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(gap),
-        verticalArrangement = Arrangement.spacedBy(Space.sm),
-    ) {
-        options.forEachIndexed { i, (value, label) ->
+    org.librehu.ota.ui.store.FitGroup(options.size, Modifier.selectableGroup()) { i, connected ->
+        val (value, label) = options[i]
+        run {
             val checked = value == selected
             ToggleButton(
                 checked = checked,
@@ -400,7 +395,7 @@ private fun <T> StoreChoices(
                         i == options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                         else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                     },
-                colors = FilledTonalToggleButtonDefaults.colors(),
+                colors = org.librehu.ota.ui.store.choiceColors(),
                 modifier = Modifier.heightIn(min = target).semantics { role = Role.RadioButton },
             ) {
                 if (checked) {
@@ -434,7 +429,21 @@ fun SectionTitle(
 }
 
 @Composable
-fun Hint(text: String) = Text(text, color = CarColors.TextDim, style = carText(14))
+fun Hint(text: String) = DimText(text, 14)
+
+/** Secondary text at [size] (car scale): in the store a long one opens on demand ([LongText]); car styles unchanged. */
+@Composable
+fun DimText(
+    text: String,
+    size: Int,
+) {
+    // Store: a long explanation opens on demand (first sentence shown); the car styles are unchanged.
+    if (LocalInStore.current) {
+        org.librehu.ota.ui.store.LongText(text, carText(size), CarColors.TextDim)
+    } else {
+        Text(text, color = CarColors.TextDim, style = carText(size))
+    }
+}
 
 @Composable
 fun Body(

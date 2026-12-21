@@ -4,6 +4,7 @@ package org.librehu.ota.ui.store
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,6 +53,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -276,24 +278,26 @@ private fun HeroActions(
     val h = dims.heroButton
     val pkg = s.app.packageName
     val text = ButtonDefaults.textStyleFor(h)
-    Row(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalAlignment = Alignment.CenterVertically) {
-        if (s.dataCode != null || s.systemCode != null) {
-            OutlinedButton(
-                onClick = onUninstall,
-                shapes = ButtonDefaults.shapesFor(h),
-                contentPadding = ButtonDefaults.contentPaddingFor(h),
-                modifier = Modifier.weight(1f).heightIn(min = h),
-            ) { Text(stringResource(R.string.uninstall), style = text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    val canUninstall = s.dataCode != null || s.systemCode != null
+    val primary: Pair<String, () -> Unit>? =
+        when {
+            s.updateAvailable -> stringResource(R.string.update) to { repo.install(pkg) }
+            s.canInstall -> stringResource(R.string.install) to { repo.install(pkg) }
+            s.installed -> stringResource(R.string.open) to { open(pkg) }
+            else -> null
         }
-        val (label, action) =
-            when {
-                s.updateAvailable -> stringResource(R.string.update) to { repo.install(pkg) }
-                s.canInstall -> stringResource(R.string.install) to { repo.install(pkg) }
-                s.installed -> stringResource(R.string.open) to { open(pkg) }
-                else -> return@Row
-            }
+    val uninstall: @Composable (Modifier) -> Unit = { m ->
+        OutlinedButton(
+            onClick = onUninstall,
+            shapes = ButtonDefaults.shapesFor(h),
+            contentPadding = ButtonDefaults.contentPaddingFor(h),
+            modifier = m.heightIn(min = h),
+        ) { Text(stringResource(R.string.uninstall), style = text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    }
+    val main: @Composable (Modifier) -> Unit = { m ->
+        val (label, action) = primary!!
         var menu by remember { mutableStateOf(false) }
-        Box(Modifier.weight(1f)) {
+        Box(m) {
             SplitButtonLayout(
                 leadingButton = {
                     SplitButtonDefaults.LeadingButton(
@@ -334,6 +338,21 @@ private fun HeroActions(
             }
         }
     }
+    // Side by side when there is room; on a narrow screen (phone, large font) one under the other, the main action
+    // first: side by side they were cut to "Uninst…" / "Op…".
+    BoxWithConstraints {
+        if (maxWidth < 420.dp) {
+            Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
+                if (primary != null) main(Modifier.fillMaxWidth())
+                if (canUninstall) uninstall(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalAlignment = Alignment.CenterVertically) {
+                if (canUninstall) uninstall(Modifier.weight(1f))
+                if (primary != null) main(Modifier.weight(1f))
+            }
+        }
+    }
 }
 
 /**
@@ -363,7 +382,7 @@ private fun ChannelChoice(
                     } else {
                         ButtonGroupDefaults.connectedTrailingButtonShapes()
                     },
-                colors = FilledTonalToggleButtonDefaults.colors(),
+                colors = choiceColors(),
                 modifier = Modifier.weight(1f).heightIn(min = dims.target).semantics { role = Role.RadioButton },
             ) {
                 if (selected) {

@@ -426,4 +426,8 @@
     <string name="install_s5_kernel_todo">Noyau d\'origine : %1$s</string>
     <string name="install_s5_lineage_short">Zip sur une clé USB, installé dans TWRP</string>
     <string name="install_s5_lineage_text">Téléchargez le zip sur le site, vérifiez son SHA-256 et copiez-le sur une clé USB. Dans TWRP : Wipe › Format Data (première installation), Install › le zip, Reboot › System. Ne formatez jamais /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Plus de détails</string>
+    <string name="store_less">Moins de détails</string>
+    <string name="reboot_confirm_text">La musique, la navigation et la caméra s\'arrêtent jusqu\'au redémarrage de l\'autoradio.</string>
 </resources>

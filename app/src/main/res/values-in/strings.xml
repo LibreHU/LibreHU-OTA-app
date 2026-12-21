@@ -425,4 +425,8 @@
     <string name="install_s5_kernel_todo">Kernel bawaan: %1$s</string>
     <string name="install_s5_lineage_short">Zip di flashdisk USB, dipasang di TWRP</string>
     <string name="install_s5_lineage_text">Unduh zip dari situs, periksa SHA-256-nya, lalu salin ke flashdisk USB. Di TWRP: Wipe › Format Data (pemasangan pertama), Install › zip, Reboot › System. Jangan pernah memformat /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Detail lainnya</string>
+    <string name="store_less">Lebih sedikit detail</string>
+    <string name="reboot_confirm_text">Musik, navigasi, dan kamera berhenti sampai head unit selesai dimulai ulang.</string>
 </resources>

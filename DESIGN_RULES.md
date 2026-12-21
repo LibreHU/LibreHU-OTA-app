@@ -31,7 +31,8 @@ screenshots, about, what's new, channel, details, versions).
 | Icon button | `IconButton(shapes = IconButtonDefaults.shapes())` (`StoreIconButton`) |
 | Main action of an app with more choices | split button (`SplitButtonLayout`, leading + trailing toggle opening its menu), large (96 dp) on the head unit, medium (56 dp) elsewhere |
 | One choice among 2 or 3 | connected button group of `ToggleButton`s (`ButtonGroupDefaults.connected*ButtonShapes`), tonal colours; the segmented button is not used (replaced, m3.material.io Button groups) |
-| One choice among more | standard button group of `ToggleButton`s that wraps |
+| One choice among more | `FitGroup` (`ui/store/StoreUx.kt`): one connected group when the buttons fit on one line, separate buttons over several lines otherwise (a connected group broken over two lines loses its shape) |
+| Selected / other choice colours | `choiceColors()`: selected = primary, others = `surfaceContainerHighest`, the same in LibreHU-service |
 | Search | `AppBarWithSearch` + `ExpandedFullScreenSearchBar` (`SearchBarDefaults.InputField`) |
 | Page title | `TopAppBar` with its subtitle (live region) |
 | App list rows | `ListItem` with `onClick` and `shapes` (press morph), transparent container |
@@ -65,7 +66,8 @@ board. Every interactive element takes `LocalStoreDims.current.target` as its mi
 
 1. Text: sentence case, real words, no filler. Every string in the 20 languages of the app (`values-*/strings.xml`).
 2. State is never told by colour alone: a word goes with it ("Update", "Up to date", "Beta").
-3. Focus visible for the steering-wheel and front keys: `Modifier.storeFocus(shape)` before `clickable`.
+3. Focus visible for the steering-wheel and front keys: `Modifier.storeFocus(shape)` before `clickable`; the
+   selected destination takes the focus at the first key (`Modifier.initialFocus`, keys only, nothing on touch).
 4. Screen readers: titles are headings, icon buttons have a label, state lines are live regions.
 5. Every list has its empty state with the action that fills it (Check now…), and a loading state.
 6. Motion: Material's components and the expressive motion scheme only; no custom durations or curves, no looping
@@ -76,6 +78,11 @@ board. Every interactive element takes `LocalStoreDims.current.target` as its mi
    on a tonal square.
 8. Risky actions (writing a partition): the risk said in an error container before the button, a confirmation
    dialog, the old partition saved, nothing written without its SHA-256; vbmeta is never written by the app.
+   Restarting (normal or to TWRP) also asks first: music, navigation and the camera stop.
+9. Explanations are never cut by an ellipsis: the first sentence, then "More details" opens the rest
+   (`LongText`, `DimText`). The real state, never a fixed "all OK": offline or never checked is not "Up to date".
+10. Narrow screens (under 420 dp, phone with a 130 % font): buttons side by side go one under the other, the main
+   action first.
 
 ## Banned (anti-slop)
 
@@ -87,4 +94,7 @@ illustrations of people in empty states, decorative or looping motion, arbitrary
 
 - Build and tests: `./gradlew :app:testDebugUnitTest :app:assembleRelease`.
 - Renders without a device: Robolectric with `@GraphicsMode(NATIVE)` and `captureToImage()`, at
-  `w1280dp-h720dp-land-mdpi` (head unit) and a phone size in portrait, light and dark.
+  `w1280dp-h720dp-land-mdpi` (head unit) and a phone size in portrait, light and dark; also 1024 × 600 and a
+  360 dp phone with a 130 % font. Walk the pages back too: a list that gets shorter (5 buttons, then 3) once froze a
+  `SubcomposeLayout` that read a stale count (parameters read in a slot go through `rememberUpdatedState`).
+- The factory and LHU-Link styles stay identical to the pixel (renders before / after compared).

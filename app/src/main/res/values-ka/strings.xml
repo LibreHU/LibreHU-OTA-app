@@ -427,4 +427,8 @@
     <string name="install_s5_kernel_todo">ქარხნული ბირთვი: %1$s</string>
     <string name="install_s5_lineage_short">zip USB დისკზე, დაყენება TWRP-ში</string>
     <string name="install_s5_lineage_text">ჩამოტვირთეთ zip საიტიდან, შეამოწმეთ SHA-256 და დააკოპირეთ USB დისკზე. TWRP-ში: Wipe › Format Data (პირველი დაყენება), Install › zip, Reboot › System. არასოდეს დააფორმატოთ /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">მეტი დეტალი</string>
+    <string name="store_less">ნაკლები დეტალი</string>
+    <string name="reboot_confirm_text">მუსიკა, ნავიგაცია და კამერა ჩერდება, სანამ მაგნიტოლა არ გადაიტვირთება.</string>
 </resources>

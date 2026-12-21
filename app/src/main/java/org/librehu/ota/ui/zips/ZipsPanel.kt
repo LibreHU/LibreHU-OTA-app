@@ -4,6 +4,7 @@ import org.librehu.ota.ui.CarAlertDialog
 import android.os.Build
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -49,6 +50,7 @@ import org.librehu.ota.data.Zips
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.ErrorColor
+import org.librehu.ota.ui.components.DimText
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.ScreenshotStrip
@@ -99,12 +101,8 @@ fun ZipsPanel() {
     ) {
         item {
             Row(Modifier.fillMaxWidth()) {
-                Text(
-                    stringResource(R.string.zips_hint),
-                    color = CarColors.TextDim,
-                    style = carText(15),
-                    modifier = Modifier.weight(1f),
-                )
+                // Store: the long explanation opens on demand; car styles unchanged.
+                Box(Modifier.weight(1f)) { DimText(stringResource(R.string.zips_hint), 15) }
                 Pill(stringResource(R.string.check), icon = Icons.Default.Refresh, small = true, enabled = !loading) { reload++ }
             }
             if (loading || running != null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)

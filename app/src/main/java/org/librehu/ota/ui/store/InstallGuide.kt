@@ -372,7 +372,7 @@ private fun PathChoice(
                 checked = checked,
                 onCheckedChange = { onChange(i == 1) },
                 shapes = if (i == 0) ButtonGroupDefaults.connectedLeadingButtonShapes() else ButtonGroupDefaults.connectedTrailingButtonShapes(),
-                colors = FilledTonalToggleButtonDefaults.colors(),
+                colors = choiceColors(),
                 modifier = Modifier.weight(1f).heightIn(min = dims.target).semantics { role = Role.RadioButton },
             ) {
                 if (checked) {

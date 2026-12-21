@@ -68,6 +68,15 @@ import org.librehu.ota.ui.settings.SettingsScreen
 import org.librehu.ota.ui.status
 import org.librehu.ota.ui.zips.ConfigsPanel
 import org.librehu.ota.ui.zips.ZipsPanel
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
 
 /** Destinations of the store's navigation (rail on the head unit and tablets, bar at the bottom on phones). */
 enum class Dest(
@@ -80,6 +89,12 @@ enum class Dest(
     FILES(R.string.store_nav_files, R.drawable.ms_folder, R.drawable.ms_folder_fill1),
     SYSTEM(R.string.store_nav_system, R.drawable.ms_memory, R.drawable.ms_memory_fill1),
     SETTINGS(R.string.nav_settings, R.drawable.ms_settings, R.drawable.ms_settings_fill1),
+}
+
+/** An app's page asked by another app ([EXTRA] = its package), read by [StoreApp]. */
+object StoreLaunch {
+    const val EXTRA = "org.librehu.ota.extra.PACKAGE"
+    var pkg: String? by mutableStateOf(null)
 }
 
 /** Pages opened over a destination (back returns to it). */
@@ -111,6 +126,13 @@ fun StoreApp(
     var details by rememberSaveable { mutableStateOf<String?>(null) }
     var sub by rememberSaveable { mutableStateOf<String?>(null) }
     var myAppsTab by rememberSaveable { mutableIntStateOf(0) }
+    // Opened on an app's page by another app (LibreHU-service's "Install" button: extra StoreLaunch.EXTRA).
+    LaunchedEffect(StoreLaunch.pkg) {
+        StoreLaunch.pkg?.let {
+            details = it
+            StoreLaunch.pkg = null
+        }
+    }
     BackHandler(enabled = details != null || sub != null || dest != Dest.HOME) {
         when {
             details != null -> details = null
@@ -141,16 +163,36 @@ fun StoreApp(
         navigationSuiteType = type,
         containerColor = MaterialTheme.colorScheme.surface,
         navigationItems = {
+            val wide = type == NavigationSuiteType.WideNavigationRailExpanded
             for (d in Dest.entries) {
                 val selected = dest == d
+                val count = d == Dest.MY_APPS && updates > 0
                 NavigationSuiteItem(
                     selected = selected,
                     onClick = { go(d) },
                     icon = { Icon(ImageVector.vectorResource(if (selected) d.selectedIcon else d.icon), null) },
-                    label = { Text(stringResource(d.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        if (wide && count) {
+                            // In the wide rail the badge sat on the label's first letters: the count after the label.
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(stringResource(d.label), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Spacer(Modifier.width(Space.sm))
+                                Badge { Text("$updates") }
+                            }
+                        } else {
+                            // Bottom bar of a phone with a large font: the label shrinks a little rather than "My ap…".
+                            Text(
+                                stringResource(d.label),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                autoSize = if (wide) null else TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = LocalTextStyle.current.fontSize),
+                            )
+                        }
+                    },
                     navigationSuiteType = type,
-                    badge = if (d == Dest.MY_APPS && updates > 0) ({ Badge { Text("$updates") } }) else null,
-                    modifier = if (dims.car) Modifier.heightIn(min = dims.target) else Modifier,
+                    badge = if (!wide && count) ({ Badge { Text("$updates") } }) else null,
+                    // The page's destination takes the first focus of the wheel and front keys.
+                    modifier = (if (dims.car) Modifier.heightIn(min = dims.target) else Modifier).then(if (selected) Modifier.initialFocus(d) else Modifier),
                 )
             }
         },
@@ -267,6 +309,27 @@ private fun SystemScreen(
 ) {
     val dims = LocalStoreDims.current
     val install = remember { InstallGuide.applies() }
+    // Restarting cuts music, navigation and the camera: never on one tap (headunit-car-ux).
+    var confirm by remember { mutableStateOf<Boolean?>(null) }
+    confirm?.let { recovery ->
+        val label = stringResource(if (recovery) R.string.reboot_recovery else R.string.reboot)
+        AlertDialog(
+            onDismissRequest = { confirm = null },
+            title = { Text(label) },
+            text = { Text(stringResource(R.string.reboot_confirm_text)) },
+            confirmButton = {
+                Button(onClick = {
+                    confirm = null
+                    if (recovery) repo.rebootRecovery() else repo.reboot()
+                }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) { Text(label) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirm = null }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = dims.target)) {
+                    Text(stringResource(R.string.cfg_reboot_later))
+                }
+            },
+        )
+    }
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(start = dims.gutter, end = dims.gutter, top = Space.sm, bottom = Space.xxl),
@@ -279,8 +342,8 @@ private fun SystemScreen(
             val bulk = stringResource(R.string.bulk_title)
             RowGroup(
                 listOf(
-                    { shape -> NavRow(reboot, null, shape, Symbols.PowerSettingsNew, opens = false) { repo.reboot() } },
-                    { shape -> NavRow(recovery, null, shape, Symbols.RestartAlt, opens = false) { repo.rebootRecovery() } },
+                    { shape -> NavRow(reboot, null, shape, Symbols.PowerSettingsNew, opens = false) { confirm = false } },
+                    { shape -> NavRow(recovery, null, shape, Symbols.RestartAlt, opens = false) { confirm = true } },
                     { shape -> NavRow(bulk, null, shape, Symbols.SystemUpdateAlt, onClick = onBulk) },
                 ),
             )

@@ -121,8 +121,14 @@ private fun LazyGridScope.updatesTab(
 ) {
     if (updates.isEmpty()) {
         full {
+            val offline by repo.offline.collectAsStateWithLifecycle()
             EmptyBlock(
-                stringResource(R.string.updates_none),
+                // "Everything is up to date" only after a check: never checked (or no network since) says so.
+                when {
+                    repo.lastCheck == 0L && offline -> stringResource(R.string.offline_never)
+                    repo.lastCheck == 0L -> stringResource(R.string.never_checked)
+                    else -> stringResource(R.string.updates_none)
+                },
                 action = if (busy) null else stringResource(R.string.check_now),
             ) { repo.check() }
         }

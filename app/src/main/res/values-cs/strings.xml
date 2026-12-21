@@ -431,4 +431,8 @@
     <string name="install_s5_kernel_todo">Původní jádro: %1$s</string>
     <string name="install_s5_lineage_short">Zip na USB disku, instalace v TWRP</string>
     <string name="install_s5_lineage_text">Stáhněte zip z webu, ověřte jeho SHA-256 a zkopírujte ho na USB disk. V TWRP: Wipe › Format Data (první instalace), Install › zip, Reboot › System. Nikdy neformátujte /vendor.</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">Více podrobností</string>
+    <string name="store_less">Méně podrobností</string>
+    <string name="reboot_confirm_text">Hudba, navigace a kamera se zastaví, dokud se autorádio nerestartuje.</string>
 </resources>

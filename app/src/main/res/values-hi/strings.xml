@@ -427,4 +427,8 @@
     <string name="install_s5_kernel_todo">मूल कर्नेल: %1$s</string>
     <string name="install_s5_lineage_short">USB ड्राइव पर zip, TWRP में इंस्टॉल</string>
     <string name="install_s5_lineage_text">साइट से zip डाउनलोड करें, उसका SHA-256 जाँचें और USB ड्राइव पर कॉपी करें। TWRP में: Wipe › Format Data (पहली बार), Install › zip, Reboot › System। /vendor को कभी फ़ॉर्मैट न करें।</string>
+    <!-- UX audit 20/12/2026 -->
+    <string name="store_more">अधिक जानकारी</string>
+    <string name="store_less">कम जानकारी</string>
+    <string name="reboot_confirm_text">हेड यूनिट के दोबारा शुरू होने तक संगीत, नेविगेशन और कैमरा रुक जाएँगे।</string>
 </resources>

@@ -90,15 +90,20 @@ fun SettingsScreen(repo: AppRepository) {
                     Hint(stringResource(R.string.edition_hint))
                 }
                 Pill(stringResource(R.string.setup_open), small = true) { org.librehu.ota.ui.setup.QuickSetupState.open() }
-                Hint(
+                val rootText =
                     stringResource(
                         when (root) {
                             null -> R.string.root_checking
                             true -> R.string.root_yes
                             false -> R.string.root_no
                         },
-                    ),
-                )
+                    )
+                // Store: a status line with its sign (it looked like a setting without control); car styles unchanged.
+                if (org.librehu.ota.ui.store.LocalInStore.current) {
+                    org.librehu.ota.ui.store.StatusRow(rootText, root)
+                } else {
+                    Hint(rootText)
+                }
             }
         }
         item {
