@@ -77,9 +77,10 @@ object QuickSetupState {
 }
 
 /**
- * Quick setup, in four steps: the edition (which head unit software the apps talk to), root (silent installs), the
- * apps (every one of the catalogue checked; those installed and up to date left out), then their install with each
- * one's progress. Everything stays changeable later in the settings and the lists.
+ * Quick setup, in four steps: the edition (which head unit software the apps talk to) and the channel of all apps
+ * (stable or beta), root (silent installs), the apps (every one of the catalogue checked; those installed and up to
+ * date left out), then their install with each one's progress. Everything stays changeable later in the settings and
+ * the lists.
  */
 @Composable
 fun QuickSetup(repo: AppRepository) {
@@ -116,7 +117,7 @@ fun QuickSetup(repo: AppRepository) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             when (step) {
-                0 ->
+                0 -> {
                     item {
                         Card(title = stringResource(R.string.setup_edition)) {
                             Choices(
@@ -139,6 +140,11 @@ fun QuickSetup(repo: AppRepository) {
                             Hint(stringResource(R.string.edition_hint))
                         }
                     }
+                    item {
+                        // Before the list of apps (step 3): it shows the releases of the channel chosen here.
+                        Card(title = stringResource(R.string.channel_all)) { org.librehu.ota.ui.settings.ChannelForAll(repo, showTitle = false) }
+                    }
+                }
                 1 ->
                     item {
                         Card(title = stringResource(R.string.setup_root)) {

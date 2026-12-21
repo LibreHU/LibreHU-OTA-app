@@ -431,4 +431,8 @@
     <string name="store_more">Meer details</string>
     <string name="store_less">Minder details</string>
     <string name="reboot_confirm_text">Muziek, navigatie en camera stoppen tot de autoradio opnieuw is gestart.</string>
+    <string name="channel_all">Kanaal van alle apps</string>
+    <string name="channel_all_hint">Bèta: elke app met een bèta volgt die. Het kanaal van één app wijzig je ook op de pagina van die app.</string>
+    <string name="channel_all_some">Bèta per app gekozen: %1$d</string>
+    <string name="channel_all_except">Per app op stabiel gelaten: %1$d</string>
 </resources>

@@ -433,4 +433,8 @@
     <string name="store_more">Mai multe detalii</string>
     <string name="store_less">Mai puține detalii</string>
     <string name="reboot_confirm_text">Muzica, navigația și camera se opresc până la repornirea unității.</string>
+    <string name="channel_all">Canalul tuturor aplicațiilor</string>
+    <string name="channel_all_hint">Beta: fiecare aplicație care are beta o urmează. Canalul unei aplicații se schimbă și pe pagina ei.</string>
+    <string name="channel_all_some">Beta aleasă aplicație cu aplicație: %1$d</string>
+    <string name="channel_all_except">Lăsate pe stabil, aplicație cu aplicație: %1$d</string>
 </resources>

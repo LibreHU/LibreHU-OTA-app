@@ -111,7 +111,7 @@ fun AppPage(
     var shots by remember(s.app.id) { mutableStateOf<List<Shot>>(emptyList()) }
     LaunchedEffect(s.app.id) { shots = withContext(Dispatchers.IO) { Screenshots.forApp(s.app.id) } }
     val ignored = pkg in settings.ignored
-    val beta = pkg in settings.beta
+    val beta = settings.isBeta(pkg)
     val hasBeta = s.app.betaFor(edition).isNotEmpty()
 
     val menu =

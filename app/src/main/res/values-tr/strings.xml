@@ -431,4 +431,8 @@
     <string name="store_more">Daha fazla ayrıntı</string>
     <string name="store_less">Daha az ayrıntı</string>
     <string name="reboot_confirm_text">Müzik, navigasyon ve kamera, teyp yeniden başlayana kadar durur.</string>
+    <string name="channel_all">Tüm uygulamaların kanalı</string>
+    <string name="channel_all_hint">Beta: betası olan her uygulama onu izler. Bir uygulamanın kanalı kendi sayfasında da değiştirilebilir.</string>
+    <string name="channel_all_some">Uygulama uygulama seçilen beta: %1$d</string>
+    <string name="channel_all_except">Uygulama uygulama kararlıda bırakılan: %1$d</string>
 </resources>

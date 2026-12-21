@@ -431,4 +431,8 @@
     <string name="store_more">अधिक जानकारी</string>
     <string name="store_less">कम जानकारी</string>
     <string name="reboot_confirm_text">हेड यूनिट के दोबारा शुरू होने तक संगीत, नेविगेशन और कैमरा रुक जाएँगे।</string>
+    <string name="channel_all">सभी ऐप्स का चैनल</string>
+    <string name="channel_all_hint">बीटा: जिस ऐप का बीटा है, वह उसे फ़ॉलो करेगा। किसी एक ऐप का चैनल उसके पेज पर भी बदल सकते हैं।</string>
+    <string name="channel_all_some">हर ऐप के लिए अलग से चुना गया बीटा: %1$d</string>
+    <string name="channel_all_except">हर ऐप के लिए अलग से स्थिर पर रखे गए: %1$d</string>
 </resources>

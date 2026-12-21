@@ -429,4 +429,8 @@
     <string name="store_more">更多詳細資訊</string>
     <string name="store_less">收合詳細資訊</string>
     <string name="reboot_confirm_text">在主機重新啟動完成前，音樂、導航和攝影機都會停止。</string>
+    <string name="channel_all">所有應用程式的通道</string>
+    <string name="channel_all_hint">測試版：有測試版的應用程式都會跟隨測試版。單一應用程式的通道也可在其頁面變更。</string>
+    <string name="channel_all_some">逐一選擇測試版的應用程式：%1$d</string>
+    <string name="channel_all_except">逐一保留穩定版的應用程式：%1$d</string>
 </resources>

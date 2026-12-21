@@ -429,4 +429,8 @@
     <string name="store_more">Detail lainnya</string>
     <string name="store_less">Lebih sedikit detail</string>
     <string name="reboot_confirm_text">Musik, navigasi, dan kamera berhenti sampai head unit selesai dimulai ulang.</string>
+    <string name="channel_all">Kanal semua aplikasi</string>
+    <string name="channel_all_hint">Beta: setiap aplikasi yang punya beta akan mengikutinya. Kanal satu aplikasi juga bisa diubah di halamannya.</string>
+    <string name="channel_all_some">Beta dipilih per aplikasi: %1$d</string>
+    <string name="channel_all_except">Tetap di stabil, per aplikasi: %1$d</string>
 </resources>

@@ -97,6 +97,11 @@ installation (`install/`) n'ont pas changé.
   l'édition choisie (`CatalogApp.betaFor`). Les versions de LibreHU Apps d'avant ce champ l'ignorent et ne proposent pas
   de bêta pour ces applis. Toutes les applis LibreHU ont une bêta (sauf MCU Toolkit) : branche `<branche>-beta` = la
   branche stable + un commit d'identité (nom « … Beta », bandeau BETA sur l'icône), jamais fusionné dans la stable.
+  **Canal de toutes les applis** (21/12/2026, bêta) : Stable / Bêta d'un coup, à la configuration rapide (étape 1,
+  avant la liste des applis) et dans Réglages › Général (`ChannelForAll`). Bêta = chaque appli qui a une bêta la suit,
+  y compris celles ajoutées plus tard au catalogue (`OtaSettings.betaAll`) ; la fiche de chaque appli change encore son
+  canal (`notBeta` garde celles remises en stable). Changer ce choix efface les choix faits appli par appli. Aucun
+  bouton choisi = des applis passées en bêta une par une (leur nombre est affiché).
 - **Installation** : en root (Magisk, KernelSU, KernelSU Next, APatch…) `pm install` silencieux ; sans root,
   l'installeur d'Android (autoriser « installer des applis inconnues » pour LibreHU Apps). Sur Android 10 et plus,
   une appli en arrière-plan ne peut plus ouvrir d'écran

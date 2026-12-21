@@ -430,4 +430,8 @@
     <string name="store_more">Plus de détails</string>
     <string name="store_less">Moins de détails</string>
     <string name="reboot_confirm_text">La musique, la navigation et la caméra s\'arrêtent jusqu\'au redémarrage de l\'autoradio.</string>
+    <string name="channel_all">Canal de toutes les applis</string>
+    <string name="channel_all_hint">Bêta : chaque appli qui a une bêta la suit. Le canal d\'une appli se change aussi sur sa page.</string>
+    <string name="channel_all_some">Bêta choisie appli par appli : %1$d</string>
+    <string name="channel_all_except">Laissées en stable, appli par appli : %1$d</string>
 </resources>

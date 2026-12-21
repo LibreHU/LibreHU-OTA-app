@@ -62,6 +62,10 @@ data class OtaSettings(
     val ignored: Set<String> = emptySet(),
     /** Packages following their beta channel ([CatalogApp.beta]) instead of the edition's branch. */
     val beta: Set<String> = emptySet(),
+    /** Every app follows its beta channel ([beta] unused then), except those in [notBeta]. */
+    val betaAll: Boolean = false,
+    /** With [betaAll]: packages the user kept on the stable channel on their page. */
+    val notBeta: Set<String> = emptySet(),
     /** Updates go to /system (priv-app or app, as the APK needs) instead of only /data. Root. */
     val systemAuto: Boolean = false,
     val systemScope: SystemScope = SystemScope.SYSTEM_APPS,
@@ -71,6 +75,9 @@ data class OtaSettings(
     /** index.json of the flashable zips; empty = LibreHU's repository. */
     val zipsIndexUrl: String = "",
 ) {
+    /** True when [pkg] follows its beta channel: the choice for all apps, or the one made on its page. */
+    fun isBeta(pkg: String): Boolean = if (betaAll) pkg !in notBeta else pkg in beta
+
     companion object {
         val INTERVALS = listOf(6, 12, 24, 48, 168)
     }
@@ -113,6 +120,8 @@ object OtaSettingsStore {
             .putString("github_token", s.githubToken)
             .putStringSet("ignored", s.ignored)
             .putStringSet("beta", s.beta)
+            .putBoolean("beta_all", s.betaAll)
+            .putStringSet("not_beta", s.notBeta)
             .putBoolean("system_auto", s.systemAuto)
             .putString("system_scope", s.systemScope.name)
             .putString("system_way", s.systemWay.name)
@@ -142,6 +151,8 @@ object OtaSettingsStore {
                 githubToken = p.getString("github_token", "").orEmpty(),
                 ignored = p.getStringSet("ignored", emptySet())?.toSet().orEmpty(),
                 beta = p.getStringSet("beta", emptySet())?.toSet().orEmpty(),
+                betaAll = p.getBoolean("beta_all", d.betaAll),
+                notBeta = p.getStringSet("not_beta", emptySet())?.toSet().orEmpty(),
                 systemAuto = p.getBoolean("system_auto", d.systemAuto),
                 systemScope = SystemScope.entries.firstOrNull { it.name == p.getString("system_scope", null) } ?: d.systemScope,
                 systemWay = SystemWay.entries.firstOrNull { it.name == p.getString("system_way", null) } ?: d.systemWay,

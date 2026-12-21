@@ -431,4 +431,8 @@
     <string name="store_more">მეტი დეტალი</string>
     <string name="store_less">ნაკლები დეტალი</string>
     <string name="reboot_confirm_text">მუსიკა, ნავიგაცია და კამერა ჩერდება, სანამ მაგნიტოლა არ გადაიტვირთება.</string>
+    <string name="channel_all">ყველა აპის არხი</string>
+    <string name="channel_all_hint">ბეტა: ყველა აპი, რომელსაც ბეტა აქვს, მას მიჰყვება. ერთი აპის არხი მის გვერდზეც იცვლება.</string>
+    <string name="channel_all_some">ბეტა არჩეულია აპების მიხედვით: %1$d</string>
+    <string name="channel_all_except">სტაბილურზე დატოვებული, აპების მიხედვით: %1$d</string>
 </resources>

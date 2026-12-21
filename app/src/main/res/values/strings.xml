@@ -430,4 +430,8 @@
     <string name="store_more">More details</string>
     <string name="store_less">Fewer details</string>
     <string name="reboot_confirm_text">Music, navigation and the camera stop until the head unit has restarted.</string>
+    <string name="channel_all">Channel of all apps</string>
+    <string name="channel_all_hint">Beta: every app that has one follows it. One app\'s channel can also be changed on its page.</string>
+    <string name="channel_all_some">Beta chosen app by app: %1$d</string>
+    <string name="channel_all_except">Kept on stable, app by app: %1$d</string>
 </resources>

@@ -435,4 +435,8 @@
     <string name="store_more">Více podrobností</string>
     <string name="store_less">Méně podrobností</string>
     <string name="reboot_confirm_text">Hudba, navigace a kamera se zastaví, dokud se autorádio nerestartuje.</string>
+    <string name="channel_all">Kanál všech aplikací</string>
+    <string name="channel_all_hint">Beta: každá aplikace, která ji má, ji bude sledovat. Kanál jedné aplikace změníte i na její stránce.</string>
+    <string name="channel_all_some">Beta zvolená u jednotlivých aplikací: %1$d</string>
+    <string name="channel_all_except">Ponecháno na stabilní verzi u jednotlivých aplikací: %1$d</string>
 </resources>

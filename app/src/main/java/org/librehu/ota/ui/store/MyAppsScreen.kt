@@ -96,7 +96,7 @@ fun MyAppsScreen(
                     full { EmptyBlock(stringResource(R.string.store_none_installed)) }
                 }
                 items(installed, key = { "i-" + it.app.packageName }) { s ->
-                    val beta = s.app.packageName in settings.beta
+                    val beta = settings.isBeta(s.app.packageName)
                     val line = installedLine(s) + if (beta) "  ·  " + stringResource(R.string.store_channel_beta) else ""
                     AppRow(s, line, onClick = { show(s.app.packageName) }) { StoreAction(s, repo, open) }
                 }

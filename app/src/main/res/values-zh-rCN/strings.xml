@@ -429,4 +429,8 @@
     <string name="store_more">更多详情</string>
     <string name="store_less">收起详情</string>
     <string name="reboot_confirm_text">在主机重启完成前，音乐、导航和摄像头都会停止。</string>
+    <string name="channel_all">所有应用的渠道</string>
+    <string name="channel_all_hint">测试版：有测试版的应用都会跟随测试版。单个应用的渠道也可在其页面更改。</string>
+    <string name="channel_all_some">逐个应用选择的测试版：%1$d</string>
+    <string name="channel_all_except">逐个应用保留稳定版：%1$d</string>
 </resources>

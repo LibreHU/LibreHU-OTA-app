@@ -431,4 +431,8 @@
     <string name="store_more">Più dettagli</string>
     <string name="store_less">Meno dettagli</string>
     <string name="reboot_confirm_text">Musica, navigazione e telecamera si fermano finché l\'autoradio non si è riavviata.</string>
+    <string name="channel_all">Canale di tutte le app</string>
+    <string name="channel_all_hint">Beta: ogni app che ha una beta la segue. Il canale di un\'app si cambia anche nella sua pagina.</string>
+    <string name="channel_all_some">Beta scelta app per app: %1$d</string>
+    <string name="channel_all_except">Lasciate su stabile, app per app: %1$d</string>
 </resources>

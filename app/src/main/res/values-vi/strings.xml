@@ -429,4 +429,8 @@
     <string name="store_more">Thêm chi tiết</string>
     <string name="store_less">Ẩn chi tiết</string>
     <string name="reboot_confirm_text">Nhạc, dẫn đường và camera sẽ dừng cho đến khi đầu xe khởi động lại xong.</string>
+    <string name="channel_all">Kênh của mọi ứng dụng</string>
+    <string name="channel_all_hint">Beta: mọi ứng dụng có bản beta sẽ theo beta. Kênh của từng ứng dụng vẫn đổi được trên trang của nó.</string>
+    <string name="channel_all_some">Beta chọn theo từng ứng dụng: %1$d</string>
+    <string name="channel_all_except">Giữ bản ổn định theo từng ứng dụng: %1$d</string>
 </resources>

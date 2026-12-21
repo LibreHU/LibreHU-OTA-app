@@ -435,4 +435,8 @@
     <string name="store_more">Подробнее</string>
     <string name="store_less">Свернуть</string>
     <string name="reboot_confirm_text">Музыка, навигация и камера остановятся до перезапуска магнитолы.</string>
+    <string name="channel_all">Канал всех приложений</string>
+    <string name="channel_all_hint">Бета: каждое приложение, у которого есть бета, переходит на неё. Канал одного приложения можно сменить и на его странице.</string>
+    <string name="channel_all_some">Бета выбрана для отдельных приложений: %1$d</string>
+    <string name="channel_all_except">Оставлены на стабильной, по отдельности: %1$d</string>
 </resources>

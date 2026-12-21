@@ -435,4 +435,8 @@
     <string name="store_more">Докладніше</string>
     <string name="store_less">Згорнути</string>
     <string name="reboot_confirm_text">Музика, навігація і камера зупиняться до перезапуску магнітоли.</string>
+    <string name="channel_all">Канал усіх застосунків</string>
+    <string name="channel_all_hint">Бета: кожен застосунок, що має бету, переходить на неї. Канал одного застосунку можна змінити і на його сторінці.</string>
+    <string name="channel_all_some">Бету вибрано для окремих застосунків: %1$d</string>
+    <string name="channel_all_except">Залишено на стабільній, окремо: %1$d</string>
 </resources>

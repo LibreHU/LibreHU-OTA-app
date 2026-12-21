@@ -198,7 +198,7 @@ class AppRepository private constructor(
         edition: Edition = edition(),
     ): String {
         val beta = app.betaFor(edition)
-        return if (beta.isNotEmpty() && app.packageName in OtaSettingsStore.value(context).beta) beta else app.branchFor(edition)
+        return if (beta.isNotEmpty() && OtaSettingsStore.value(context).isBeta(app.packageName)) beta else app.branchFor(edition)
     }
 
     /**
@@ -209,7 +209,22 @@ class AppRepository private constructor(
         pkg: String,
         on: Boolean,
     ) {
-        OtaSettingsStore.update(context) { it.copy(beta = if (on) it.beta + pkg else it.beta - pkg) }
+        OtaSettingsStore.update(context) {
+            if (it.betaAll) {
+                it.copy(notBeta = if (on) it.notBeta - pkg else it.notBeta + pkg)
+            } else {
+                it.copy(beta = if (on) it.beta + pkg else it.beta - pkg)
+            }
+        }
+        check()
+    }
+
+    /**
+     * Beta (or stable) channel for every app at once, then a new check; the choices made on each app's page are
+     * cleared, and can be made again there. Back to stable: as for one app, Versions › a stable build.
+     */
+    fun setBetaAll(on: Boolean) {
+        OtaSettingsStore.update(context) { it.copy(betaAll = on, beta = emptySet(), notBeta = emptySet()) }
         check()
     }
 

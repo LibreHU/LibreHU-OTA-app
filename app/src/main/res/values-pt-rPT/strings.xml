@@ -431,4 +431,8 @@
     <string name="store_more">Mais detalhes</string>
     <string name="store_less">Menos detalhes</string>
     <string name="reboot_confirm_text">A música, a navegação e a câmara param até o autorrádio reiniciar.</string>
+    <string name="channel_all">Canal de todas as aplicações</string>
+    <string name="channel_all_hint">Beta: cada aplicação que tem beta passa a segui-la. O canal de uma aplicação também se muda na sua página.</string>
+    <string name="channel_all_some">Beta escolhida aplicação a aplicação: %1$d</string>
+    <string name="channel_all_except">Mantidas no estável, aplicação a aplicação: %1$d</string>
 </resources>

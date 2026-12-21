@@ -89,6 +89,7 @@ fun SettingsScreen(repo: AppRepository) {
                     ) { repo.setEdition(it) }
                     Hint(stringResource(R.string.edition_hint))
                 }
+                Setting { ChannelForAll(repo) }
                 Pill(stringResource(R.string.setup_open), small = true) { org.librehu.ota.ui.setup.QuickSetupState.open() }
                 val rootText =
                     stringResource(
