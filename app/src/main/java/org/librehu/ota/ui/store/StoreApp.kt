@@ -55,6 +55,7 @@ import org.librehu.ota.data.AppRepository
 import org.librehu.ota.data.OtaSettingsStore
 import org.librehu.ota.ui.InfoContent
 import org.librehu.ota.ui.RecoveryBanner
+import org.librehu.ota.ui.TouchAlertDialog
 import org.librehu.ota.ui.cars.CarsScreen
 import org.librehu.ota.ui.compile.CompileScreen
 import org.librehu.ota.ui.downloads.DownloadsScreen
@@ -63,7 +64,6 @@ import org.librehu.ota.ui.status
 import org.librehu.ota.ui.zips.ConfigsPanel
 import org.librehu.ota.ui.zips.ZipsPanel
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.LocalTextStyle
@@ -303,7 +303,7 @@ private fun SystemScreen(
     var confirm by remember { mutableStateOf<Boolean?>(null) }
     confirm?.let { recovery ->
         val label = stringResource(if (recovery) R.string.reboot_recovery else R.string.reboot)
-        AlertDialog(
+        TouchAlertDialog(
             onDismissRequest = { confirm = null },
             title = { Text(label) },
             text = { Text(stringResource(R.string.reboot_confirm_text)) },

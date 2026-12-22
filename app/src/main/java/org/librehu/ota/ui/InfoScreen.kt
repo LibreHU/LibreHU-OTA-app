@@ -31,7 +31,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.pm.PackageInfoCompat
 import org.librehu.ota.R
@@ -132,7 +131,7 @@ private fun LicenceTextDialog(title: String, res: Int, onDismiss: () -> Unit) {
             .map { it.trim('\n') }
             .filter { it.isNotBlank() }
     }
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    TouchDialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize().background(infoBackground)) {
             InfoBar(title, onDismiss)
             LazyColumn(

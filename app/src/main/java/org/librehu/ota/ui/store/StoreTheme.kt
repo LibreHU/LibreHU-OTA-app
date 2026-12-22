@@ -41,6 +41,7 @@ import org.librehu.ota.R
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.CarPalette
 import org.librehu.ota.ui.CarThemeState
+import org.librehu.ota.ui.TouchTargets
 
 /*
  * The store look of LibreHU Apps (DESIGN_RULES.md at the root of the repository): Material 3 Expressive, laid out like
@@ -376,7 +377,7 @@ fun StoreTheme(content: @Composable () -> Unit) {
         ) {
             // Touch area of every Material component: 76 dp in the car (Design for Driving), 48 dp else. Components
             // keep their Material 3 Expressive size (button M, icon button M…) inside it.
-            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides dims.target, content = content)
+            TouchTargets(dims.target, content)
         }
     }
 }

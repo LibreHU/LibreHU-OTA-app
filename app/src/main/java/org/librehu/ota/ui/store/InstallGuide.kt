@@ -27,7 +27,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
@@ -79,6 +78,7 @@ import org.librehu.ota.data.FlashZip
 import org.librehu.ota.data.Zips
 import org.librehu.ota.install.Root
 import java.io.File
+import org.librehu.ota.ui.TouchAlertDialog
 
 /*
  * "Install LibreHU": a guide in steps, under the stock Android of the Jancar UJC201, after the site (tutorials 5 to 7,
@@ -566,7 +566,7 @@ private fun StepCard(
 
     confirm?.let { z ->
         val image = z.partition.isNotEmpty() && z.imageUrl.isNotEmpty()
-        AlertDialog(
+        TouchAlertDialog(
             onDismissRequest = { confirm = null },
             title = { Text(z.name) },
             text = {
@@ -597,7 +597,7 @@ private fun StepCard(
         )
     }
     if (askReboot) {
-        AlertDialog(
+        TouchAlertDialog(
             onDismissRequest = { askReboot = false },
             title = { Text(stringResource(R.string.cfg_reboot_title)) },
             text = { Text(stringResource(R.string.cfg_reboot_text)) },

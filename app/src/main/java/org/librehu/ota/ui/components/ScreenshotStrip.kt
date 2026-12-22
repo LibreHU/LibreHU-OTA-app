@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -44,6 +43,7 @@ import org.librehu.ota.R
 import org.librehu.ota.data.Screenshots
 import org.librehu.ota.data.Shot
 import org.librehu.ota.ui.CarColors
+import org.librehu.ota.ui.TouchDialog
 import org.librehu.ota.ui.store.Corner
 import org.librehu.ota.ui.store.storeFocus
 
@@ -96,7 +96,7 @@ private fun ScreenshotViewer(
     onClose: () -> Unit,
 ) {
     var i by remember { mutableStateOf(start) }
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    TouchDialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.92f)).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

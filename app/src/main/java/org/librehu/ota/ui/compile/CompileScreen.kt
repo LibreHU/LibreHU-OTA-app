@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -42,6 +41,7 @@ import kotlinx.coroutines.withContext
 import org.librehu.ota.R
 import org.librehu.ota.install.AppCompiler
 import org.librehu.ota.ui.CarColors
+import org.librehu.ota.ui.TouchAlertDialog
 import org.librehu.ota.ui.components.Body
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.ErrorColor
@@ -141,7 +141,7 @@ private fun AddAppDialog(
     var all by remember { mutableStateOf<List<Pair<String, String>>?>(null) }
     var filter by remember { mutableStateOf("") }
     LaunchedEffect(Unit) { all = withContext(Dispatchers.IO) { compiler.candidates() } }
-    AlertDialog(
+    TouchAlertDialog(
         onDismissRequest = onDismiss,
         containerColor = CarColors.Surface,
         title = { Text(stringResource(R.string.aot_add), color = CarColors.Text) },

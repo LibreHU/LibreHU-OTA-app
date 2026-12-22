@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.Text
@@ -48,6 +47,7 @@ import org.librehu.ota.data.Shot
 import org.librehu.ota.data.ZipIndex
 import org.librehu.ota.data.Zips
 import org.librehu.ota.ui.CarColors
+import org.librehu.ota.ui.TouchAlertDialog
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.Choices
 import org.librehu.ota.ui.components.DimText
@@ -150,7 +150,7 @@ fun ZipsPanel() {
     }
 
     confirm?.let { (z, action) ->
-        AlertDialog(
+        TouchAlertDialog(
             onDismissRequest = { confirm = null },
             title = { Text(z.name) },
             text = {
@@ -201,7 +201,7 @@ fun ZipsPanel() {
         )
     }
     if (askReboot) {
-        AlertDialog(
+        TouchAlertDialog(
             onDismissRequest = { askReboot = false },
             title = { Text(stringResource(R.string.cfg_reboot_title)) },
             text = { Text(stringResource(R.string.cfg_reboot_text)) },
