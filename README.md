@@ -216,6 +216,9 @@ installation (`install/`) n'ont pas changé.
   - **Écrire dans `<partition>` maintenant** (zips accompagnés d'une image : TWRP, noyaux LibreHU) : sans passer par la
     recovery ; partition trouvée dans `by-name`, taille vérifiée, partition actuelle copiée dans
     `/sdcard/LibreHU/backup`, image écrite puis relue et comparée (SHA-256).
+    Sous LineageOS, l'option de démarrage `androidboot.selinux=permissive` de la ROM est gardée quand un noyau est
+    écrit (sans elle : plus de MCU, de batterie, de FM ni de puce MFi) ; sur une partition `boot` agrandie à 32 Mio, le
+    pied AVB de l'image est aussi copié à la fin de la partition, là où le chargeur de démarrage le lit.
   - **Annuler** : flashe le zip de restauration associé (caché de la liste).
   - URL de l'index modifiable dans Réglages › Sources (dépôt de test ou fork).
 - **Limite de l'API GitHub** (sans compte : 60 requêtes par heure et par adresse IP) : une vérification n'utilise

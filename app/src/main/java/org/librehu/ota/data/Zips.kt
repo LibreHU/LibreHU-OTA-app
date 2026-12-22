@@ -9,6 +9,7 @@ import org.librehu.ota.R
 import org.librehu.ota.install.Root
 import org.librehu.ota.install.Space
 import java.io.File
+import java.io.InputStream
 import java.security.MessageDigest
 import java.util.Locale
 
@@ -223,34 +224,33 @@ object Zips {
         if (!Root.isAvailable()) return Configs.Outcome.Failed("root")
         if (!z.compatible) return Configs.Outcome.Failed("device ${Build.DEVICE}")
         if (!Regex("[a-z0-9_]+").matches(z.partition)) return Configs.Outcome.Failed("image")
-        val sum = sha256(file)
-        if (z.imageSha256.isBlank() || !sum.equals(z.imageSha256, ignoreCase = true)) return Configs.Outcome.Failed("SHA-256")
+        if (z.imageSha256.isBlank() || !sha256(file).equals(z.imageSha256, ignoreCase = true)) return Configs.Outcome.Failed("SHA-256")
         val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(java.util.Date())
-        val size = file.length()
+        // LineageOS of this unit needs its boot option, which the published kernel images do not have: [file] itself (it may
+        // be on a USB key) is never changed, the option goes in the header sent to the partition.
+        val header =
+            try {
+                if (z.partition == "boot" && lineagePermissive()) BootImage.permissiveHeader(file) else null
+            } catch (e: Exception) {
+                return Configs.Outcome.Failed(e.message ?: "image")
+            }
+        val open = { header?.let { BootImage.withHeader(file, it) } ?: file.inputStream() }
         val script =
-            """
-            part=""
-            for p in /dev/block/by-name/${z.partition} /dev/block/platform/*/by-name/${z.partition} /dev/block/platform/*/*/by-name/${z.partition}; do
-              [ -e "${'$'}p" ] && { part=${'$'}p; break; }
-            done
-            [ -n "${'$'}part" ] || { echo "NOPART"; exit 3; }
-            psize=${'$'}(blockdev --getsize64 "${'$'}part")
-            [ $size -le "${'$'}psize" ] || { echo "TOOBIG ${'$'}psize"; exit 4; }
-            blockdev --setrw "${'$'}part" 2>/dev/null
-            mkdir -p $BACKUP_DIR && dd if="${'$'}part" of=$BACKUP_DIR/${z.partition}-$stamp.img bs=1048576 2>/dev/null || { echo "BACKUP"; exit 5; }
-            cat > "${'$'}part" && sync
-            w=${'$'}(head -c $size "${'$'}part" | sha256sum | cut -d' ' -f1)
-            [ "${'$'}w" = "$sum" ] || { echo "VERIFY"; exit 6; }
-            echo "OK ${'$'}part"
-            """.trimIndent()
-        val out = Root.run(script, file.inputStream(), timeoutS = 300) ?: return Configs.Outcome.Failed("su")
+            BootImage.writeScript(
+                candidates = listOf("", "platform/*/", "platform/*/*/").joinToString(" ") { "/dev/block/${it}by-name/${z.partition}" },
+                size = file.length(),
+                sha256 = open().use { sha256(it) },
+                backup = "$BACKUP_DIR/${z.partition}-$stamp.img",
+                footer = BootImage.hasFooter(file),
+            )
+        val out = open().use { Root.run(script, it, timeoutS = 300) } ?: return Configs.Outcome.Failed("su")
         val r =
             when (out.exit) {
                 0 -> Configs.Outcome.Done("/dev/block/by-name/${z.partition} ($BACKUP_DIR/${z.partition}-$stamp.img)")
                 3 -> Configs.Outcome.Failed("partition ${z.partition}?")
                 4 -> Configs.Outcome.Failed("size")
                 5 -> Configs.Outcome.Failed("backup")
-                6 -> Configs.Outcome.Failed("verify: reflash $BACKUP_DIR/${z.partition}-$stamp.img")
+                6, 7 -> Configs.Outcome.Failed("verify: reflash $BACKUP_DIR/${z.partition}-$stamp.img")
                 else -> Configs.Outcome.Failed(out.output.ifEmpty { "exit ${out.exit}" })
             }
         History.add(
@@ -263,15 +263,25 @@ object Zips {
         return r
     }
 
-    fun sha256(f: File): String {
+    /** LineageOS is running, or a kernel started with its boot option (same rule as the zips of the recovery). */
+    private fun lineagePermissive(): Boolean =
+        Root
+            .run("getprop ro.lineage.version; grep -o ${BootImage.PERMISSIVE} /proc/cmdline")
+            ?.output
+            .orEmpty()
+            .lineSequence()
+            .map { it.trim() }
+            .any { it == BootImage.PERMISSIVE || Regex("\\d+\\.\\d.*").matches(it) }
+
+    fun sha256(f: File): String = f.inputStream().use { sha256(it) }
+
+    private fun sha256(input: InputStream): String {
         val md = MessageDigest.getInstance("SHA-256")
-        f.inputStream().use { input ->
-            val buf = ByteArray(1 shl 16)
-            while (true) {
-                val n = input.read(buf)
-                if (n < 0) break
-                md.update(buf, 0, n)
-            }
+        val buf = ByteArray(1 shl 16)
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            md.update(buf, 0, n)
         }
         return md.digest().joinToString("") { "%02x".format(it) }
     }
