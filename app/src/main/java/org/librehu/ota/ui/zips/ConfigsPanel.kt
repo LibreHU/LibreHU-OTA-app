@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.OutlinedTextField
@@ -34,7 +35,6 @@ import org.librehu.ota.R
 import org.librehu.ota.data.ConfigItem
 import org.librehu.ota.data.ConfigType
 import org.librehu.ota.data.Configs
-import org.librehu.ota.ui.CarAlertDialog
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.Choices
@@ -166,7 +166,7 @@ fun ConfigsPanel() {
     }
 
     confirm?.let { c ->
-        CarAlertDialog(
+        AlertDialog(
             onDismissRequest = { confirm = null },
             title = { Text(c.name) },
             text = {
@@ -189,7 +189,7 @@ fun ConfigsPanel() {
         )
     }
     if (askReboot) {
-        CarAlertDialog(
+        AlertDialog(
             onDismissRequest = { askReboot = false },
             title = { Text(stringResource(R.string.cfg_reboot_title)) },
             text = { Text(stringResource(R.string.cfg_reboot_text)) },

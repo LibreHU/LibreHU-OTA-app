@@ -6,18 +6,19 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Configuration
 import android.database.ContentObserver
+import android.database.Cursor
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
 
 /**
- * Light / dark theme and accent of LibreHU Launcher (provider `org.librehu.launcher.theme` + THEME_CHANGED
- * broadcast), or Android's night mode without the launcher. [onChange] gets (dark, accent ARGB or 0).
+ * Light / dark and accent of LibreHU Launcher (provider `org.librehu.launcher.theme` + THEME_CHANGED broadcast) into
+ * [CarThemeState], and the key click chosen there ([KeyClick]); Android's night mode without the launcher. The
+ * launcher's own styles are not followed: one look for every LibreHU app, in the colour the user chose.
  */
 class ThemeFollower(
     private val context: Context,
-    private val onChange: (Boolean, Int) -> Unit,
 ) {
     private val main = Handler(Looper.getMainLooper())
 
@@ -27,13 +28,10 @@ class ThemeFollower(
                 c: Context,
                 intent: Intent,
             ) {
-                when (intent.action) {
-                    ACTION_THEME_CHANGED -> {
-                        RetroLook.read(intent)
-                        onChange(intent.getBooleanExtra("dark", true), intent.getIntExtra("accent", 0))
-                    }
-                    else -> refresh() // configuration changed (system night mode)
-                }
+                if (intent.action != ACTION_THEME_CHANGED || !intent.hasExtra("dark")) return refresh() // system night mode
+                KeyClick.follow(intent.getStringExtra("click"), intent.getStringExtra("style"))
+                CarThemeState.dark = intent.getBooleanExtra("dark", true)
+                CarThemeState.accent = intent.getIntExtra("accent", 0)
             }
         }
 
@@ -46,45 +44,42 @@ class ThemeFollower(
         val filter =
             IntentFilter().apply {
                 addAction(ACTION_THEME_CHANGED)
-                addAction(Intent.ACTION_CONFIGURATION_CHANGED)
+                addAction(Intent.ACTION_CONFIGURATION_CHANGED) // system night mode
             }
         ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
-        try {
-            context.contentResolver.registerContentObserver(URI, false, observer)
-        } catch (_: SecurityException) {
-        }
+        runCatching { context.contentResolver.registerContentObserver(URI, false, observer) }
         refresh()
     }
 
     fun stop() {
-        context.unregisterReceiver(receiver)
-        context.contentResolver.unregisterContentObserver(observer)
+        runCatching { context.unregisterReceiver(receiver) }
+        runCatching { context.contentResolver.unregisterContentObserver(observer) }
     }
 
+    /** Reads the launcher's theme again, or the system's night mode when the launcher is missing. */
     fun refresh() {
-        val fromLauncher =
-            try {
-                context.contentResolver.query(URI, null, null, null, null)?.use { c ->
-                    if (c.moveToFirst()) {
-                        RetroLook.read(c)
-                        (c.getInt(0) != 0) to c.getInt(1)
-                    } else {
-                        null
-                    }
-                }
-            } catch (_: Exception) {
-                null
-            }
-        if (fromLauncher != null) {
-            onChange(fromLauncher.first, fromLauncher.second)
-        } else {
-            val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-            onChange(night != Configuration.UI_MODE_NIGHT_NO, 0)
-        }
+        val (dark, accent) = read(context) ?: (nightMode(context) to 0)
+        CarThemeState.dark = dark
+        CarThemeState.accent = accent
     }
 
     companion object {
         const val ACTION_THEME_CHANGED = "org.librehu.action.THEME_CHANGED"
         val URI: Uri = Uri.parse("content://org.librehu.launcher.theme/theme")
+
+        private fun nightMode(context: Context): Boolean = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK != Configuration.UI_MODE_NIGHT_NO
+
+        /** (dark, accent ARGB or 0) from the launcher, null without it. */
+        private fun read(context: Context): Pair<Boolean, Int>? =
+            runCatching {
+                context.contentResolver.query(URI, null, null, null, null)?.use { c ->
+                    if (!c.moveToFirst()) return@use null
+                    KeyClick.follow(c.text("click"), c.text("style"))
+                    (c.getInt(c.getColumnIndexOrThrow("dark")) != 0) to c.getInt(c.getColumnIndexOrThrow("accent"))
+                }
+            }.getOrNull()
+
+        /** Column [name], null when the launcher (an older one) does not publish it. */
+        private fun Cursor.text(name: String): String? = getColumnIndex(name).takeIf { it >= 0 }?.let { getString(it) }
     }
 }

@@ -2,8 +2,6 @@
 
 package org.librehu.ota.ui.compile
 
-import org.librehu.ota.ui.CarAlertDialog
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,14 +12,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -49,6 +50,8 @@ import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.Setting
 import org.librehu.ota.ui.components.SwitchLine
 import org.librehu.ota.ui.components.carText
+import org.librehu.ota.ui.store.Corner
+import org.librehu.ota.ui.store.storeFocus
 
 /**
  * Native compilation ([AppCompiler]), as in LibreHU-service → Tweaks: the catalogue's installed apps and the added
@@ -110,7 +113,7 @@ fun CompileScreen() {
                         Hint("${a.pkg} · $state")
                     }
                     Spacer(Modifier.width(10.dp))
-                    Pill(stringResource(R.string.aot_one), enabled = !a.compiling, small = true) { compiler.compileOne(a.pkg) }
+                    Pill(stringResource(R.string.aot_one), enabled = !a.compiling) { compiler.compileOne(a.pkg) }
                     Spacer(Modifier.width(10.dp))
                     if (a.librehu) {
                         Switch(
@@ -119,7 +122,7 @@ fun CompileScreen() {
                             colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
                         )
                     } else {
-                        Pill(stringResource(R.string.aot_remove), small = true) { compiler.removeExtra(a.pkg) }
+                        Pill(stringResource(R.string.aot_remove)) { compiler.removeExtra(a.pkg) }
                     }
                 }
             }
@@ -138,7 +141,7 @@ private fun AddAppDialog(
     var all by remember { mutableStateOf<List<Pair<String, String>>?>(null) }
     var filter by remember { mutableStateOf("") }
     LaunchedEffect(Unit) { all = withContext(Dispatchers.IO) { compiler.candidates() } }
-    CarAlertDialog(
+    AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = CarColors.Surface,
         title = { Text(stringResource(R.string.aot_add), color = CarColors.Text) },
@@ -157,15 +160,16 @@ private fun AddAppDialog(
                     }
                 LazyColumn(Modifier.heightIn(max = 420.dp)) {
                     items(list, key = { it.first }) { (pkg, label) ->
-                        Column(
-                            Modifier.fillMaxWidth().clickable {
+                        ListItem(
+                            onClick = {
                                 compiler.addExtra(pkg)
                                 onDismiss()
-                            }.padding(vertical = 10.dp),
-                        ) {
-                            Text(label, color = CarColors.Text, style = carText(17))
-                            Hint(pkg)
-                        }
+                            },
+                            supportingContent = { Text(pkg, style = carText(13)) },
+                            shapes = ListItemDefaults.shapes(),
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier.fillMaxWidth().storeFocus(Corner.medium),
+                        ) { Text(label, style = carText(17)) }
                     }
                 }
                 if (all == null) Hint(stringResource(R.string.aot_loading))

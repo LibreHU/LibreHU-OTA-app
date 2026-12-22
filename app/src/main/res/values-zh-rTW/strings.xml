@@ -5,7 +5,6 @@
     <string name="check">檢查</string>
     <string name="checking">正在 GitHub 上檢查…</string>
     <string name="never_checked">尚未檢查</string>
-    <string name="all_up_to_date">全部都是最新版本 · %1$s</string>
     <string name="check_failed">檢查失敗：%1$s</string>
     <string name="rate_limited">已達 GitHub 限制（每小時 60 次檢查）：%1$s 後再試</string>
     <string name="update_all">全部更新</string>
@@ -31,14 +30,11 @@
     <string name="uninstall_install">解除安裝後再安裝</string>
     <string name="replace_system">在 /system 中取代</string>
     <string name="channel_updates">更新</string>
-    <string name="beta_channel">測試版通道</string>
-    <string name="beta_channel_sub">測試版通道：搶先體驗新功能，可能有錯誤；會取代穩定版（同一個 App，同樣的資料）。返回穩定版：取消勾選，然後在「版本」中選擇一個穩定版。</string>
     <plurals name="updates_title">
         <item quantity="other">有 %1$d 項更新</item>
     </plurals>
     <string name="versions">版本</string>
     <string name="logs">記錄</string>
-    <string name="versions_title">%1$s：版本</string>
     <string name="versions_none">GitHub 上還沒有保留此版本類型的建置（應用程式的下一次建置會加入）。</string>
     <string name="versions_hint">會保留此版本類型最近 15 個建置。要回到較舊的建置：Android 只允許先解除安裝（或用 Root 保留設定）。</string>
     <string name="install_this">安裝此版本</string>
@@ -148,7 +144,6 @@
     <string name="zips_less">收合</string>
     <string name="previous">上一張</string>
     <string name="next">下一張</string>
-    <string name="details_screenshots">螢幕截圖</string>
     <string name="zips_incompatible">不適用於此裝置（%1$s；適用於 %2$s）。</string>
     <string name="zips_flash">用 TWRP 刷入</string>
     <string name="zips_write_image">立即寫入 %1$s</string>
@@ -172,17 +167,12 @@
     <string name="not_installed_short">未安裝</string>
     <string name="set_notify_transfers">下載與安裝通知</string>
     <string name="set_notify_transfers_hint">進度、速度與剩餘時間，暫停 / 繼續，然後是已安裝或失敗；背景安裝也適用。</string>
-    <string name="nav_apps">應用程式</string>
-    <string name="nav_updates">更新</string>
-    <string name="nav_zips">zip</string>
     <string name="nav_downloads">下載</string>
     <string name="nav_settings">設定</string>
     <string name="back">返回</string>
     <string name="last_check">%1$s 已檢查</string>
-    <string name="edition_current">版本類型：%1$s（可在設定中變更）</string>
     <string name="apps_empty">目錄中還沒有應用程式</string>
     <string name="apps_installed">已安裝（%1$d）</string>
-    <string name="apps_available">可安裝（%1$d）</string>
     <string name="status_downloading">下載中</string>
     <string name="status_paused">已暫停</string>
     <string name="status_reboot">需要重新啟動</string>
@@ -192,7 +182,6 @@
     <string name="status_unknown">不在 GitHub 上</string>
     <string name="status_up_to_date">已是最新</string>
     <string name="updates_none">全部都是最新版本</string>
-    <string name="updates_none_hint">用右上角的按鈕重新檢查。</string>
     <string name="updates_ignored">已忽略的更新（%1$d）</string>
     <string name="details_whats_new">新功能</string>
     <string name="details_info">資訊</string>
@@ -356,11 +345,6 @@
     <string name="catalog_desc_dashcam">USB 攝影機，連續錄影</string>
     <string name="catalog_desc_kernelsu">LibreHU 核心的 Root</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">返回</string>
-    <string name="kit_options">選項</string>
-    <string name="kit_on">開</string>
-    <string name="kit_off">關</string>
-    <string name="kit_page">第 %1$d 頁，共 %2$d 頁</string>
     <string name="check_now">立即檢查</string>
     <string name="cars_open_service">開啟 LibreHU service</string>
     <string name="store_nav_home">首頁</string>
@@ -425,7 +409,6 @@
     <string name="install_s5_kernel_todo">原廠核心：%1$s</string>
     <string name="install_s5_lineage_short">zip 放在 USB 隨身碟，在 TWRP 中安裝</string>
     <string name="install_s5_lineage_text">從網站下載 zip，驗證其 SHA-256，再複製到 USB 隨身碟。在 TWRP 中：Wipe › Format Data（首次安裝），Install › 該 zip，Reboot › System。切勿格式化 /vendor。</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">更多詳細資訊</string>
     <string name="store_less">收合詳細資訊</string>
     <string name="reboot_confirm_text">在主機重新啟動完成前，音樂、導航和攝影機都會停止。</string>

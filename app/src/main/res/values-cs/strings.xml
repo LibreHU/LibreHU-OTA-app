@@ -5,7 +5,6 @@
     <string name="check">Zkontrolovat</string>
     <string name="checking">Kontrola na GitHubu…</string>
     <string name="never_checked">Zatím nezkontrolováno</string>
-    <string name="all_up_to_date">Vše je aktuální · %1$s</string>
     <string name="check_failed">Kontrola selhala: %1$s</string>
     <string name="rate_limited">Dosažen limit GitHubu (60 kontrol za hodinu): znovu po %1$s</string>
     <string name="update_all">Aktualizovat vše</string>
@@ -31,8 +30,6 @@
     <string name="uninstall_install">Odinstalovat a nainstalovat</string>
     <string name="replace_system">Nahradit v /system</string>
     <string name="channel_updates">Aktualizace</string>
-    <string name="beta_channel">Beta kanál</string>
-    <string name="beta_channel_sub">Beta kanál: novinky dříve, možné chyby; nahrazuje stabilní verzi (stejná aplikace, stejná data). Návrat ke stabilní: zrušte výběr, pak Verze › stabilní verze.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d dostupná aktualizace</item>
         <item quantity="few">%1$d dostupné aktualizace</item>
@@ -41,7 +38,6 @@
     </plurals>
     <string name="versions">Verze</string>
     <string name="logs">Protokoly</string>
-    <string name="versions_title">%1$s: verze</string>
     <string name="versions_none">Pro tuto edici zatím na GitHubu není uložené žádné sestavení (příští sestavení aplikace je přidá).</string>
     <string name="versions_hint">Uchovává se posledních 15 sestavení edice. Návrat ke starší: Android to dovolí jen po předchozí odinstalaci (nebo jako root se zachováním nastavení).</string>
     <string name="install_this">Nainstalovat tuto verzi</string>
@@ -151,7 +147,6 @@
     <string name="zips_less">Méně</string>
     <string name="previous">Předchozí</string>
     <string name="next">Další</string>
-    <string name="details_screenshots">Snímky obrazovky</string>
     <string name="zips_incompatible">Není pro toto zařízení (%1$s; určeno pro %2$s).</string>
     <string name="zips_flash">Flashnout přes TWRP</string>
     <string name="zips_write_image">Zapsat teď do %1$s</string>
@@ -178,17 +173,12 @@
     <string name="not_installed_short">nenainstalováno</string>
     <string name="set_notify_transfers">Oznámení o stahování a instalaci</string>
     <string name="set_notify_transfers_hint">Průběh, rychlost a zbývající čas, pozastavit / pokračovat, pak nainstalováno nebo selhalo; i pro instalace na pozadí.</string>
-    <string name="nav_apps">Aplikace</string>
-    <string name="nav_updates">Aktualizace</string>
-    <string name="nav_zips">Zipy</string>
     <string name="nav_downloads">Stahování</string>
     <string name="nav_settings">Nastavení</string>
     <string name="back">Zpět</string>
     <string name="last_check">Zkontrolováno %1$s</string>
-    <string name="edition_current">Edice: %1$s (změna v Nastavení)</string>
     <string name="apps_empty">V katalogu zatím není žádná aplikace</string>
     <string name="apps_installed">Nainstalované (%1$d)</string>
-    <string name="apps_available">K instalaci (%1$d)</string>
     <string name="status_downloading">Stahování</string>
     <string name="status_paused">Pozastaveno</string>
     <string name="status_reboot">Nutný restart</string>
@@ -198,7 +188,6 @@
     <string name="status_unknown">Není na GitHubu</string>
     <string name="status_up_to_date">Aktuální</string>
     <string name="updates_none">Vše je aktuální</string>
-    <string name="updates_none_hint">Zkontrolujte znovu tlačítkem vpravo nahoře.</string>
     <string name="updates_ignored">Ignorované aktualizace (%1$d)</string>
     <string name="details_whats_new">Co je nového</string>
     <string name="details_info">Informace</string>
@@ -362,11 +351,6 @@
     <string name="catalog_desc_dashcam">USB kamery, nepřetržitý záznam</string>
     <string name="catalog_desc_kernelsu">Root pro jádro LibreHU</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Zpět</string>
-    <string name="kit_options">Možnosti</string>
-    <string name="kit_on">ZAP</string>
-    <string name="kit_off">VYP</string>
-    <string name="kit_page">Strana %1$d z %2$d</string>
     <string name="check_now">Zkontrolovat teď</string>
     <string name="cars_open_service">Otevřít LibreHU service</string>
     <string name="store_nav_home">Domů</string>
@@ -431,7 +415,6 @@
     <string name="install_s5_kernel_todo">Původní jádro: %1$s</string>
     <string name="install_s5_lineage_short">Zip na USB disku, instalace v TWRP</string>
     <string name="install_s5_lineage_text">Stáhněte zip z webu, ověřte jeho SHA-256 a zkopírujte ho na USB disk. V TWRP: Wipe › Format Data (první instalace), Install › zip, Reboot › System. Nikdy neformátujte /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Více podrobností</string>
     <string name="store_less">Méně podrobností</string>
     <string name="reboot_confirm_text">Hudba, navigace a kamera se zastaví, dokud se autorádio nerestartuje.</string>

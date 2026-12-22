@@ -5,7 +5,6 @@
     <string name="check">Kiểm tra</string>
     <string name="checking">Đang kiểm tra trên GitHub…</string>
     <string name="never_checked">Chưa kiểm tra</string>
-    <string name="all_up_to_date">Mọi thứ đều đã mới nhất · %1$s</string>
     <string name="check_failed">Kiểm tra thất bại: %1$s</string>
     <string name="rate_limited">Đã chạm giới hạn GitHub (60 lần kiểm tra mỗi giờ): thử lại sau %1$s</string>
     <string name="update_all">Cập nhật tất cả</string>
@@ -31,14 +30,11 @@
     <string name="uninstall_install">Gỡ rồi cài</string>
     <string name="replace_system">Thay trong /system</string>
     <string name="channel_updates">Cập nhật</string>
-    <string name="beta_channel">Kênh beta</string>
-    <string name="beta_channel_sub">Kênh beta: có tính năng mới sớm hơn, có thể có lỗi; thay thế bản ổn định (cùng ứng dụng, cùng dữ liệu). Quay lại bản ổn định: bỏ chọn, rồi Phiên bản › một bản ổn định.</string>
     <plurals name="updates_title">
         <item quantity="other">Có %1$d bản cập nhật</item>
     </plurals>
     <string name="versions">Phiên bản</string>
     <string name="logs">Nhật ký</string>
-    <string name="versions_title">%1$s: phiên bản</string>
     <string name="versions_none">Chưa có bản dựng nào được lưu trên GitHub cho ấn bản này (bản dựng tiếp theo của ứng dụng sẽ thêm vào).</string>
     <string name="versions_hint">15 bản dựng gần nhất của ấn bản được giữ lại. Quay về bản cũ hơn: Android chỉ cho phép khi gỡ cài đặt trước (hoặc, với root, giữ nguyên cài đặt).</string>
     <string name="install_this">Cài phiên bản này</string>
@@ -148,7 +144,6 @@
     <string name="zips_less">Thu gọn</string>
     <string name="previous">Trước</string>
     <string name="next">Tiếp</string>
-    <string name="details_screenshots">Ảnh chụp màn hình</string>
     <string name="zips_incompatible">Không dành cho thiết bị này (%1$s; làm cho %2$s).</string>
     <string name="zips_flash">Flash bằng TWRP</string>
     <string name="zips_write_image">Ghi vào %1$s ngay</string>
@@ -172,17 +167,12 @@
     <string name="not_installed_short">chưa cài</string>
     <string name="set_notify_transfers">Thông báo tải xuống và cài đặt</string>
     <string name="set_notify_transfers_hint">Tiến độ, tốc độ và thời gian còn lại, tạm dừng / tiếp tục, rồi đã cài hoặc thất bại; cả cho các lượt cài ở chế độ nền.</string>
-    <string name="nav_apps">Ứng dụng</string>
-    <string name="nav_updates">Cập nhật</string>
-    <string name="nav_zips">Zip</string>
     <string name="nav_downloads">Tải xuống</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="back">Quay lại</string>
     <string name="last_check">Đã kiểm tra %1$s</string>
-    <string name="edition_current">Ấn bản: %1$s (đổi trong Cài đặt)</string>
     <string name="apps_empty">Chưa có ứng dụng nào trong danh mục</string>
     <string name="apps_installed">Đã cài (%1$d)</string>
-    <string name="apps_available">Để cài (%1$d)</string>
     <string name="status_downloading">Đang tải</string>
     <string name="status_paused">Đã tạm dừng</string>
     <string name="status_reboot">Cần khởi động lại</string>
@@ -192,7 +182,6 @@
     <string name="status_unknown">Không có trên GitHub</string>
     <string name="status_up_to_date">Đã mới nhất</string>
     <string name="updates_none">Mọi thứ đều đã mới nhất</string>
-    <string name="updates_none_hint">Kiểm tra lại bằng nút ở góc trên bên phải.</string>
     <string name="updates_ignored">Bản cập nhật bị bỏ qua (%1$d)</string>
     <string name="details_whats_new">Có gì mới</string>
     <string name="details_info">Thông tin</string>
@@ -356,11 +345,6 @@
     <string name="catalog_desc_dashcam">Camera USB, ghi hình liên tục</string>
     <string name="catalog_desc_kernelsu">Root cho nhân LibreHU</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Quay lại</string>
-    <string name="kit_options">Tùy chọn</string>
-    <string name="kit_on">BẬT</string>
-    <string name="kit_off">TẮT</string>
-    <string name="kit_page">Trang %1$d/%2$d</string>
     <string name="check_now">Kiểm tra ngay</string>
     <string name="cars_open_service">Mở LibreHU service</string>
     <string name="store_nav_home">Trang chủ</string>
@@ -425,7 +409,6 @@
     <string name="install_s5_kernel_todo">Kernel gốc: %1$s</string>
     <string name="install_s5_lineage_short">Zip trên USB, cài trong TWRP</string>
     <string name="install_s5_lineage_text">Tải zip từ trang web, kiểm tra SHA-256 và chép vào USB. Trong TWRP: Wipe › Format Data (lần cài đầu), Install › tệp zip, Reboot › System. Không bao giờ format /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Thêm chi tiết</string>
     <string name="store_less">Ẩn chi tiết</string>
     <string name="reboot_confirm_text">Nhạc, dẫn đường và camera sẽ dừng cho đến khi đầu xe khởi động lại xong.</string>

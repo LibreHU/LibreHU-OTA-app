@@ -5,7 +5,6 @@
     <string name="check">შემოწმება</string>
     <string name="checking">მოწმდება GitHub-ზე…</string>
     <string name="never_checked">ჯერ არ შემოწმებულა</string>
-    <string name="all_up_to_date">ყველაფერი განახლებულია · %1$s</string>
     <string name="check_failed">შემოწმება ვერ მოხერხდა: %1$s</string>
     <string name="rate_limited">GitHub-ის ლიმიტი ამოიწურა (60 შემოწმება საათში): ხელახლა %1$s-ის შემდეგ</string>
     <string name="update_all">ყველას განახლება</string>
@@ -31,15 +30,12 @@
     <string name="uninstall_install">წაშლა და დაინსტალირება</string>
     <string name="replace_system">ჩანაცვლება /system-ში</string>
     <string name="channel_updates">განახლებები</string>
-    <string name="beta_channel">ბეტა არხი</string>
-    <string name="beta_channel_sub">ბეტა არხი: სიახლეები ადრე, შესაძლოა შეცდომებით; ცვლის სტაბილურ ვერსიას (იგივე აპი, იგივე მონაცემები). სტაბილურზე დასაბრუნებლად: მოხსენით მონიშვნა, შემდეგ ვერსიები › სტაბილური ვერსია.</string>
     <plurals name="updates_title">
         <item quantity="one">ხელმისაწვდომია %1$d განახლება</item>
         <item quantity="other">ხელმისაწვდომია %1$d განახლება</item>
     </plurals>
     <string name="versions">ვერსიები</string>
     <string name="logs">ჟურნალი</string>
-    <string name="versions_title">%1$s: ვერსიები</string>
     <string name="versions_none">ამ გამოცემისთვის GitHub-ზე ჯერ არცერთი ანაწყობი არ ინახება (აპის შემდეგი ანაწყობი დაამატებს).</string>
     <string name="versions_hint">ინახება გამოცემის ბოლო 15 ანაწყობი. ძველზე დაბრუნება: Android ამას მხოლოდ წინასწარი წაშლით უშვებს (ან root-ით, პარამეტრების შენარჩუნებით).</string>
     <string name="install_this">ამ ვერსიის დაინსტალირება</string>
@@ -149,7 +145,6 @@
     <string name="zips_less">ნაკლები</string>
     <string name="previous">წინა</string>
     <string name="next">შემდეგი</string>
-    <string name="details_screenshots">ეკრანის ანაბეჭდები</string>
     <string name="zips_incompatible">არ არის ამ მოწყობილობისთვის (%1$s; შექმნილია %2$s-ისთვის).</string>
     <string name="zips_flash">ჩაწერა TWRP-ით</string>
     <string name="zips_write_image">ჩაწერა %1$s-ში ახლავე</string>
@@ -174,17 +169,12 @@
     <string name="not_installed_short">არ არის დაინსტალირებული</string>
     <string name="set_notify_transfers">ჩამოტვირთვისა და ინსტალაციის შეტყობინებები</string>
     <string name="set_notify_transfers_hint">პროგრესი, სიჩქარე და დარჩენილი დრო, პაუზა / გაგრძელება, შემდეგ დაინსტალირდა ან ვერ მოხერხდა; ფონური ინსტალაციებისთვისაც.</string>
-    <string name="nav_apps">აპები</string>
-    <string name="nav_updates">განახლებები</string>
-    <string name="nav_zips">zip-ები</string>
     <string name="nav_downloads">ჩამოტვირთვები</string>
     <string name="nav_settings">პარამეტრები</string>
     <string name="back">უკან</string>
     <string name="last_check">შემოწმდა %1$s</string>
-    <string name="edition_current">გამოცემა: %1$s (იცვლება პარამეტრებში)</string>
     <string name="apps_empty">კატალოგში ჯერ აპი არ არის</string>
     <string name="apps_installed">დაინსტალირებული (%1$d)</string>
-    <string name="apps_available">დასაინსტალირებელი (%1$d)</string>
     <string name="status_downloading">ჩამოიტვირთება</string>
     <string name="status_paused">დაპაუზებულია</string>
     <string name="status_reboot">საჭიროა გადატვირთვა</string>
@@ -194,7 +184,6 @@
     <string name="status_unknown">GitHub-ზე არ არის</string>
     <string name="status_up_to_date">განახლებულია</string>
     <string name="updates_none">ყველაფერი განახლებულია</string>
-    <string name="updates_none_hint">ხელახლა შეამოწმეთ ზედა მარჯვენა ღილაკით.</string>
     <string name="updates_ignored">იგნორირებული განახლებები (%1$d)</string>
     <string name="details_whats_new">რა არის ახალი</string>
     <string name="details_info">ინფორმაცია</string>
@@ -358,11 +347,6 @@
     <string name="catalog_desc_dashcam">USB კამერები, უწყვეტი ჩაწერა</string>
     <string name="catalog_desc_kernelsu">Root LibreHU-ის ბირთვისთვის</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">უკან</string>
-    <string name="kit_options">პარამეტრები</string>
-    <string name="kit_on">ჩართ.</string>
-    <string name="kit_off">გამორთ.</string>
-    <string name="kit_page">გვერდი %1$d / %2$d</string>
     <string name="check_now">ახლავე შემოწმება</string>
     <string name="cars_open_service">LibreHU service-ის გახსნა</string>
     <string name="store_nav_home">მთავარი</string>
@@ -427,7 +411,6 @@
     <string name="install_s5_kernel_todo">ქარხნული ბირთვი: %1$s</string>
     <string name="install_s5_lineage_short">zip USB დისკზე, დაყენება TWRP-ში</string>
     <string name="install_s5_lineage_text">ჩამოტვირთეთ zip საიტიდან, შეამოწმეთ SHA-256 და დააკოპირეთ USB დისკზე. TWRP-ში: Wipe › Format Data (პირველი დაყენება), Install › zip, Reboot › System. არასოდეს დააფორმატოთ /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">მეტი დეტალი</string>
     <string name="store_less">ნაკლები დეტალი</string>
     <string name="reboot_confirm_text">მუსიკა, ნავიგაცია და კამერა ჩერდება, სანამ მაგნიტოლა არ გადაიტვირთება.</string>

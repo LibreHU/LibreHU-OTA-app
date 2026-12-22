@@ -5,7 +5,6 @@
     <string name="check">Periksa</string>
     <string name="checking">Memeriksa di GitHub…</string>
     <string name="never_checked">Belum diperiksa</string>
-    <string name="all_up_to_date">Semua sudah terbaru · %1$s</string>
     <string name="check_failed">Pemeriksaan gagal: %1$s</string>
     <string name="rate_limited">Batas GitHub tercapai (60 pemeriksaan per jam): coba lagi setelah %1$s</string>
     <string name="update_all">Perbarui semua</string>
@@ -31,14 +30,11 @@
     <string name="uninstall_install">Copot dan pasang</string>
     <string name="replace_system">Ganti di /system</string>
     <string name="channel_updates">Pembaruan</string>
-    <string name="beta_channel">Kanal beta</string>
-    <string name="beta_channel_sub">Kanal beta: fitur baru lebih dulu, mungkin ada bug; menggantikan versi stabil (aplikasi dan data sama). Kembali ke stabil: hapus centang, lalu Versi › versi stabil.</string>
     <plurals name="updates_title">
         <item quantity="other">%1$d pembaruan tersedia</item>
     </plurals>
     <string name="versions">Versi</string>
     <string name="logs">Log</string>
-    <string name="versions_title">%1$s: versi</string>
     <string name="versions_none">Belum ada build yang disimpan di GitHub untuk edisi ini (build aplikasi berikutnya akan menambahkannya).</string>
     <string name="versions_hint">15 build terakhir edisi ini disimpan. Kembali ke yang lebih lama: Android hanya mengizinkannya dengan mencopot dulu (atau, dengan root, sambil mempertahankan setelan).</string>
     <string name="install_this">Pasang versi ini</string>
@@ -148,7 +144,6 @@
     <string name="zips_less">Lebih sedikit</string>
     <string name="previous">Sebelumnya</string>
     <string name="next">Berikutnya</string>
-    <string name="details_screenshots">Tangkapan layar</string>
     <string name="zips_incompatible">Bukan untuk perangkat ini (%1$s; dibuat untuk %2$s).</string>
     <string name="zips_flash">Flash dengan TWRP</string>
     <string name="zips_write_image">Tulis ke %1$s sekarang</string>
@@ -172,17 +167,12 @@
     <string name="not_installed_short">tidak terpasang</string>
     <string name="set_notify_transfers">Notifikasi unduhan dan pemasangan</string>
     <string name="set_notify_transfers_hint">Progres, kecepatan dan sisa waktu, jeda / lanjutkan, lalu terpasang atau gagal; juga untuk pemasangan di latar belakang.</string>
-    <string name="nav_apps">Aplikasi</string>
-    <string name="nav_updates">Pembaruan</string>
-    <string name="nav_zips">Zip</string>
     <string name="nav_downloads">Unduhan</string>
     <string name="nav_settings">Setelan</string>
     <string name="back">Kembali</string>
     <string name="last_check">Diperiksa %1$s</string>
-    <string name="edition_current">Edisi: %1$s (ubah di Setelan)</string>
     <string name="apps_empty">Belum ada aplikasi di katalog</string>
     <string name="apps_installed">Terpasang (%1$d)</string>
-    <string name="apps_available">Untuk dipasang (%1$d)</string>
     <string name="status_downloading">Mengunduh</string>
     <string name="status_paused">Dijeda</string>
     <string name="status_reboot">Perlu mulai ulang</string>
@@ -192,7 +182,6 @@
     <string name="status_unknown">Tidak ada di GitHub</string>
     <string name="status_up_to_date">Terbaru</string>
     <string name="updates_none">Semua sudah terbaru</string>
-    <string name="updates_none_hint">Periksa lagi dengan tombol di kanan atas.</string>
     <string name="updates_ignored">Pembaruan yang diabaikan (%1$d)</string>
     <string name="details_whats_new">Yang baru</string>
     <string name="details_info">Informasi</string>
@@ -356,11 +345,6 @@
     <string name="catalog_desc_dashcam">Kamera USB, perekaman terus-menerus</string>
     <string name="catalog_desc_kernelsu">Root untuk kernel LibreHU</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Kembali</string>
-    <string name="kit_options">Opsi</string>
-    <string name="kit_on">NYALA</string>
-    <string name="kit_off">MATI</string>
-    <string name="kit_page">Halaman %1$d dari %2$d</string>
     <string name="check_now">Periksa sekarang</string>
     <string name="cars_open_service">Buka LibreHU service</string>
     <string name="store_nav_home">Beranda</string>
@@ -425,7 +409,6 @@
     <string name="install_s5_kernel_todo">Kernel bawaan: %1$s</string>
     <string name="install_s5_lineage_short">Zip di flashdisk USB, dipasang di TWRP</string>
     <string name="install_s5_lineage_text">Unduh zip dari situs, periksa SHA-256-nya, lalu salin ke flashdisk USB. Di TWRP: Wipe › Format Data (pemasangan pertama), Install › zip, Reboot › System. Jangan pernah memformat /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Detail lainnya</string>
     <string name="store_less">Lebih sedikit detail</string>
     <string name="reboot_confirm_text">Musik, navigasi, dan kamera berhenti sampai head unit selesai dimulai ulang.</string>

@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.Text
@@ -46,7 +47,6 @@ import org.librehu.ota.data.FlashZip
 import org.librehu.ota.data.Shot
 import org.librehu.ota.data.ZipIndex
 import org.librehu.ota.data.Zips
-import org.librehu.ota.ui.CarAlertDialog
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.Choices
@@ -102,9 +102,9 @@ fun ZipsPanel() {
     ) {
         item {
             Row(Modifier.fillMaxWidth()) {
-                // Store: the long explanation opens on demand; car styles unchanged.
+                // The long explanation opens on demand.
                 Box(Modifier.weight(1f)) { DimText(stringResource(R.string.zips_hint), 15) }
-                Pill(stringResource(R.string.check), icon = Icons.Default.Refresh, small = true, enabled = !loading) { reload++ }
+                Pill(stringResource(R.string.check), icon = Icons.Default.Refresh, enabled = !loading) { reload++ }
             }
             if (loading || running != null) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
             error?.let { Text(stringResource(R.string.zips_error, it), color = ErrorColor, style = carText(14)) }
@@ -150,7 +150,7 @@ fun ZipsPanel() {
     }
 
     confirm?.let { (z, action) ->
-        CarAlertDialog(
+        AlertDialog(
             onDismissRequest = { confirm = null },
             title = { Text(z.name) },
             text = {
@@ -201,7 +201,7 @@ fun ZipsPanel() {
         )
     }
     if (askReboot) {
-        CarAlertDialog(
+        AlertDialog(
             onDismissRequest = { askReboot = false },
             title = { Text(stringResource(R.string.cfg_reboot_title)) },
             text = { Text(stringResource(R.string.cfg_reboot_text)) },
@@ -312,19 +312,18 @@ private fun ZipCard(
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     val enabled = running == null && z.compatible
-                    Pill(stringResource(R.string.zips_flash), selected = true, enabled = enabled, small = true) { onAction(z, ZipAction.FLASH) }
+                    Pill(stringResource(R.string.zips_flash), selected = true, enabled = enabled) { onAction(z, ZipAction.FLASH) }
                     if (z.imageUrl.isNotEmpty()) {
-                        Pill(stringResource(R.string.zips_write_image, z.partition), enabled = enabled, small = true) { onAction(z, ZipAction.IMAGE) }
+                        Pill(stringResource(R.string.zips_write_image, z.partition), enabled = enabled) { onAction(z, ZipAction.IMAGE) }
                     }
                     if (restore != null) {
-                        Pill(stringResource(R.string.zips_restore), enabled = running == null && restore.compatible, small = true) {
+                        Pill(stringResource(R.string.zips_restore), enabled = running == null && restore.compatible) {
                             onAction(restore, ZipAction.FLASH)
                         }
                     }
                     Pill(
                         stringResource(if (open) R.string.zips_less else R.string.zips_details),
                         icon = if (z.warning.isNotEmpty()) Icons.Default.Warning else Icons.Default.Info,
-                        small = true,
                     ) { onExpand(z.id) }
                 }
             }

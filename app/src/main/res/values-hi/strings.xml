@@ -5,7 +5,6 @@
     <string name="check">जाँचें</string>
     <string name="checking">GitHub पर जाँच हो रही है…</string>
     <string name="never_checked">अभी जाँच नहीं हुई</string>
-    <string name="all_up_to_date">सब कुछ अपडेट है · %1$s</string>
     <string name="check_failed">जाँच विफल: %1$s</string>
     <string name="rate_limited">GitHub की सीमा पूरी (प्रति घंटे 60 जाँचें): %1$s के बाद फिर से</string>
     <string name="update_all">सब अपडेट करें</string>
@@ -31,15 +30,12 @@
     <string name="uninstall_install">अनइंस्टॉल करके इंस्टॉल करें</string>
     <string name="replace_system">/system में बदलें</string>
     <string name="channel_updates">अपडेट</string>
-    <string name="beta_channel">बीटा चैनल</string>
-    <string name="beta_channel_sub">बीटा चैनल: नई सुविधाएँ पहले, बग हो सकते हैं; यह स्थिर संस्करण की जगह लेता है (वही ऐप, वही डेटा)। स्थिर पर लौटने के लिए: अचयनित करें, फिर संस्करण › कोई स्थिर संस्करण।</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d अपडेट उपलब्ध</item>
         <item quantity="other">%1$d अपडेट उपलब्ध</item>
     </plurals>
     <string name="versions">वर्ज़न</string>
     <string name="logs">लॉग</string>
-    <string name="versions_title">%1$s: वर्ज़न</string>
     <string name="versions_none">इस एडिशन का कोई बिल्ड अभी GitHub पर नहीं रखा गया (ऐप का अगला बिल्ड उन्हें जोड़ेगा)।</string>
     <string name="versions_hint">एडिशन के आखिरी 15 बिल्ड रखे जाते हैं। किसी पुराने पर लौटना: Android यह सिर्फ़ पहले अनइंस्टॉल करने पर देता है (या रूट से, सेटिंग्स बचाकर)।</string>
     <string name="install_this">यह वर्ज़न इंस्टॉल करें</string>
@@ -149,7 +145,6 @@
     <string name="zips_less">कम</string>
     <string name="previous">पिछला</string>
     <string name="next">अगला</string>
-    <string name="details_screenshots">स्क्रीनशॉट</string>
     <string name="zips_incompatible">इस डिवाइस के लिए नहीं (%1$s; %2$s के लिए बना)।</string>
     <string name="zips_flash">TWRP से फ़्लैश करें</string>
     <string name="zips_write_image">अभी %1$s में लिखें</string>
@@ -174,17 +169,12 @@
     <string name="not_installed_short">इंस्टॉल नहीं</string>
     <string name="set_notify_transfers">डाउनलोड और इंस्टॉल की सूचनाएँ</string>
     <string name="set_notify_transfers_hint">प्रगति, गति और बचा समय, रोकें / जारी रखें, फिर इंस्टॉल हुआ या विफल; बैकग्राउंड इंस्टॉल के लिए भी।</string>
-    <string name="nav_apps">ऐप</string>
-    <string name="nav_updates">अपडेट</string>
-    <string name="nav_zips">zip</string>
     <string name="nav_downloads">डाउनलोड</string>
     <string name="nav_settings">सेटिंग्स</string>
     <string name="back">वापस</string>
     <string name="last_check">%1$s को जाँचा गया</string>
-    <string name="edition_current">एडिशन: %1$s (सेटिंग्स में बदलें)</string>
     <string name="apps_empty">कैटलॉग में अभी कोई ऐप नहीं</string>
     <string name="apps_installed">इंस्टॉल हैं (%1$d)</string>
-    <string name="apps_available">इंस्टॉल करने के लिए (%1$d)</string>
     <string name="status_downloading">डाउनलोड हो रहा है</string>
     <string name="status_paused">रुका हुआ</string>
     <string name="status_reboot">रीस्टार्ट ज़रूरी</string>
@@ -194,7 +184,6 @@
     <string name="status_unknown">GitHub पर नहीं</string>
     <string name="status_up_to_date">अपडेट है</string>
     <string name="updates_none">सब कुछ अपडेट है</string>
-    <string name="updates_none_hint">ऊपर दाईं ओर के बटन से फिर जाँचें।</string>
     <string name="updates_ignored">अनदेखे अपडेट (%1$d)</string>
     <string name="details_whats_new">नया क्या है</string>
     <string name="details_info">जानकारी</string>
@@ -358,11 +347,6 @@
     <string name="catalog_desc_dashcam">USB कैमरे, लगातार रिकॉर्डिंग</string>
     <string name="catalog_desc_kernelsu">LibreHU कर्नेल के लिए रूट</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">वापस</string>
-    <string name="kit_options">विकल्प</string>
-    <string name="kit_on">चालू</string>
-    <string name="kit_off">बंद</string>
-    <string name="kit_page">पृष्ठ %1$d / %2$d</string>
     <string name="check_now">अभी जाँचें</string>
     <string name="cars_open_service">LibreHU service खोलें</string>
     <string name="store_nav_home">होम</string>
@@ -427,7 +411,6 @@
     <string name="install_s5_kernel_todo">मूल कर्नेल: %1$s</string>
     <string name="install_s5_lineage_short">USB ड्राइव पर zip, TWRP में इंस्टॉल</string>
     <string name="install_s5_lineage_text">साइट से zip डाउनलोड करें, उसका SHA-256 जाँचें और USB ड्राइव पर कॉपी करें। TWRP में: Wipe › Format Data (पहली बार), Install › zip, Reboot › System। /vendor को कभी फ़ॉर्मैट न करें।</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">अधिक जानकारी</string>
     <string name="store_less">कम जानकारी</string>
     <string name="reboot_confirm_text">हेड यूनिट के दोबारा शुरू होने तक संगीत, नेविगेशन और कैमरा रुक जाएँगे।</string>

@@ -4,7 +4,6 @@
     <string name="check">Check</string>
     <string name="checking">Checking GitHub…</string>
     <string name="never_checked">Not checked yet</string>
-    <string name="all_up_to_date">Everything is up to date · %1$s</string>
     <string name="check_failed">Check failed: %1$s</string>
     <string name="rate_limited">GitHub limit reached (60 checks an hour): again after %1$s</string>
     <string name="update_all">Update all</string>
@@ -30,15 +29,12 @@
     <string name="uninstall_install">Uninstall and install</string>
     <string name="replace_system">Replace in /system</string>
     <string name="channel_updates">Updates</string>
-    <string name="beta_channel">Beta channel</string>
-    <string name="beta_channel_sub">Beta channel: new features first, may have bugs; it replaces the stable version (same app, same data). Back to stable: untick, then Versions › a stable build.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d update available</item>
         <item quantity="other">%1$d updates available</item>
     </plurals>
     <string name="versions">Versions</string>
     <string name="logs">Logs</string>
-    <string name="versions_title">%1$s: versions</string>
     <string name="versions_none">No build kept on GitHub for this edition yet (the next build of the app adds them).</string>
     <string name="versions_hint">The last 15 builds of the edition are kept. Going back to an older one: Android only allows it by uninstalling first (or, as root, keeping the settings).</string>
     <string name="install_this">Install this version</string>
@@ -148,7 +144,6 @@
     <string name="zips_less">Less</string>
     <string name="previous">Previous</string>
     <string name="next">Next</string>
-    <string name="details_screenshots">Screenshots</string>
     <string name="zips_incompatible">Not for this device (%1$s; made for %2$s).</string>
     <string name="zips_flash">Flash with TWRP</string>
     <string name="zips_write_image">Write to %1$s now</string>
@@ -173,17 +168,12 @@
     <string name="not_installed_short">not installed</string>
     <string name="set_notify_transfers">Download and install notifications</string>
     <string name="set_notify_transfers_hint">Progress, speed and time left, pause / resume, then installed or failed; also for the background installs.</string>
-    <string name="nav_apps">Apps</string>
-    <string name="nav_updates">Updates</string>
-    <string name="nav_zips">Zips</string>
     <string name="nav_downloads">Downloads</string>
     <string name="nav_settings">Settings</string>
     <string name="back">Back</string>
     <string name="last_check">Checked %1$s</string>
-    <string name="edition_current">Edition: %1$s (Settings to change it)</string>
     <string name="apps_empty">No app in the catalogue yet</string>
     <string name="apps_installed">Installed (%1$d)</string>
-    <string name="apps_available">To install (%1$d)</string>
     <string name="status_downloading">Downloading</string>
     <string name="status_paused">Paused</string>
     <string name="status_reboot">Restart needed</string>
@@ -193,7 +183,6 @@
     <string name="status_unknown">Not on GitHub</string>
     <string name="status_up_to_date">Up to date</string>
     <string name="updates_none">Everything is up to date</string>
-    <string name="updates_none_hint">Check again with the button at the top right.</string>
     <string name="updates_ignored">Ignored updates (%1$d)</string>
     <string name="details_whats_new">What\'s new</string>
     <string name="details_info">Information</string>
@@ -357,11 +346,6 @@
     <string name="catalog_desc_dashcam">USB cameras, continuous recording</string>
     <string name="catalog_desc_kernelsu">Root for the LibreHU kernel</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Back</string>
-    <string name="kit_options">Options</string>
-    <string name="kit_on">ON</string>
-    <string name="kit_off">OFF</string>
-    <string name="kit_page">Page %1$d of %2$d</string>
     <string name="check_now">Check now</string>
     <string name="cars_open_service">Open LibreHU service</string>
     <string name="store_nav_home">Home</string>
@@ -426,7 +410,6 @@
     <string name="install_s5_kernel_todo">Stock kernel: %1$s</string>
     <string name="install_s5_lineage_short">Zip on a USB drive, installed in TWRP</string>
     <string name="install_s5_lineage_text">Download the zip from the site, check its SHA-256 and copy it to a USB drive. In TWRP: Wipe › Format Data (first install), Install › the zip, Reboot › System. Never format /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">More details</string>
     <string name="store_less">Fewer details</string>
     <string name="reboot_confirm_text">Music, navigation and the camera stop until the head unit has restarted.</string>

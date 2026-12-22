@@ -4,6 +4,8 @@ package org.librehu.ota.ui.store
 
 import android.content.Context
 import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
@@ -19,14 +21,12 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.TextStyle
@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import org.librehu.ota.R
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.CarPalette
+import org.librehu.ota.ui.CarThemeState
 
 /*
  * The store look of LibreHU Apps (DESIGN_RULES.md at the root of the repository): Material 3 Expressive, laid out like
@@ -68,7 +69,7 @@ object Layout {
     val listColumnMin: Dp = 420.dp
 }
 
-/** Width of the focus outline (steering-wheel and front keys), as in the LibreHU kit. */
+/** Width of the focus outline (steering-wheel and front keys). */
 val FocusRing: Dp = 3.dp
 
 /** Corner radius scale of Material 3 Expressive (m3.material.io, Shape › Corner radius scale). */
@@ -108,7 +109,7 @@ object Group {
 /** Sizes that differ between the head unit and a phone or tablet. */
 @Immutable
 data class StoreDims(
-    /** On the head unit: car minimums (headunit-car-ux). */
+    /** On the head unit: car minimums (car use). */
     val car: Boolean,
     /** Smallest touch target: 76 dp in the car (Design for Driving), 48 dp elsewhere (Material). */
     val target: Dp,
@@ -151,9 +152,6 @@ data class StoreDims(
 
 val LocalStoreDims = staticCompositionLocalOf { StoreDims.Phone }
 
-/** True under [StoreTheme]: the pages shared with the car styles then take the store's type scale and targets. */
-val LocalInStore = staticCompositionLocalOf { false }
-
 /**
  * The head unit: LibreHU-service or the stock Jancar services installed, or an Autochips AC8257 / AC8227L board.
  * Elsewhere (phone, tablet) the store keeps Material's sizes, which are already readable at arm's length.
@@ -166,7 +164,7 @@ fun isHeadUnit(context: Context): Boolean {
     return "ac8257" in ids || "ac8227" in ids
 }
 
-private val SeedDark =
+internal val SeedDark =
     darkColorScheme(
         primary = Color(0xFF94CDF7),
         onPrimary = Color(0xFF00344F),
@@ -243,26 +241,22 @@ private val SeedLight =
     )
 
 /**
- * [base] with its primary roles taken from the launcher's [accent] (as in LibreHU-service): the accent on a dark
- * theme, a darker shade on a light one so text on it stays readable, containers mixed with the surface.
+ * The app's colours: the launcher's [accent] first (the user chose it for all LibreHU apps; every role follows it, see
+ * [accentScheme]), else the wallpaper's where the system has them ([dynamic]: Android 12 and later), else the seed
+ * scheme.
  */
-private fun withAccent(
-    base: ColorScheme,
-    accent: Color,
+internal fun appScheme(
+    context: Context,
     dark: Boolean,
+    accent: Int,
+    dynamic: Boolean = Build.VERSION.SDK_INT >= 31,
 ): ColorScheme {
-    val primary = if (dark) accent else lerp(accent, Color.Black, 0.35f)
-    val onPrimary = if (primary.luminance() > 0.45f) Color.Black else Color.White
-    val container = lerp(accent, base.surface, if (dark) 0.62f else 0.78f)
-    val onContainer = if (dark) lerp(accent, Color.White, 0.75f) else lerp(accent, Color.Black, 0.7f)
-    return base.copy(
-        primary = primary,
-        onPrimary = onPrimary,
-        primaryContainer = container,
-        onPrimaryContainer = onContainer,
-        inversePrimary = if (dark) lerp(accent, Color.Black, 0.35f) else accent,
-        surfaceTint = primary,
-    )
+    val seed = if (dark) SeedDark else SeedLight
+    return when {
+        accent != 0 -> accentScheme(seed, Color(accent), dark)
+        dynamic -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        else -> seed
+    }
 }
 
 private fun flex(w: Int) = Font(R.font.google_sans_flex, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
@@ -275,7 +269,7 @@ private val PhoneTypography: Typography = Typography().withFamily(GoogleSansFlex
 
 /**
  * The same scale enlarged for a screen read from the driver's seat: body 24 sp, nothing under 20 sp
- * (headunit-car-ux). Weights, emphasized weights and letter spacing stay Material's.
+ * (car use). Weights, emphasized weights and letter spacing stay Material's.
  */
 private val CarTypography: Typography =
     Typography().withFamily(GoogleSansFlex).let { t ->
@@ -350,64 +344,31 @@ private fun Typography.withFamily(family: FontFamily): Typography =
     )
 
 /**
- * The store's theme over [content]. Colours: the launcher's light / dark and accent ([CarColors.source]), the
- * wallpaper's scheme on Android 12+ when the launcher gives no accent, the seed scheme otherwise. While shown, the
- * pages shared with the car styles (zips, settings…) read the same colours through [CarColors.store].
+ * The store's theme over [content]: light / dark and accent of LibreHU Launcher ([CarThemeState]), see [appScheme].
+ * Its colours are also in [CarColors], for the pages that read them there.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun StoreTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val preview = LocalInspectionMode.current
-    val source = CarColors.source
-    val dark = source.dark
-    val default = if (dark) CarPalette.DEFAULT_ACCENT_DARK else CarPalette.DEFAULT_ACCENT_LIGHT
-    val accent = source.accent.takeIf { it != default }
-    val scheme =
-        remember(dark, accent, preview) {
-            val base =
-                when {
-                    Build.VERSION.SDK_INT >= 31 && !preview -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-                    dark -> SeedDark
-                    else -> SeedLight
-                }
-            if (accent != null) withAccent(base, accent, dark) else base
-        }
+    val dark = CarThemeState.dark
+    val accent = CarThemeState.accent
+    val scheme = remember(dark, accent, preview) { appScheme(context, dark, accent, dynamic = Build.VERSION.SDK_INT >= 31 && !preview) }
     val car = remember { !preview && isHeadUnit(context) }
-    val palette =
-        remember(scheme, dark) {
-            CarPalette(
-                dark = dark,
-                background = scheme.surface,
-                surface = scheme.surfaceContainer,
-                surfaceHigh = scheme.surfaceContainerHighest,
-                accent = scheme.primary,
-                onAccent = scheme.onPrimary,
-                text = scheme.onSurface,
-                textDim = scheme.onSurfaceVariant,
-            )
-        }
-    DisposableEffect(palette) {
-        CarColors.store = palette
-        onDispose { CarColors.store = null }
-    }
-    // Edge-to-edge while the store is shown (Android's and Material's rule): the bars draw over the app, the store's
-    // app bars and navigation take the insets. Back to the system bars for the car styles, whose frames are fixed.
-    val activity = context as? androidx.activity.ComponentActivity
-    DisposableEffect(activity, dark) {
-        activity?.let { a ->
-            val style =
-                if (dark) {
-                    androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-                } else {
-                    androidx.activity.SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
-                }
-            a.enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
-        }
-        onDispose { activity?.window?.let { androidx.core.view.WindowCompat.setDecorFitsSystemWindows(it, true) } }
+    val palette = remember(scheme, dark) { CarPalette.from(scheme, dark) }
+    // Set before the content reads it: no frame in the old colours.
+    if (CarColors.palette != palette) CarColors.palette = palette
+    // Edge-to-edge (Android's and Material's rule): the bars draw over the app, the app bars and the navigation take
+    // the insets; the bars' icons follow the theme.
+    val activity = context as? ComponentActivity
+    LaunchedEffect(activity, dark) {
+        val clear = android.graphics.Color.TRANSPARENT
+        val style = if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear)
+        activity?.enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
     }
     val dims = if (car) StoreDims.Car else StoreDims.Phone
-    CompositionLocalProvider(LocalStoreDims provides dims, LocalInStore provides true) {
+    CompositionLocalProvider(LocalStoreDims provides dims) {
         MaterialExpressiveTheme(
             colorScheme = scheme,
             motionScheme = MotionScheme.expressive(),

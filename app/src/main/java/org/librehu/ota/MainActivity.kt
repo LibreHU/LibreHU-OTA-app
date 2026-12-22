@@ -4,11 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.ui.graphics.Color
 import org.librehu.ota.data.AppRepository
-import org.librehu.ota.ui.CarColors
-import org.librehu.ota.ui.CarPalette
-import org.librehu.ota.ui.CarTheme
 import org.librehu.ota.ui.OtaApp
 import org.librehu.ota.ui.ThemeFollower
 
@@ -16,20 +12,15 @@ import org.librehu.ota.ui.ThemeFollower
 class MainActivity : ComponentActivity() {
     /** A click on each tap, the sound chosen in LibreHU Launcher (see KeyClick). */
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
-        org.librehu.ota.ui.KeyClick.onTouch(this, ev, org.librehu.ota.ui.RetroLook.clickSound)
+        org.librehu.ota.ui.KeyClick.onTouch(this, ev, org.librehu.ota.ui.KeyClick.chosen)
         return super.dispatchTouchEvent(ev)
     }
 
-    private val theme =
-        lazy {
-            ThemeFollower(this) { dark, accent ->
-                CarColors.palette = CarPalette.of(dark, if (accent != 0) Color(accent) else null)
-            }
-        }
+    private lateinit var theme: ThemeFollower
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        theme.value.start()
+        theme = ThemeFollower(this).also { it.start() }
         CheckJob.schedule(this)
         org.librehu.ota.ui.setup.QuickSetupState
             .load(this)
@@ -45,7 +36,7 @@ class MainActivity : ComponentActivity() {
             getSystemService(android.net.ConnectivityManager::class.java)?.registerDefaultNetworkCallback(network)
         }
         readLaunch(intent)
-        setContent { CarTheme { OtaApp(repo, ::open) } }
+        setContent { OtaApp(repo, ::open) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -74,7 +65,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         runCatching { getSystemService(android.net.ConnectivityManager::class.java)?.unregisterNetworkCallback(network) }
-        theme.value.stop()
+        theme.stop()
         super.onDestroy()
     }
 

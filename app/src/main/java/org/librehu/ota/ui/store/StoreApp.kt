@@ -103,7 +103,7 @@ private object Sub {
  * LibreHU Apps laid out as an app store (Material 3 Expressive): five destinations in an adaptive navigation (wide
  * rail with labels on the head unit, the default of Material's navigation suite elsewhere: bar on a phone, rail on a
  * tablet), an app's page over them, the running downloads in a bar under every page. The install engine
- * ([AppRepository]) is the one of the car styles: only the screens differ.
+ * is [AppRepository]. The same whatever the launcher's style, in its light / dark and accent colour (`ThemeFollower`).
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -299,7 +299,7 @@ private fun SystemScreen(
 ) {
     val dims = LocalStoreDims.current
     val install = remember { InstallGuide.applies() }
-    // Restarting cuts music, navigation and the camera: never on one tap (headunit-car-ux).
+    // Restarting cuts music, navigation and the camera: never on one tap (car use).
     var confirm by remember { mutableStateOf<Boolean?>(null) }
     confirm?.let { recovery ->
         val label = stringResource(if (recovery) R.string.reboot_recovery else R.string.reboot)

@@ -66,7 +66,7 @@ fun statusLabel(s: AppState): Pair<String, Boolean> =
 fun installedLine(s: AppState): String = s.installedName?.let { "$it (${s.installedCode})" } ?: stringResource(R.string.not_installed_short)
 
 /** "1.2 → 1.3" when an update is there. */
-fun updateLine(s: AppState): String = "${s.installedName ?: "—"}  →  ${s.release?.versionName ?: "?"}"
+fun updateLine(s: AppState): String = "${s.installedName ?: "—"} → ${s.release?.versionName ?: "?"}"
 
 /**
  * Main action of an app: install / update / open, and while it works its progress (ring with the percentage) with
@@ -77,7 +77,6 @@ fun AppAction(
     s: AppState,
     repo: AppRepository,
     open: (String) -> Unit,
-    small: Boolean = false,
 ) {
     val pkg = s.app.packageName
     when (val t = s.task) {
@@ -107,9 +106,9 @@ fun AppAction(
 
         else ->
             when {
-                s.updateAvailable -> Pill(stringResource(R.string.update), selected = true, small = small) { repo.install(pkg) }
-                s.canInstall -> Pill(stringResource(R.string.install), selected = true, small = small) { repo.install(pkg) }
-                s.installed -> Pill(stringResource(R.string.open), small = small) { open(pkg) }
+                s.updateAvailable -> Pill(stringResource(R.string.update), selected = true) { repo.install(pkg) }
+                s.canInstall -> Pill(stringResource(R.string.install), selected = true) { repo.install(pkg) }
+                s.installed -> Pill(stringResource(R.string.open)) { open(pkg) }
             }
     }
 }

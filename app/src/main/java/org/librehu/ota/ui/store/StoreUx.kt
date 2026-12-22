@@ -60,20 +60,28 @@ import androidx.compose.ui.unit.dp
 import org.librehu.ota.R
 
 /*
- * Helpers from the UX audit of 20/12/2026 (vault: audits/ux-betas-20261220, skill librehu-ui-checklist), the same as
+ * Helpers from the UX audit of 20/12/2026, the same as
  * LibreHU-service's ui/CarUx.kt.
  */
 
-/** Long text: past this many characters, only the first sentence shows until the reader asks for the rest. */
-const val LONG_TEXT = 140
+/** The most a driver reads at once (Google Design for Driving: 120 characters): past it, the rest is on demand. */
+internal const val LONG_TEXT = 120
 
-/** First sentence of [text] and the rest, or (text, null) when it is short (sentence ends of the 20 languages). */
-fun splitLong(text: String): Pair<String, String?> {
-    if (text.length <= LONG_TEXT) return text to null
-    val end = Regex("""[.!?。！？।](\s|$)""").find(text, 20)?.range?.first?.plus(1)
-    if (end != null && end <= 240 && end < text.length - 10) return text.substring(0, end).trim() to text.substring(end).trim()
-    val cut = text.lastIndexOf(' ', 120)
-    return if (cut > 40) text.substring(0, cut).trim() + " …" to text.substring(cut + 1).trim() else text to null
+private val SENTENCE_END = Regex("""[.!?।](?=\s)|[。！？]""")
+private val CLAUSE_ENDS = listOf(Regex("""\s?[:;](?=\s)|[：；]"""), Regex("""\s?[(（]"""), Regex(""",(?=\s)|[，、]"""))
+
+/**
+ * The start of [text], [LONG_TEXT] characters at most, and whether there is more: cut after a sentence, else before a
+ * colon, a bracket or a comma (punctuation of the 20 languages), else between two words.
+ */
+internal fun splitLong(text: String): Pair<String, Boolean> {
+    if (text.length <= LONG_TEXT) return text to false
+    SENTENCE_END.findAll(text).map { it.range.last + 1 }.lastOrNull { it in 20..LONG_TEXT }?.let { return text.substring(0, it) to true }
+    for (clause in CLAUSE_ENDS) {
+        clause.findAll(text).map { it.range.first }.lastOrNull { it in 40..LONG_TEXT }?.let { return text.substring(0, it).trim() to true }
+    }
+    val cut = text.lastIndexOf(' ', LONG_TEXT - 2).takeIf { it > 40 } ?: (LONG_TEXT - 2)
+    return text.substring(0, cut).trim() + " …" to true
 }
 
 /** A long explanation shown by its first sentence; the whole block (the touch target at least) opens the rest. */
@@ -83,8 +91,8 @@ fun LongText(
     style: TextStyle,
     color: Color,
 ) {
-    val (head, rest) = remember(text) { splitLong(text) }
-    if (rest == null) {
+    val (head, more) = remember(text) { splitLong(text) }
+    if (!more) {
         Text(text, style = style, color = color)
         return
     }
@@ -161,7 +169,7 @@ fun FitGroup(
                 if (connected) {
                     Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) { for (i in 0 until n) item(i, true) }
                 } else if (fallback != null) {
-                    // Too wide for one line: the caller's drop-down list (control 25 of librehu-ui-checklist).
+                    // Too wide for one line: the caller's drop-down list.
                     fallback()
                 } else {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.sm), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
@@ -220,8 +228,7 @@ fun StoreTabs(
 }
 
 /**
- * A choice among many (more than 4, or too wide for one line): a Material 3 Expressive drop-down list (control 25 of
- * librehu-ui-checklist). The field shows the value in use; the menu lists the choices with the Expressive item shapes
+ * A choice among many (more than 4, or too wide for one line): a Material 3 Expressive drop-down list. The field shows the value in use; the menu lists the choices with the Expressive item shapes
  * and ticks the chosen one; items at the store's touch height.
  */
 @OptIn(ExperimentalMaterial3Api::class)

@@ -50,6 +50,18 @@ object KeyClick {
     /** No sound. */
     const val OFF = "off"
 
+    /** The sound to play on taps, as last published by the launcher (see [follow]). */
+    var chosen: String = "soft_modern"
+        private set
+
+    /** From the launcher's theme: the [click] chosen there, else (older launcher) the default sound of its [style]. */
+    fun follow(
+        click: String?,
+        style: String?,
+    ) {
+        chosen = click ?: default(style ?: "modern")
+    }
+
     /** The sound of a style when none was chosen: modern, retro…, factory, ambient. */
     fun default(style: String): String =
         when {

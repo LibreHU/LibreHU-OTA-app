@@ -79,7 +79,7 @@ import org.librehu.ota.ui.components.working
 val IconShape = RoundedCornerShape(percent = 25)
 
 /**
- * Visible focus for the steering-wheel and front keys (headunit-car-ux): a 3 dp outline in the primary colour around
+ * Visible focus for the steering-wheel and front keys (car use): a 3 dp outline in the primary colour around
  * the element. Goes before `clickable`, so it sees the focus of what follows.
  */
 @Composable
@@ -285,7 +285,7 @@ fun AppRow(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = dims.target),
         leadingContent = { StoreAppIcon(s, dims.rowIcon) },
-        supportingContent = { Text(line, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        supportingContent = { Text(line, maxLines = 3, overflow = TextOverflow.Ellipsis) },
         trailingContent = { Row(verticalAlignment = Alignment.CenterVertically, content = trailing) },
         shapes = ListItemDefaults.shapes(),
         // Transparent: the row takes the colour of what holds it (page, search view); the pressed shape still shows.
@@ -415,7 +415,7 @@ fun DownloadBar(
             StoreAppIcon(first, dims.rowIcon / 4 * 3)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                 val more = if (running.size > 1) "  ·  " + stringResource(R.string.store_downloads_more, running.size - 1) else ""
-                Text(first.app.name + more + (if (compact) percent else ""), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(first.app.name + more + (if (compact) percent else ""), style = MaterialTheme.typography.titleSmall, maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis)
                 when (val t = first.task) {
                     is Task.Downloading -> {
                         if (t.progress >= 0) {
@@ -427,7 +427,7 @@ fun DownloadBar(
                             Transfers.progressText(context, t.progress, t.done, t.total, t.speed, t.etaS),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -510,7 +510,7 @@ fun NavRow(
             if (supporting.isNullOrEmpty()) {
                 null
             } else {
-                // Never cut with "…" (UX audit 20/12/2026): a long text is shortened by its caller.
+                // Never cut with "…": a long text is shortened by its caller.
                 { Text(supporting, style = MaterialTheme.typography.bodyMedium) }
             },
         trailingContent = if (opens) ({ Icon(Symbols.KeyboardArrowRight, null, modifier = Modifier.size(dims.rowArrow)) }) else null,

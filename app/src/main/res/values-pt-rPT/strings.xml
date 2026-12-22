@@ -5,7 +5,6 @@
     <string name="check">Verificar</string>
     <string name="checking">A verificar no GitHub…</string>
     <string name="never_checked">Ainda não verificado</string>
-    <string name="all_up_to_date">Tudo atualizado · %1$s</string>
     <string name="check_failed">Falha na verificação: %1$s</string>
     <string name="rate_limited">Limite do GitHub atingido (60 verificações por hora): de novo após %1$s</string>
     <string name="update_all">Atualizar tudo</string>
@@ -31,15 +30,12 @@
     <string name="uninstall_install">Desinstalar e instalar</string>
     <string name="replace_system">Substituir em /system</string>
     <string name="channel_updates">Atualizações</string>
-    <string name="beta_channel">Canal beta</string>
-    <string name="beta_channel_sub">Canal beta: novidades primeiro, pode ter erros; substitui a versão estável (mesma app, mesmos dados). Voltar à estável: desmarque e depois Versões › uma versão estável.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d atualização disponível</item>
         <item quantity="other">%1$d atualizações disponíveis</item>
     </plurals>
     <string name="versions">Versões</string>
     <string name="logs">Registos</string>
-    <string name="versions_title">%1$s: versões</string>
     <string name="versions_none">Ainda nenhuma compilação guardada no GitHub para esta edição (a próxima compilação da aplicação adiciona-as).</string>
     <string name="versions_hint">São guardadas as 15 últimas compilações da edição. Voltar a uma mais antiga: o Android só o permite desinstalando primeiro (ou, como root, mantendo as definições).</string>
     <string name="install_this">Instalar esta versão</string>
@@ -149,7 +145,6 @@
     <string name="zips_less">Menos</string>
     <string name="previous">Anterior</string>
     <string name="next">Seguinte</string>
-    <string name="details_screenshots">Capturas de ecrã</string>
     <string name="zips_incompatible">Não é para este dispositivo (%1$s; feito para %2$s).</string>
     <string name="zips_flash">Instalar com o TWRP</string>
     <string name="zips_write_image">Escrever em %1$s agora</string>
@@ -174,17 +169,12 @@
     <string name="not_installed_short">não instalada</string>
     <string name="set_notify_transfers">Notificações de transferência e instalação</string>
     <string name="set_notify_transfers_hint">Progresso, velocidade e tempo restante, pausa / retoma, depois instalado ou falhou; também para as instalações em segundo plano.</string>
-    <string name="nav_apps">Aplicações</string>
-    <string name="nav_updates">Atualizações</string>
-    <string name="nav_zips">Zips</string>
     <string name="nav_downloads">Transferências</string>
     <string name="nav_settings">Definições</string>
     <string name="back">Voltar</string>
     <string name="last_check">Verificado %1$s</string>
-    <string name="edition_current">Edição: %1$s (mude-a nas Definições)</string>
     <string name="apps_empty">Ainda nenhuma aplicação no catálogo</string>
     <string name="apps_installed">Instaladas (%1$d)</string>
-    <string name="apps_available">Por instalar (%1$d)</string>
     <string name="status_downloading">A transferir</string>
     <string name="status_paused">Em pausa</string>
     <string name="status_reboot">Reinício necessário</string>
@@ -194,7 +184,6 @@
     <string name="status_unknown">Ausente do GitHub</string>
     <string name="status_up_to_date">Atualizada</string>
     <string name="updates_none">Tudo atualizado</string>
-    <string name="updates_none_hint">Verifique de novo com o botão no canto superior direito.</string>
     <string name="updates_ignored">Atualizações ignoradas (%1$d)</string>
     <string name="details_whats_new">Novidades</string>
     <string name="details_info">Informações</string>
@@ -358,11 +347,6 @@
     <string name="catalog_desc_dashcam">Câmaras USB, gravação contínua</string>
     <string name="catalog_desc_kernelsu">Root para o kernel LibreHU</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Voltar</string>
-    <string name="kit_options">Opções</string>
-    <string name="kit_on">SIM</string>
-    <string name="kit_off">NÃO</string>
-    <string name="kit_page">Página %1$d de %2$d</string>
     <string name="check_now">Verificar agora</string>
     <string name="cars_open_service">Abrir LibreHU service</string>
     <string name="store_nav_home">Início</string>
@@ -427,7 +411,6 @@
     <string name="install_s5_kernel_todo">Kernel original: %1$s</string>
     <string name="install_s5_lineage_short">Zip numa pen USB, instalado no TWRP</string>
     <string name="install_s5_lineage_text">Transfira o zip do site, verifique o SHA-256 e copie-o para uma pen USB. No TWRP: Wipe › Format Data (primeira instalação), Install › o zip, Reboot › System. Nunca formate o /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Mais detalhes</string>
     <string name="store_less">Menos detalhes</string>
     <string name="reboot_confirm_text">A música, a navegação e a câmara param até o autorrádio reiniciar.</string>

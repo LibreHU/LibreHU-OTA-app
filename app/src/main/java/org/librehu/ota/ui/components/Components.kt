@@ -3,16 +3,11 @@
 package org.librehu.ota.ui.components
 
 import android.content.Context
-import android.graphics.drawable.Drawable
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,10 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
@@ -35,7 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -55,13 +46,11 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.ParentDataModifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -73,29 +62,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
 import org.librehu.ota.R
-import org.librehu.ota.data.AppState
 import org.librehu.ota.data.RateLimitException
 import org.librehu.ota.ui.CarColors
-import org.librehu.ota.ui.FactoryListTitle
-import org.librehu.ota.ui.KIT_TARGET
-import org.librehu.ota.ui.KitLight
-import org.librehu.ota.ui.RetroLook
-import org.librehu.ota.ui.StyledPill
-import org.librehu.ota.ui.StyledSwitchRow
-import org.librehu.ota.ui.carPanel
-import org.librehu.ota.ui.carStyled
-import org.librehu.ota.ui.kitFocus
-import org.librehu.ota.ui.kitSelected
 import org.librehu.ota.ui.store.Group
-import org.librehu.ota.ui.store.LocalInStore
 import org.librehu.ota.ui.store.LocalStoreDims
 import org.librehu.ota.ui.store.Space
-import org.librehu.ota.ui.store.StoreAppIcon
 import org.librehu.ota.ui.store.Symbols
 import org.librehu.ota.ui.store.storeFocus
 import java.text.DateFormat
@@ -103,13 +77,11 @@ import java.time.Instant
 import java.util.Date
 
 /**
- * Text style for a size given in sp by the pages shared with the car styles. In the store (Material 3 Expressive) the
- * size picks a role of the type scale, so the head unit gets its car scale (nothing under 20 sp) and a phone
- * Material's; in the launcher's car styles the size stays as it is.
+ * Role of the Material 3 Expressive type scale for a size in sp, so the head unit gets its car scale (nothing under
+ * 20 sp) and a phone Material's.
  */
 @Composable
 fun carText(sp: Int): TextStyle {
-    if (!LocalInStore.current) return LocalTextStyle.current.merge(TextStyle(fontSize = sp.sp))
     val t = MaterialTheme.typography
     val role =
         when {
@@ -131,33 +103,22 @@ fun carText(sp: Int): TextStyle {
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun Modifier.storeTarget(): Modifier = if (LocalInStore.current && LocalStoreDims.current.car) size(IconButtonDefaults.mediumContainerSize()) else this
+fun Modifier.storeTarget(): Modifier = if (LocalStoreDims.current.car) size(IconButtonDefaults.mediumContainerSize()) else this
 
 /**
- * Red of errors and amber of warnings. Car styles: the light shades of their dark screens. Store: the scheme's error
- * colour, and an amber that stays readable on a light theme (#B45309, 5:1 on white; headunit-car-ux).
+ * Red of errors (the scheme's) and amber of warnings, one that stays readable on a light theme (#B45309, 5:1 on
+ * white).
  */
 val ErrorColor: Color
-    @Composable get() = if (LocalInStore.current) MaterialTheme.colorScheme.error else Color(0xFFF28B82)
+    @Composable get() = MaterialTheme.colorScheme.error
 val WarningColor: Color
-    @Composable get() = if (LocalInStore.current && !CarColors.palette.dark) Color(0xFFB45309) else Color(0xFFFDD663)
-
-/** [AppIcon] of an app of the list: its store icon in the store (also when not installed), Android's otherwise. */
-@Composable
-fun AppIcon(
-    s: AppState,
-    size: Dp = 56.dp,
-) {
-    if (LocalInStore.current) StoreAppIcon(s, size) else AppIcon(s.app.packageName, s.installed, size)
-}
+    @Composable get() = if (CarColors.palette.dark) Color(0xFFFDD663) else Color(0xFFB45309)
 
 /**
- * Rounded block, Android Auto style. [onClick] makes the whole card a touch target. [title] heads the card: inside it
- * in the car styles (as before), above it in the store.
- *
- * Store (as LibreHU-service, the grouped lists of Android 16 Settings): with a [title], the header then a block whose
- * every direct child is a row (rounded outside, nearly square between rows, 2 dp apart, 88 dp in the car); without, one
- * row of its own. Put the parts of one setting in a [Setting] to keep them on one row.
+ * A block of a page, as LibreHU-service draws them (the grouped lists of Android 16 Settings). With a [title]: the
+ * header, then a block whose every direct child is a row (rounded outside, nearly square between rows, 2 dp apart,
+ * 88 dp in the car); without: one row of its own, a touch target when [onClick] is given. Put the parts of one setting
+ * in a [Setting] to keep them on one row.
  */
 @Composable
 fun Card(
@@ -166,36 +127,18 @@ fun Card(
     title: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    if (LocalInStore.current) {
-        if (title != null) {
-            Column(modifier.fillMaxWidth()) {
-                SectionTitle(title, Modifier.padding(top = Space.sm, bottom = Space.sm).semantics { heading() })
-                val scope = this
-                StoreGroup { scope.content() }
-            }
-        } else {
-            StoreBlock(modifier, onClick, content)
-        }
-        return
-    }
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .carPanel(24.dp)
-                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        if (title != null) SectionTitle(title)
-        content()
+    if (title == null) return StoreBlock(modifier, onClick, content)
+    Column(modifier.fillMaxWidth()) {
+        SectionTitle(title, Modifier.padding(top = Space.sm, bottom = Space.sm).semantics { heading() })
+        val scope = this
+        StoreGroup { scope.content() }
     }
 }
 
-/** The parts of one setting (label, choices, hint…): one row of a store block, a plain column in the car styles. */
+/** The parts of one setting (label, choices, hint…): one row of a block. */
 @Composable
 fun Setting(content: @Composable ColumnScope.() -> Unit) =
-    Column(verticalArrangement = Arrangement.spacedBy(if (LocalInStore.current) Space.sm else 10.dp), content = content)
+    Column(verticalArrangement = Arrangement.spacedBy(Space.sm), content = content)
 
 /** True inside a row of a store block: texts there take the row's styles, no extra margins. */
 private val LocalInRow = staticCompositionLocalOf { false }
@@ -292,59 +235,19 @@ private fun StoreGroup(content: @Composable () -> Unit) {
     }
 }
 
-/** Rounded button: [selected] = accent (the main action), else a quiet surface button. */
+/** Button: filled for the main action or the chosen option ([selected]), tonal otherwise. */
 @Composable
 fun Pill(
     label: String,
     selected: Boolean = false,
     enabled: Boolean = true,
     icon: ImageVector? = null,
-    small: Boolean = false,
-    onClick: () -> Unit,
-) {
-    if (carStyled) return StyledPill(label, selected, icon, enabled, onClick)
-    if (LocalInStore.current) return StorePill(label, selected, enabled, icon, onClick)
-    Row(
-        modifier =
-            Modifier
-                .heightIn(min = KIT_TARGET)
-                .clip(RoundedCornerShape(50))
-                .background(if (selected && enabled) CarColors.Accent else CarColors.SurfaceHigh)
-                .kitFocus().kitSelected(selected)
-                .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-                .padding(horizontal = if (small) 16.dp else 20.dp, vertical = if (small) 8.dp else 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val color =
-            when {
-                selected && enabled -> CarColors.OnAccent
-                enabled -> CarColors.Text
-                else -> CarColors.TextDim
-            }
-        if (icon != null) {
-            Icon(icon, null, tint = color, modifier = Modifier.size(if (small) 20.dp else 22.dp))
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(label, color = color, fontSize = if (small) 15.sp else 17.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-    }
-}
-
-/**
- * Store look of [Pill]: a filled button for the main action or the chosen option, a tonal one otherwise; the store's
- * touch target (76 dp on the head unit).
- */
-@Composable
-private fun StorePill(
-    label: String,
-    selected: Boolean,
-    enabled: Boolean,
-    icon: ImageVector?,
     onClick: () -> Unit,
 ) {
     // Material 3 Expressive button size from the spec (M in the car, S else) with its shapes, padding, icon and text
     // sizes; the touch area around it is the store's target (LocalMinimumInteractiveComponentSize).
     val h = LocalStoreDims.current.button
-    val modifier = Modifier.heightIn(min = h).kitSelected(selected)
+    val modifier = Modifier.heightIn(min = h)
     val padding = ButtonDefaults.contentPaddingFor(h)
     val content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
         if (icon != null) {
@@ -361,7 +264,10 @@ private fun StorePill(
     }
 }
 
-/** One choice among a few, as a row of pills. */
+/**
+ * One choice among a few: a Material 3 Expressive button group of connected toggle buttons; a drop-down list when there
+ * are more than 4, or when they do not fit on one line (FitGroup).
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T> Choices(
@@ -369,24 +275,7 @@ fun <T> Choices(
     selected: T,
     onSelect: (T) -> Unit,
 ) {
-    if (LocalInStore.current) return StoreChoices(options, selected, onSelect)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        for ((value, label) in options) Pill(label, selected = value == selected, small = true) { onSelect(value) }
-    }
-}
-
-/**
- * Store look of [Choices]: a Material 3 Expressive button group of toggle buttons (it replaces the segmented button);
- * connected when the options fit on one line, separate buttons over several lines otherwise (FitGroup).
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun <T> StoreChoices(
-    options: List<Pair<T, String>>,
-    selected: T,
-    onSelect: (T) -> Unit,
-) {
-    // More than 4 choices, or too wide for one line: a drop-down list (control 25 of librehu-ui-checklist).
+    // More than 4 choices, or too wide for one line: a drop-down list.
     val dropdown: @Composable () -> Unit = {
         org.librehu.ota.ui.store.StoreDropdown(options, selected, Modifier.fillMaxWidth(), onSelect)
     }
@@ -413,42 +302,27 @@ private fun <T> StoreChoices(
     }
 }
 
-/** Accent-coloured title of a card or a list section. */
+/** Header of a block or a list section (title small, primary), lined up with the text of the rows. */
 @Composable
 fun SectionTitle(
     text: String,
     modifier: Modifier = Modifier,
-) = when {
-    // LibreHU Launcher's car styles: the title over the accent line, or in thin letters.
-    RetroLook.factory -> FactoryListTitle(text, modifier)
-    RetroLook.ambient -> Text(text, color = KitLight, style = carText(21), fontWeight = FontWeight.Light, modifier = modifier)
-    // Store: the block header of LibreHU-service (title small, primary), lined up with the text of the rows.
-    LocalInStore.current ->
-        Text(
-            text,
-            color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.titleSmall,
-            modifier = modifier.padding(start = if (LocalInRow.current) 0.dp else LocalStoreDims.current.rowPadH),
-        )
-    else -> Text(text, color = CarColors.Accent, style = carText(17), fontWeight = FontWeight.Medium, modifier = modifier)
-}
+) = Text(
+    text,
+    color = MaterialTheme.colorScheme.primary,
+    style = MaterialTheme.typography.titleSmall,
+    modifier = modifier.padding(start = if (LocalInRow.current) 0.dp else LocalStoreDims.current.rowPadH),
+)
 
 @Composable
 fun Hint(text: String) = DimText(text, 14)
 
-/** Secondary text at [size] (car scale): in the store a long one opens on demand ([LongText]); car styles unchanged. */
+/** Secondary text at [size] (see [carText]); a long one opens on demand ([org.librehu.ota.ui.store.LongText]). */
 @Composable
 fun DimText(
     text: String,
     size: Int,
-) {
-    // Store: a long explanation opens on demand (first sentence shown); the car styles are unchanged.
-    if (LocalInStore.current) {
-        org.librehu.ota.ui.store.LongText(text, carText(size), CarColors.TextDim)
-    } else {
-        Text(text, color = CarColors.TextDim, style = carText(size))
-    }
-}
+) = org.librehu.ota.ui.store.LongText(text, carText(size), CarColors.TextDim)
 
 @Composable
 fun Body(
@@ -459,7 +333,7 @@ fun Body(
     color = color,
     style = carText(16),
     // In a store row: the row title of LibreHU-service (body large, medium).
-    fontWeight = if (LocalInStore.current && LocalInRow.current) FontWeight.Medium else null,
+    fontWeight = if (LocalInRow.current) FontWeight.Medium else null,
 )
 
 @Composable
@@ -470,34 +344,9 @@ fun SwitchLine(
     enabled: Boolean = true,
     onChange: (Boolean) -> Unit,
 ) {
-    if (carStyled) return StyledSwitchRow(title, hint, checked, enabled, onChange)
-    if (LocalInStore.current && LocalInRow.current) return StoreSwitchRow(title, checked, hint, enabled, onChange)
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).heightIn(min = if (LocalInStore.current) LocalStoreDims.current.target else KIT_TARGET).kitFocus().toggleable(value = checked, enabled = enabled, role = Role.Switch) { onChange(it) },
-    ) {
-        Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
-            Text(title, color = if (enabled) CarColors.Text else CarColors.TextDim, style = carText(if (LocalInStore.current) 16 else 17))
-            if (hint != null) Hint(hint)
-        }
-        Spacer(Modifier.width(12.dp))
-        if (LocalInStore.current) {
-            // Store: Material's switch with its theme colours and the check icon in the thumb when on.
-            Switch(
-                checked = checked,
-                enabled = enabled,
-                onCheckedChange = null,
-                thumbContent = if (checked) ({ Icon(Symbols.Check, null, Modifier.size(SwitchDefaults.IconSize)) }) else null,
-            )
-        } else {
-            Switch(
-                checked = checked,
-                enabled = enabled,
-                onCheckedChange = null,
-                colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
-            )
-        }
-    }
+    val row: @Composable () -> Unit = { StoreSwitchRow(title, checked, hint, enabled, onChange) }
+    // Alone on a page: a block of one row.
+    if (LocalInRow.current) row() else StoreGroup(row)
 }
 
 /**
@@ -560,73 +409,17 @@ fun InfoRow(
     label: String,
     value: String,
 ) {
-    if (LocalInStore.current && LocalInRow.current) {
+    if (LocalInRow.current) {
         Column(Modifier.fillMaxWidth()) {
             Text(label, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
             Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         }
         return
     }
+    // Outside a block: the label takes 40 %, so long labels and values both wrap at a word.
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        // Store: the label takes 40 % (car type scale), so long labels and values both wrap at a word.
-        val labelWidth = if (LocalInStore.current) Modifier.weight(0.4f) else Modifier.width(170.dp)
-        Text(label, color = CarColors.TextDim, style = carText(15), modifier = labelWidth)
-        Text(value, color = CarColors.Text, style = carText(15), modifier = Modifier.weight(if (LocalInStore.current) 0.6f else 1f))
-    }
-}
-
-/** Small coloured label: the state of an app in a list. */
-@Composable
-fun StatusChip(
-    text: String,
-    accent: Boolean,
-) {
-    if (LocalInStore.current) {
-        Text(
-            text,
-            color = if (accent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            style = carText(13),
-            fontWeight = FontWeight.Medium,
-            maxLines = 1,
-        )
-        return
-    }
-    Text(
-        text,
-        color = if (accent) CarColors.OnAccent else CarColors.TextDim,
-        style = carText(13),
-        fontWeight = FontWeight.Medium,
-        maxLines = 1,
-        modifier =
-            Modifier
-                .clip(RoundedCornerShape(50))
-                .background(if (accent) CarColors.Accent else CarColors.SurfaceHigh)
-                .padding(horizontal = 10.dp, vertical = 4.dp),
-    )
-}
-
-/** Icon of an installed app (Android's), or a placeholder. */
-@Composable
-fun AppIcon(
-    packageName: String,
-    installed: Boolean,
-    size: Dp = 56.dp,
-) {
-    val context = LocalContext.current
-    val icon: Drawable? =
-        remember(packageName, installed) {
-            if (installed) runCatching { context.packageManager.getApplicationIcon(packageName) }.getOrNull() else null
-        }
-    val bitmap = remember(icon) { icon?.toBitmap(192, 192)?.asImageBitmap() }
-    Box(
-        Modifier.size(size).clip(RoundedCornerShape(size / 3.5f)).background(CarColors.SurfaceHigh),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (bitmap != null) {
-            Image(bitmap, null, modifier = Modifier.size(size * 0.86f))
-        } else {
-            Icon(Icons.Default.Apps, null, tint = CarColors.TextDim, modifier = Modifier.size(size * 0.55f))
-        }
+        Text(label, color = CarColors.TextDim, style = carText(15), modifier = Modifier.weight(0.4f))
+        Text(value, color = CarColors.Text, style = carText(15), modifier = Modifier.weight(0.6f))
     }
 }
 
@@ -647,7 +440,7 @@ fun EmptyState(
         Icon(icon, null, tint = CarColors.TextDim, modifier = Modifier.size(56.dp))
         Text(title, color = CarColors.Text, style = carText(20), fontWeight = FontWeight.Medium)
         if (text != null) Text(text, color = CarColors.TextDim, style = carText(15), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-        // The button of the action, not a sentence pointing at it (audit 19/12).
+        // The button of the action, not a sentence pointing at it.
         if (action != null) Pill(action, selected = true, onClick = onAction)
     }
 }

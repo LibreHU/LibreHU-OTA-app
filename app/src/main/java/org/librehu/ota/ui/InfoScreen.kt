@@ -61,8 +61,7 @@ private const val INFO_SOURCE = "https://github.com/LibreHU/LibreHU-OTA-app"
 internal val INFO_NOTICES = listOf(
     InfoNotice("Jetpack Compose, AndroidX, Material 3", "Google, The Android Open Source Project", "Apache-2.0", R.raw.licence_apache),
     InfoNotice("Kotlin, kotlinx.coroutines", "JetBrains", "Apache-2.0", R.raw.licence_apache),
-    InfoNotice("Source Sans 3", "Adobe", "SIL OFL 1.1", R.raw.licence_ofl_source_sans),
-    InfoNotice("LibreHU Seg14 (DSEG14)", "keshikan", "SIL OFL 1.1", R.raw.licence_ofl_dseg),
+    InfoNotice("Google Sans Flex", "Google", "SIL OFL 1.1", R.raw.licence_ofl_google_sans_flex),
     InfoNotice("Effect_Tick, KeypressStandard, KeypressSpacebar", "The Android Open Source Project", "Apache-2.0", R.raw.licence_apache),
     InfoNotice("Interface Sounds", "Kenney, Hugo Locurcio", "CC0 1.0", R.raw.licence_cc0_kenney),
 )
@@ -80,7 +79,7 @@ private fun versionOf(context: Context): String = runCatching {
     "${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
 }.getOrDefault("?")
 
-/** The Infos page: in a tab, or over the screen with [InfoDialog]. */
+/** The Infos page. */
 @Composable
 fun InfoContent(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -121,46 +120,6 @@ fun InfoContent(modifier: Modifier = Modifier) {
         }
     }
     shown?.let { (title, res) -> LicenceTextDialog(title, res) { shown = null } }
-}
-
-/** The Infos page inside a screen that already scrolls (no lazy list in it). */
-@Composable
-fun InfoColumn(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val version = remember { versionOf(context) }
-    var shown by remember { mutableStateOf<Pair<String, Int>?>(null) }
-    val agpl = stringResource(R.string.info_licence_text)
-    val terms = stringResource(R.string.info_terms)
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.app_name), color = infoText, style = carText(24), fontWeight = FontWeight.Medium)
-        Text(stringResource(R.string.info_version, version), color = infoDim, style = carText(16))
-        Text(stringResource(R.string.info_based_on), color = infoAccent, style = carText(18), fontWeight = FontWeight.Medium)
-        InfoParagraph(stringResource(R.string.info_copyright))
-        InfoParagraph(stringResource(R.string.info_licence))
-        InfoParagraph(stringResource(R.string.info_source, INFO_SOURCE))
-        InfoParagraph(stringResource(R.string.info_contact))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            InfoChip(agpl) { shown = agpl to R.raw.licence_agpl }
-            InfoChip(terms) { shown = terms to R.raw.licence_terms }
-        }
-        if (INFO_NOTICES.isNotEmpty()) {
-            Text(stringResource(R.string.info_others), color = infoAccent, style = carText(18), fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 12.dp))
-            Text(stringResource(R.string.info_others_hint), color = infoDim, style = carText(15))
-            INFO_NOTICES.forEach { n -> NoticeRow(n) { res -> shown = n.name to res } }
-        }
-    }
-    shown?.let { (title, res) -> LicenceTextDialog(title, res) { shown = null } }
-}
-
-/** Infos over the current screen, for an app without tabs. */
-@Composable
-fun InfoDialog(onDismiss: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Column(Modifier.fillMaxSize().background(infoBackground)) {
-            InfoBar(stringResource(R.string.info_title), onDismiss)
-            InfoContent(Modifier.weight(1f))
-        }
-    }
 }
 
 @Composable

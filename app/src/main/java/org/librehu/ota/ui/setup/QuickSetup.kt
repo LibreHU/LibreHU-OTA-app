@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,7 +32,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,7 +45,6 @@ import org.librehu.ota.data.Edition
 import org.librehu.ota.data.Task
 import org.librehu.ota.install.Root
 import org.librehu.ota.ui.CarColors
-import org.librehu.ota.ui.components.AppIcon
 import org.librehu.ota.ui.components.Body
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.Choices
@@ -53,6 +53,9 @@ import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.Ring
 import org.librehu.ota.ui.components.carText
 import org.librehu.ota.ui.components.statusLabel
+import org.librehu.ota.ui.store.Corner
+import org.librehu.ota.ui.store.StoreAppIcon
+import org.librehu.ota.ui.store.storeFocus
 
 /** Whether the quick setup is shown: at the first start, then from the settings. */
 object QuickSetupState {
@@ -109,7 +112,7 @@ fun QuickSetup(repo: AppRepository) {
                 Text(stringResource(R.string.setup_title), color = CarColors.Text, style = carText(24), fontWeight = FontWeight.Medium)
                 Hint(stringResource(R.string.setup_step, step + 1, 4))
             }
-            Pill(stringResource(R.string.setup_skip), small = true) { QuickSetupState.close(context) }
+            Pill(stringResource(R.string.setup_skip)) { QuickSetupState.close(context) }
         }
         LazyColumn(
             modifier = Modifier.weight(1f),
@@ -158,7 +161,7 @@ fun QuickSetup(repo: AppRepository) {
                                 ),
                             )
                             if (root == false) Hint(stringResource(R.string.setup_root_hint))
-                            if (root != null) Pill(stringResource(R.string.setup_root_again), small = true) { rootCheck++ }
+                            if (root != null) Pill(stringResource(R.string.setup_root_again)) { rootCheck++ }
                         }
                     }
                 2 -> {
@@ -216,29 +219,30 @@ private fun AppChoice(
     checked: Boolean,
     onChange: (Boolean) -> Unit,
 ) {
-    Card(onClick = { onChange(!checked) }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(
-                checked = checked,
-                onCheckedChange = onChange,
-                colors = CheckboxDefaults.colors(checkedColor = CarColors.Accent, checkmarkColor = CarColors.OnAccent),
-            )
-            Spacer(Modifier.width(8.dp))
-            AppIcon(s, 44.dp)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(s.app.name, color = CarColors.Text, style = carText(17))
-                Hint(listOf(s.app.description, statusLabel(s).first, s.release?.versionName.orEmpty()).filter { it.isNotBlank() }.joinToString(" · "))
+    // A Material list item with a check box: the whole row is one switchable control.
+    ListItem(
+        checked = checked,
+        onCheckedChange = onChange,
+        leadingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Checkbox(checked = checked, onCheckedChange = null)
+                StoreAppIcon(s, 44.dp)
             }
-        }
-    }
+        },
+        supportingContent = {
+            Text(listOf(s.app.description, statusLabel(s).first, s.release?.versionName.orEmpty()).filter { it.isNotBlank() }.joinToString(" · "), style = carText(14))
+        },
+        shapes = ListItemDefaults.shapes(shape = Corner.large),
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        modifier = Modifier.fillMaxWidth().storeFocus(Corner.large),
+    ) { Text(s.app.name, style = carText(17)) }
 }
 
 @Composable
 private fun AppProgress(s: AppState) {
     Card {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(s, 44.dp)
+            StoreAppIcon(s, 44.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(s.app.name, color = CarColors.Text, style = carText(17))

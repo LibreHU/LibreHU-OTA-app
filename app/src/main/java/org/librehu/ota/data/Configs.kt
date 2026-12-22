@@ -106,8 +106,8 @@ object Configs {
             }
             val r =
                 when (item.type) {
-                    ConfigType.FILE -> putFile(file.inputStream(), item.dest, item.mode, item.owner)
-                    ConfigType.RECOVERY_ZIP -> flash(file.inputStream(), "${item.id}.zip")
+                    ConfigType.FILE -> file.inputStream().use { putFile(it, item.dest, item.mode, item.owner, file.length()) }
+                    ConfigType.RECOVERY_ZIP -> file.inputStream().use { flash(it, "${item.id}.zip", size = file.length()) }
                 }
             History.add(context, item.name, item.dest.ifEmpty { item.url.substringAfterLast('/') }, r is Outcome.Done, outcomeText(r))
             return r
@@ -126,7 +126,7 @@ object Configs {
     ): Outcome {
         if (!Root.isAvailable()) return Outcome.Failed("root")
         val input = context.contentResolver.openInputStream(uri) ?: return Outcome.Failed("file")
-        val r = input.use { putFile(it, dest, mode, owner) }
+        val r = input.use { putFile(it, dest, mode, owner, sizeOf(context, uri)) }
         History.add(context, uri.lastPathSegment ?: "file", dest, r is Outcome.Done, outcomeText(r))
         return r
     }
@@ -142,7 +142,7 @@ object Configs {
                 if (it.endsWith(".zip")) it else "$it.zip"
             }
         val input = context.contentResolver.openInputStream(uri) ?: return Outcome.Failed("file")
-        val r = input.use { flash(it, name) }
+        val r = input.use { flash(it, name, size = sizeOf(context, uri)) }
         History.add(context, name, "TWRP", r is Outcome.Done, outcomeText(r))
         return r
     }
@@ -157,6 +157,7 @@ object Configs {
         dest: String,
         mode: String,
         owner: String,
+        size: Long,
     ): Outcome {
         if (!dest.startsWith("/") || dest.contains("..") || !Regex("[A-Za-z0-9_./+-]+").matches(dest)) return Outcome.Failed("path")
         if (!Regex("[0-7]{3,4}").matches(mode) || !Regex("[a-z0-9_]+(:[a-z0-9_]+)?").matches(owner)) return Outcome.Failed("mode")
@@ -179,8 +180,9 @@ object Configs {
             esac
             if [ -n "${'$'}direct" ]; then t="${'$'}d"; else rw_open "${'$'}d" || exit ${'$'}?; t="${'$'}RW"; fi
             mkdir -p "${'$'}(dirname "${'$'}t")"
-            cat > "${'$'}t.librehu" && mv -f "${'$'}t.librehu" "${'$'}t" && chmod $mode "${'$'}t" && chown $owner "${'$'}t"
+            cat > "${'$'}t.librehu" && ${whole("\"${'$'}t.librehu\"", size)} && mv -f "${'$'}t.librehu" "${'$'}t" && chmod $mode "${'$'}t" && chown $owner "${'$'}t"
             e=${'$'}?
+            [ ${'$'}e = 0 ] || rm -f "${'$'}t.librehu"
             case "${'$'}ctx" in u:object_r:*) chcon "${'$'}ctx" "${'$'}t" 2>/dev/null ;; *) restorecon "${'$'}t" 2>/dev/null ;; esac
             rw_close
             exit ${'$'}e
@@ -201,16 +203,32 @@ object Configs {
         input: InputStream,
         name: String,
         append: Boolean = false,
+        size: Long = -1,
     ): Outcome {
         val zip = "$FLASH_DIR/$name"
         val redirect = if (append) ">>" else ">"
         val out =
             Root.run(
-                "mkdir -p $FLASH_DIR /cache/recovery && cat > '$zip' && echo 'install $zip' $redirect $ORS && chmod 0644 '$zip' $ORS",
+                "mkdir -p $FLASH_DIR /cache/recovery && cat > '$zip' && ${whole("'$zip'", size)} && echo 'install $zip' $redirect $ORS && chmod 0644 '$zip' $ORS",
                 input,
             ) ?: return Outcome.Failed("su")
         return if (out.exit == 0) Outcome.Done(zip) else Outcome.Failed(out.output.ifEmpty { "exit ${out.exit}" })
     }
+
+    /** Size of a file chosen on the device, -1 when its provider does not say. */
+    private fun sizeOf(
+        context: Context,
+        uri: Uri,
+    ): Long = runCatching { context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1
+
+    /**
+     * Shell test: the file written has the [size] sent. A partition filled up or a root shell that died leaves a cut
+     * file, and `cat` does not always say so: it must not take the place of the good one.
+     */
+    internal fun whole(
+        path: String,
+        size: Long,
+    ): String = if (size < 0) "true" else "{ [ \"${'$'}(wc -c < $path | tr -d ' ')\" = $size ] || { echo 'incomplete copy (no space left?)'; false; }; }"
 
     private fun sha256(f: File): String {
         val md = MessageDigest.getInstance("SHA-256")

@@ -5,7 +5,6 @@
     <string name="check">Verifică</string>
     <string name="checking">Se verifică pe GitHub…</string>
     <string name="never_checked">Neverificat încă</string>
-    <string name="all_up_to_date">Totul este la zi · %1$s</string>
     <string name="check_failed">Verificare eșuată: %1$s</string>
     <string name="rate_limited">Limita GitHub atinsă (60 de verificări pe oră): din nou după %1$s</string>
     <string name="update_all">Actualizează tot</string>
@@ -31,8 +30,6 @@
     <string name="uninstall_install">Dezinstalează și instalează</string>
     <string name="replace_system">Înlocuiește în /system</string>
     <string name="channel_updates">Actualizări</string>
-    <string name="beta_channel">Canal beta</string>
-    <string name="beta_channel_sub">Canal beta: noutăți mai devreme, pot exista erori; înlocuiește versiunea stabilă (aceeași aplicație, aceleași date). Revenire la stabilă: debifează, apoi Versiuni › o versiune stabilă.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d actualizare disponibilă</item>
         <item quantity="few">%1$d actualizări disponibile</item>
@@ -40,7 +37,6 @@
     </plurals>
     <string name="versions">Versiuni</string>
     <string name="logs">Jurnale</string>
-    <string name="versions_title">%1$s: versiuni</string>
     <string name="versions_none">Încă nicio compilare păstrată pe GitHub pentru această ediție (următoarea compilare a aplicației le adaugă).</string>
     <string name="versions_hint">Se păstrează ultimele 15 compilări ale ediției. Revenirea la una mai veche: Android o permite doar după dezinstalare (sau, ca root, păstrând setările).</string>
     <string name="install_this">Instalează această versiune</string>
@@ -150,7 +146,6 @@
     <string name="zips_less">Mai puțin</string>
     <string name="previous">Anterioara</string>
     <string name="next">Următoarea</string>
-    <string name="details_screenshots">Capturi de ecran</string>
     <string name="zips_incompatible">Nu este pentru acest dispozitiv (%1$s; făcut pentru %2$s).</string>
     <string name="zips_flash">Instalează cu TWRP</string>
     <string name="zips_write_image">Scrie acum în %1$s</string>
@@ -176,17 +171,12 @@
     <string name="not_installed_short">neinstalată</string>
     <string name="set_notify_transfers">Notificări de descărcare și instalare</string>
     <string name="set_notify_transfers_hint">Progres, viteză și timp rămas, pauză / reluare, apoi instalată sau eșuată; și pentru instalările în fundal.</string>
-    <string name="nav_apps">Aplicații</string>
-    <string name="nav_updates">Actualizări</string>
-    <string name="nav_zips">Zip-uri</string>
     <string name="nav_downloads">Descărcări</string>
     <string name="nav_settings">Setări</string>
     <string name="back">Înapoi</string>
     <string name="last_check">Verificat %1$s</string>
-    <string name="edition_current">Ediție: %1$s (se schimbă din Setări)</string>
     <string name="apps_empty">Încă nicio aplicație în catalog</string>
     <string name="apps_installed">Instalate (%1$d)</string>
-    <string name="apps_available">De instalat (%1$d)</string>
     <string name="status_downloading">Se descarcă</string>
     <string name="status_paused">În pauză</string>
     <string name="status_reboot">Repornire necesară</string>
@@ -196,7 +186,6 @@
     <string name="status_unknown">Nu e pe GitHub</string>
     <string name="status_up_to_date">La zi</string>
     <string name="updates_none">Totul este la zi</string>
-    <string name="updates_none_hint">Verifică din nou cu butonul din dreapta sus.</string>
     <string name="updates_ignored">Actualizări ignorate (%1$d)</string>
     <string name="details_whats_new">Noutăți</string>
     <string name="details_info">Informații</string>
@@ -360,11 +349,6 @@
     <string name="catalog_desc_dashcam">Camere USB, înregistrare continuă</string>
     <string name="catalog_desc_kernelsu">Root pentru kernelul LibreHU</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Înapoi</string>
-    <string name="kit_options">Opțiuni</string>
-    <string name="kit_on">DA</string>
-    <string name="kit_off">NU</string>
-    <string name="kit_page">Pagina %1$d din %2$d</string>
     <string name="check_now">Verifică acum</string>
     <string name="cars_open_service">Deschide LibreHU service</string>
     <string name="store_nav_home">Acasă</string>
@@ -429,7 +413,6 @@
     <string name="install_s5_kernel_todo">Kernel original: %1$s</string>
     <string name="install_s5_lineage_short">Zip pe un stick USB, instalat în TWRP</string>
     <string name="install_s5_lineage_text">Descarcă zip-ul de pe site, verifică SHA-256 și copiază-l pe un stick USB. În TWRP: Wipe › Format Data (prima instalare), Install › zip-ul, Reboot › System. Nu formata niciodată /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Mai multe detalii</string>
     <string name="store_less">Mai puține detalii</string>
     <string name="reboot_confirm_text">Muzica, navigația și camera se opresc până la repornirea unității.</string>

@@ -1,9 +1,7 @@
 package org.librehu.ota.ui.components
 
-import org.librehu.ota.ui.carShape
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,11 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,7 +36,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
@@ -47,6 +44,8 @@ import org.librehu.ota.R
 import org.librehu.ota.data.Screenshots
 import org.librehu.ota.data.Shot
 import org.librehu.ota.ui.CarColors
+import org.librehu.ota.ui.store.Corner
+import org.librehu.ota.ui.store.storeFocus
 
 /** Image from the network (Screenshots cache), a quiet placeholder until it is there. */
 @Composable
@@ -76,12 +75,10 @@ fun ScreenshotStrip(
     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         itemsIndexed(shots, key = { _, s -> s.url }) { i, s ->
             Column(Modifier.width((height * 16 / 9).dp)) {
-                RemoteImage(
-                    s.url,
-                    480,
-                    Modifier.fillMaxWidth().height(height.dp).clip(carShape(12.dp)).clickable { open = i },
-                    s.caption,
-                )
+                // A Material surface that is a button (ripple, focus ring for the wheel keys, role).
+                Surface(onClick = { open = i }, shape = Corner.medium, modifier = Modifier.fillMaxWidth().height(height.dp).storeFocus(Corner.medium)) {
+                    RemoteImage(s.url, 480, Modifier.fillMaxSize(), s.caption)
+                }
                 if (s.caption.isNotEmpty()) {
                     Text(s.caption, color = CarColors.TextDim, style = carText(12), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
@@ -114,11 +111,11 @@ private fun ScreenshotViewer(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Pill(stringResource(R.string.previous), icon = Icons.AutoMirrored.Filled.ArrowBack, small = true, enabled = i > 0) { i-- }
-                Pill(stringResource(R.string.next), icon = Icons.AutoMirrored.Filled.ArrowForward, small = true, enabled = i < shots.size - 1) { i++ }
-                Pill(stringResource(R.string.close), icon = Icons.Default.Close, small = true, onClick = onClose)
+                Pill(stringResource(R.string.previous), icon = Icons.AutoMirrored.Filled.ArrowBack, enabled = i > 0) { i-- }
+                Pill(stringResource(R.string.next), icon = Icons.AutoMirrored.Filled.ArrowForward, enabled = i < shots.size - 1) { i++ }
+                Pill(stringResource(R.string.close), icon = Icons.Default.Close, onClick = onClose)
             }
-            RemoteImage(s.url, 1280, Modifier.fillMaxWidth().weight(1f).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true).clip(carShape(12.dp)), s.caption)
+            RemoteImage(s.url, 1280, Modifier.fillMaxWidth().weight(1f).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true).clip(Corner.medium), s.caption)
         }
     }
 }

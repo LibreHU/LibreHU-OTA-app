@@ -18,7 +18,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.librehu.ota.R
 import org.librehu.ota.data.AppRepository
@@ -27,7 +26,7 @@ import org.librehu.ota.data.History
 import org.librehu.ota.data.Task
 import org.librehu.ota.ui.CarColors
 import org.librehu.ota.ui.components.AppAction
-import org.librehu.ota.ui.components.AppIcon
+import org.librehu.ota.ui.store.StoreAppIcon
 import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.EmptyState
 import org.librehu.ota.ui.components.ErrorColor
@@ -72,7 +71,7 @@ fun DownloadsScreen(
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle(stringResource(R.string.set_history), Modifier.weight(1f))
-                if (history.isNotEmpty()) Pill(stringResource(R.string.set_history_clear), small = true) { History.clear(context) }
+                if (history.isNotEmpty()) Pill(stringResource(R.string.set_history_clear)) { History.clear(context) }
             }
             if (history.isEmpty()) Hint(stringResource(R.string.set_history_empty))
         }
@@ -96,13 +95,13 @@ private fun TransferCard(
 ) {
     Card(onClick = { show(s.app.packageName) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(s, 44.dp)
+            StoreAppIcon(s, 44.dp)
             Gap()
             Column(Modifier.weight(1f)) { TitleLine(s.app.name, if (s.release != null) updateLine(s) else null) }
             if (s.working) {
-                AppAction(s, repo, open = {}, small = true)
+                AppAction(s, repo, open = {})
             } else {
-                Pill(stringResource(R.string.dismiss), small = true) { repo.dismiss(s.app.packageName) }
+                Pill(stringResource(R.string.dismiss)) { repo.dismiss(s.app.packageName) }
             }
         }
         TaskProgress(s)

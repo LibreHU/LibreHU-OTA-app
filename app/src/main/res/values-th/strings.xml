@@ -5,7 +5,6 @@
     <string name="check">ตรวจสอบ</string>
     <string name="checking">กำลังตรวจสอบบน GitHub…</string>
     <string name="never_checked">ยังไม่ได้ตรวจสอบ</string>
-    <string name="all_up_to_date">ทุกอย่างเป็นเวอร์ชันล่าสุด · %1$s</string>
     <string name="check_failed">ตรวจสอบไม่สำเร็จ: %1$s</string>
     <string name="rate_limited">ถึงขีดจำกัดของ GitHub แล้ว (ตรวจสอบได้ 60 ครั้งต่อชั่วโมง): ลองอีกครั้งหลัง %1$s</string>
     <string name="update_all">อัปเดตทั้งหมด</string>
@@ -31,14 +30,11 @@
     <string name="uninstall_install">ถอนการติดตั้งแล้วติดตั้ง</string>
     <string name="replace_system">แทนที่ใน /system</string>
     <string name="channel_updates">อัปเดต</string>
-    <string name="beta_channel">ช่องเบต้า</string>
-    <string name="beta_channel_sub">ช่องเบต้า: ได้ฟีเจอร์ใหม่ก่อน อาจมีบั๊ก และจะแทนที่เวอร์ชันเสถียร (แอปและข้อมูลเดิม) กลับไปเวอร์ชันเสถียร: ยกเลิกการเลือก แล้วไปที่ เวอร์ชัน › เวอร์ชันเสถียร</string>
     <plurals name="updates_title">
         <item quantity="other">มีอัปเดต %1$d รายการ</item>
     </plurals>
     <string name="versions">เวอร์ชัน</string>
     <string name="logs">ล็อก</string>
-    <string name="versions_title">%1$s: เวอร์ชัน</string>
     <string name="versions_none">ยังไม่มีบิลด์ที่เก็บไว้บน GitHub สำหรับฉบับนี้ (บิลด์ถัดไปของแอปจะเพิ่มให้)</string>
     <string name="versions_hint">เก็บบิลด์ล่าสุด 15 ตัวของฉบับนี้ไว้ การย้อนกลับไปใช้บิลด์ที่เก่ากว่า: Android อนุญาตเฉพาะเมื่อถอนการติดตั้งก่อน (หรือใช้รูทโดยเก็บการตั้งค่าไว้)</string>
     <string name="install_this">ติดตั้งเวอร์ชันนี้</string>
@@ -148,7 +144,6 @@
     <string name="zips_less">ย่อ</string>
     <string name="previous">ก่อนหน้า</string>
     <string name="next">ถัดไป</string>
-    <string name="details_screenshots">ภาพหน้าจอ</string>
     <string name="zips_incompatible">ไม่ใช่สำหรับอุปกรณ์นี้ (%1$s; ทำมาสำหรับ %2$s)</string>
     <string name="zips_flash">แฟลชด้วย TWRP</string>
     <string name="zips_write_image">เขียนลง %1$s ตอนนี้</string>
@@ -172,17 +167,12 @@
     <string name="not_installed_short">ยังไม่ได้ติดตั้ง</string>
     <string name="set_notify_transfers">การแจ้งเตือนการดาวน์โหลดและการติดตั้ง</string>
     <string name="set_notify_transfers_hint">ความคืบหน้า ความเร็ว และเวลาที่เหลือ หยุดชั่วคราว / ทำต่อ จากนั้นติดตั้งแล้วหรือไม่สำเร็จ รวมถึงการติดตั้งในเบื้องหลัง</string>
-    <string name="nav_apps">แอป</string>
-    <string name="nav_updates">อัปเดต</string>
-    <string name="nav_zips">zip</string>
     <string name="nav_downloads">ดาวน์โหลด</string>
     <string name="nav_settings">การตั้งค่า</string>
     <string name="back">ย้อนกลับ</string>
     <string name="last_check">ตรวจสอบเมื่อ %1$s</string>
-    <string name="edition_current">ฉบับ: %1$s (เปลี่ยนได้ในการตั้งค่า)</string>
     <string name="apps_empty">ยังไม่มีแอปในแค็ตตาล็อก</string>
     <string name="apps_installed">ติดตั้งแล้ว (%1$d)</string>
-    <string name="apps_available">พร้อมติดตั้ง (%1$d)</string>
     <string name="status_downloading">กำลังดาวน์โหลด</string>
     <string name="status_paused">หยุดชั่วคราว</string>
     <string name="status_reboot">ต้องรีสตาร์ท</string>
@@ -192,7 +182,6 @@
     <string name="status_unknown">ไม่มีบน GitHub</string>
     <string name="status_up_to_date">ล่าสุดแล้ว</string>
     <string name="updates_none">ทุกอย่างเป็นเวอร์ชันล่าสุด</string>
-    <string name="updates_none_hint">ตรวจสอบอีกครั้งด้วยปุ่มที่มุมขวาบน</string>
     <string name="updates_ignored">อัปเดตที่ละเว้น (%1$d)</string>
     <string name="details_whats_new">มีอะไรใหม่</string>
     <string name="details_info">ข้อมูล</string>
@@ -356,11 +345,6 @@
     <string name="catalog_desc_dashcam">กล้อง USB, บันทึกต่อเนื่อง</string>
     <string name="catalog_desc_kernelsu">รูทสำหรับเคอร์เนล LibreHU</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">กลับ</string>
-    <string name="kit_options">ตัวเลือก</string>
-    <string name="kit_on">เปิด</string>
-    <string name="kit_off">ปิด</string>
-    <string name="kit_page">หน้า %1$d จาก %2$d</string>
     <string name="check_now">ตรวจสอบตอนนี้</string>
     <string name="cars_open_service">เปิด LibreHU service</string>
     <string name="store_nav_home">หน้าแรก</string>
@@ -425,7 +409,6 @@
     <string name="install_s5_kernel_todo">เคอร์เนลเดิม: %1$s</string>
     <string name="install_s5_lineage_short">ไฟล์ zip ในแฟลชไดรฟ์ ติดตั้งใน TWRP</string>
     <string name="install_s5_lineage_text">ดาวน์โหลด zip จากเว็บไซต์ ตรวจ SHA-256 แล้วคัดลอกลงแฟลชไดรฟ์ ใน TWRP: Wipe › Format Data (ติดตั้งครั้งแรก), Install › ไฟล์ zip, Reboot › System ห้ามฟอร์แมต /vendor เด็ดขาด</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">รายละเอียดเพิ่มเติม</string>
     <string name="store_less">ซ่อนรายละเอียด</string>
     <string name="reboot_confirm_text">เพลง การนำทาง และกล้องจะหยุดจนกว่าเครื่องเสียงรถจะรีสตาร์ทเสร็จ</string>

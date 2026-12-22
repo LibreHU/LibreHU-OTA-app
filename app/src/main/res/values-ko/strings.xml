@@ -5,7 +5,6 @@
     <string name="check">확인</string>
     <string name="checking">GitHub에서 확인 중…</string>
     <string name="never_checked">아직 확인 안 함</string>
-    <string name="all_up_to_date">모두 최신 상태 · %1$s</string>
     <string name="check_failed">확인 실패: %1$s</string>
     <string name="rate_limited">GitHub 한도 도달(시간당 60회 확인): %1$s 이후 다시</string>
     <string name="update_all">모두 업데이트</string>
@@ -31,14 +30,11 @@
     <string name="uninstall_install">제거 후 설치</string>
     <string name="replace_system">/system에서 교체</string>
     <string name="channel_updates">업데이트</string>
-    <string name="beta_channel">베타 채널</string>
-    <string name="beta_channel_sub">베타 채널: 새 기능을 먼저 제공하지만 버그가 있을 수 있으며 안정 버전을 대체합니다(같은 앱, 같은 데이터). 안정 버전으로 돌아가려면 선택을 해제한 뒤 버전 › 안정 버전을 고르세요.</string>
     <plurals name="updates_title">
         <item quantity="other">업데이트 %1$d개 있음</item>
     </plurals>
     <string name="versions">버전</string>
     <string name="logs">로그</string>
-    <string name="versions_title">%1$s: 버전</string>
     <string name="versions_none">이 에디션은 아직 GitHub에 보관된 빌드가 없습니다(앱의 다음 빌드가 추가합니다).</string>
     <string name="versions_hint">에디션의 최근 빌드 15개가 보관됩니다. 이전 빌드로 돌아가기: Android는 먼저 제거해야만 허용합니다(또는 루트로 설정을 유지하며).</string>
     <string name="install_this">이 버전 설치</string>
@@ -148,7 +144,6 @@
     <string name="zips_less">간단히</string>
     <string name="previous">이전</string>
     <string name="next">다음</string>
-    <string name="details_screenshots">스크린샷</string>
     <string name="zips_incompatible">이 기기용이 아닙니다(%1$s, %2$s용).</string>
     <string name="zips_flash">TWRP로 플래시</string>
     <string name="zips_write_image">지금 %1$s에 쓰기</string>
@@ -172,17 +167,12 @@
     <string name="not_installed_short">설치 안 됨</string>
     <string name="set_notify_transfers">다운로드 및 설치 알림</string>
     <string name="set_notify_transfers_hint">진행률, 속도, 남은 시간, 일시정지 / 계속, 그다음 설치됨 또는 실패; 백그라운드 설치에도 적용.</string>
-    <string name="nav_apps">앱</string>
-    <string name="nav_updates">업데이트</string>
-    <string name="nav_zips">zip</string>
     <string name="nav_downloads">다운로드</string>
     <string name="nav_settings">설정</string>
     <string name="back">뒤로</string>
     <string name="last_check">%1$s 확인함</string>
-    <string name="edition_current">에디션: %1$s(설정에서 변경)</string>
     <string name="apps_empty">카탈로그에 아직 앱이 없습니다</string>
     <string name="apps_installed">설치됨(%1$d)</string>
-    <string name="apps_available">설치 가능(%1$d)</string>
     <string name="status_downloading">다운로드 중</string>
     <string name="status_paused">일시정지됨</string>
     <string name="status_reboot">재시작 필요</string>
@@ -192,7 +182,6 @@
     <string name="status_unknown">GitHub에 없음</string>
     <string name="status_up_to_date">최신</string>
     <string name="updates_none">모두 최신 상태</string>
-    <string name="updates_none_hint">오른쪽 위 버튼으로 다시 확인하세요.</string>
     <string name="updates_ignored">무시한 업데이트(%1$d)</string>
     <string name="details_whats_new">새로운 기능</string>
     <string name="details_info">정보</string>
@@ -356,11 +345,6 @@
     <string name="catalog_desc_dashcam">USB 카메라, 연속 녹화</string>
     <string name="catalog_desc_kernelsu">LibreHU 커널용 루트</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">뒤로</string>
-    <string name="kit_options">옵션</string>
-    <string name="kit_on">켜기</string>
-    <string name="kit_off">끄기</string>
-    <string name="kit_page">%2$d페이지 중 %1$d페이지</string>
     <string name="check_now">지금 확인</string>
     <string name="cars_open_service">LibreHU service 열기</string>
     <string name="store_nav_home">홈</string>
@@ -425,7 +409,6 @@
     <string name="install_s5_kernel_todo">순정 커널: %1$s</string>
     <string name="install_s5_lineage_short">USB 드라이브의 zip, TWRP에서 설치</string>
     <string name="install_s5_lineage_text">사이트에서 zip을 받아 SHA-256을 확인하고 USB 드라이브에 복사하세요. TWRP에서: Wipe › Format Data(첫 설치), Install › zip, Reboot › System. /vendor는 절대 포맷하지 마세요.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">자세히 보기</string>
     <string name="store_less">간단히 보기</string>
     <string name="reboot_confirm_text">헤드 유닛이 다시 시작될 때까지 음악, 내비게이션, 카메라가 멈춥니다.</string>

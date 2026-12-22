@@ -39,6 +39,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -487,12 +488,12 @@ private fun StepCard(
                         Text(stringResource(R.string.install_s1_bad, f.device), style = MaterialTheme.typography.bodyLarge)
                         Actions { Outlined(stringResource(R.string.install_open_guide), Symbols.OpenInNew) { link(InstallGuide.SITE + "tutorials.html") } }
                     } else {
-                        Text(stringResource(R.string.install_s1_text), style = MaterialTheme.typography.bodyLarge)
+                        LongText(stringResource(R.string.install_s1_text), MaterialTheme.typography.bodyLarge, LocalContentColor.current)
                         if (f != null && !f.root) Text(stringResource(R.string.install_s1_noroot), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
                 1 -> {
-                    Text(stringResource(R.string.install_s2_text), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.install_s2_text), style = MaterialTheme.typography.bodyLarge) // app-check: E22 ok, never Format All: read whole
                     // A Material 3 Expressive list item that toggles (the whole row), its checkbox at the start.
                     ListItem(
                         checked = backup,
@@ -507,7 +508,7 @@ private fun StepCard(
                     Actions { Outlined(stringResource(R.string.install_open_guide), Symbols.OpenInNew) { link(InstallGuide.SITE + "tutorials.html#t-backup") } }
                 }
                 2 -> {
-                    Text(stringResource(R.string.install_s3_text, twrp?.let { "${it.name} ${it.version}".trim() } ?: "twrp_ujc201.img"), style = MaterialTheme.typography.bodyLarge)
+                    LongText(stringResource(R.string.install_s3_text, twrp?.let { "${it.name} ${it.version}".trim() } ?: "twrp_ujc201.img"), MaterialTheme.typography.bodyLarge, LocalContentColor.current)
                     State(f?.twrpCurrent, stringResource(R.string.install_s3_ok), stringResource(R.string.install_s3_todo))
                     Actions {
                         if (twrp != null && root) Filled(stringResource(R.string.install_s3_action), Symbols.Download, !running) { confirm = twrp }
@@ -516,7 +517,7 @@ private fun StepCard(
                     if (pc || !root) Commands("adb reboot bootloader\nfastboot flash recovery twrp_ujc201.img\nfastboot oem reboot-recovery")
                 }
                 3 -> {
-                    Text(stringResource(R.string.install_s4_text), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.install_s4_text), style = MaterialTheme.typography.bodyLarge) // app-check: E22 ok, vbmeta: read whole
                     val need = InstallGuide.vbmetaNeed(lineage)
                     val v = f?.vbmetaFlags
                     State(
@@ -530,13 +531,13 @@ private fun StepCard(
                 }
                 else -> {
                     if (lineage) {
-                        Text(stringResource(R.string.install_s5_lineage_text), style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.install_s5_lineage_text), style = MaterialTheme.typography.bodyLarge) // app-check: E22 ok, never format /vendor: read whole
                         Actions {
                             Filled(stringResource(R.string.install_open_guide), Symbols.OpenInNew, true) { link(InstallGuide.SITE + "lineageos.html#install") }
                             if (root) Outlined(stringResource(R.string.reboot_recovery), Symbols.RestartAlt) { scope.launch(Dispatchers.IO) { Configs.rebootRecovery() } }
                         }
                     } else {
-                        Text(stringResource(R.string.install_s5_kernel_text, kernel?.id ?: "kernel-stable"), style = MaterialTheme.typography.bodyLarge)
+                        LongText(stringResource(R.string.install_s5_kernel_text, kernel?.id ?: "kernel-stable"), MaterialTheme.typography.bodyLarge, LocalContentColor.current)
                         State(
                             f?.let { InstallGuide.kernelIsLibreHu(it.kernel) },
                             stringResource(R.string.install_s5_kernel_ok, f?.kernel.orEmpty()),

@@ -177,7 +177,7 @@ object Zips {
         if (!z.compatible) return Configs.Outcome.Failed("device ${Build.DEVICE}")
         // Nothing is flashed unchecked: an index entry without its SHA-256 is refused.
         if (z.sha256.isBlank() || !sha256(file).equals(z.sha256, ignoreCase = true)) return Configs.Outcome.Failed("SHA-256")
-        val r = file.inputStream().use { Configs.flash(it, "${z.id}.zip") }
+        val r = file.inputStream().use { Configs.flash(it, "${z.id}.zip", size = file.length()) }
         History.add(
             context,
             z.name,

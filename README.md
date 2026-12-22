@@ -7,7 +7,7 @@ de [LibreHU Launcher](https://github.com/LibreHU/LibreHU-Launcher-App).
 ## Interface
 
 **Bêta (20/12/2026) : interface « magasin »** (Material 3 Expressive, `ui/store/`, règles dans
-[DESIGN_RULES.md](DESIGN_RULES.md)), dans tous les styles du launcher sauf usine et LHU-Link qui gardent leurs cadres :
+[DESIGN_RULES.md](DESIGN_RULES.md)), le même quel que soit le style du launcher, à sa couleur d'accent :
 
 | Destination | Contenu |
 |---|---|
@@ -32,7 +32,7 @@ captures, À propos, Nouveautés, **canal Stable / Bêta**, infos, toutes les ve
 adaptative : rail large avec libellés sur l'autoradio (cibles 76 dp, texte ≥ 20 sp), barre en bas sur un téléphone,
 rail sur une tablette ; une appli non installée montre son icône Material 3 Expressive.
 
-Interface stable (et styles usine / LHU-Link de la bêta) : organisée comme [Aurora Store](https://github.com/whyorean/AuroraStore) (GPL-3.0, client libre du Play Store), adaptée à
+Interface de la version stable : organisée comme [Aurora Store](https://github.com/whyorean/AuroraStore) (GPL-3.0, client libre du Play Store), adaptée à
 l'écran paysage de l'autoradio : une **barre de navigation à gauche** et une barre de titre (état de la dernière
 vérification, bouton Vérifier).
 
@@ -286,8 +286,7 @@ Superuser) : le noyau ne détourne `/system/bin/su` que pour les applis autoris�
 | ![Voitures : recherche](docs/screenshots/cars-search.png)<br>Voitures : recherche |   |
 | ![Zips](docs/screenshots/zips.png)<br>Zips | ![Téléchargements](docs/screenshots/downloads.png)<br>Téléchargements |
 | ![Réglages](docs/screenshots/settings.png)<br>Réglages | ![Réglages (2)](docs/screenshots/settings-2.png)<br>Réglages (2) |
-| ![Réglages (3)](docs/screenshots/settings-3.png)<br>Réglages (3) | ![Style Modularer Infotainment-Baukasten](docs/screenshots/style-mib.png)<br>Style Modularer Infotainment-Baukasten |
-| ![Style LHU-Link](docs/screenshots/style-lhu-link.png)<br>Style LHU-Link |   |
+| ![Réglages (3)](docs/screenshots/settings-3.png)<br>Réglages (3) |   |
 
 Captures sur l'émulateur Android 9 (1280×720, 160 dpi comme l'autoradio), sans autoradio branché : les valeurs du véhicule et de la MCU sont vides. Refaites-les avec l'action **Screenshots** de [LibreHU-OTA-app](https://github.com/LibreHU/LibreHU-OTA-app/tree/main/screenshots). Galerie : [librehu.github.io/screenshots/ota.html](https://librehu.github.io/screenshots/ota.html).
 
@@ -340,9 +339,11 @@ zips et des configs, servent à nommer des fichiers et entrent dans des commande
 Android 11 et plus, `QUERY_ALL_PACKAGES` sert à voir toutes les applis du catalogue, même celles qu'il ajoute plus
 tard.
 
-**Styles Modularer Infotainment-Baukasten et LHU-Link de LibreHU Launcher** : c'est le launcher qui les choisit et les demande à l'appli (il publie `style` = `factory` ou `ambient`, comme pour le style rétro) ; l'appli suit tout de suite : palette noire du style même en mode jour, coins carrés partout, police Source Sans 3 pour Modularer Infotainment-Baukasten (SIL OFL 1.1, `third_party/SourceSans3-LICENSE.md`), lettres fines pour LHU-Link. Rien à régler dans l'appli.
-
-Les **fenêtres** (confirmations, choix, listes) suivent aussi le style : boîte noire à filet blanc (Modularer Infotainment-Baukasten) ou bleu nuit à filet d'accent (LHU-Link). Le menu Redémarrer / Recovery du style d'usine est une fenêtre à deux touches.
+**Couleurs** : l'appli suit LibreHU Launcher en direct : clair / sombre et **couleur d'accent**, y compris la couleur
+personnalisée. Toutes les teintes de l'écran (fonds, cartes, boutons, textes) sont tirées de cet accent (`ui/AccentScheme.kt`,
+couleurs OKLCh à la clarté des tons Material 3), donc le contraste des textes reste d'au moins 4,5:1 quelle que soit la
+couleur choisie. Sans launcher, ou s'il ne donne pas d'accent : couleurs du fond d'écran (Android 12 et plus), sinon le bleu
+de LibreHU. Les styles du launcher (usine, LHU-Link, rétro, police à segments) ne changent plus que le launcher.
 
 **Son des touches** : chaque toucher (sans glisser ni appui long) fait le petit son choisi dans LibreHU Launcher
 (Paramètres → Personnalisation → Son des touches : un son par style parmi 26, ou aucun) ; le launcher le publie
@@ -351,21 +352,6 @@ de **Kenney** ([kenney.nl](https://kenney.nl/assets/interface-sounds), CC0, vers
 [Calinou/kenney-interface-sounds](https://github.com/Calinou/kenney-interface-sounds)) et de l'**Android Open Source
 Project** (sons tactiles, Apache 2.0) : détail et licences dans `third_party/KEYCLICK-SOUNDS.md`
 (`res/raw/click_*.wav`, `ui/KeyClick.kt`).
-
-L'appli prend aussi la **mise en page** de ces styles (`ui/OtaStyled.kt`, éléments communs dans `ui/CarKit.kt`) :
-**Modularer Infotainment-Baukasten** = titre sur un trait de la couleur d'accent avec l'état de la dernière
-vérification et des touches encadrées (vérifier, tout dans /system, redémarrer), les pages (Applis, Mises à jour,
-Zips, Compilation, Téléchargements, Réglages) en touches du bas ; **LHU-Link** = pages en onglets encadrés, barre du bas
-Retour / Vérifier / Options (tout dans /system, redémarrer, redémarrer en TWRP). Cartes, interrupteurs, touches et
-titres de section prennent le dessin du style. Aucun logo, nom, icône, police ni image d'un constructeur.
-
-**Style rétro et police de LibreHU Launcher** : quand le launcher est en style rétro (les couleurs d'un afficheur
-d'autoradio tirées de sa couleur d'accent, couleur RGB comprise), cette appli prend sa palette (jour ou nuit) ; quand
-la **police d'afficheur à segments** y est choisie (dans tous les styles), cette appli la prend aussi, en majuscules
-sans accents (« LibreHU Seg14 », tirée de DSEG14 © keshikan, SIL Open Font License 1.1, voir
-`third_party/DSEG-LICENSE.txt`). Le launcher publie le style, la police et la palette par
-`content://org.librehu.launcher.theme/theme` (colonnes `style`, `font`, `background`, `surface`, `surface_high`,
-`on_accent`, `text`, `text_dim`) et par la diffusion `org.librehu.action.THEME_CHANGED` (mêmes noms en extras).
 
 ## Soutenir le projet
 
@@ -395,8 +381,7 @@ Ils gardent leur licence.
 |---|---|---|---|
 | Jetpack Compose, Material 3 et ses icônes, AndroidX (Activity, Core, Lifecycle) | bibliothèques | Google, The Android Open Source Project | Apache-2.0 |
 | Kotlin, kotlinx.coroutines | bibliothèques | JetBrains | Apache-2.0 |
-| Police Source Sans 3 | `app/src/main/res/font/` | Adobe | SIL OFL 1.1, `third_party/SourceSans3-LICENSE.md` |
-| Police « LibreHU Seg14 », tirée de DSEG14 | `app/src/main/res/font/` | [keshikan](https://github.com/keshikan/DSEG) | SIL OFL 1.1, `third_party/DSEG-LICENSE.txt` |
+| Police Google Sans Flex | `app/src/main/res/font/` | Google | SIL OFL 1.1, `third_party/GoogleSansFlex-OFL.txt` |
 | Sons des touches `Effect_Tick`, `KeypressStandard`, `KeypressSpacebar` | `app/src/main/res/raw/click_aosp_*` | The Android Open Source Project | Apache-2.0, `third_party/AOSP-NOTICE.txt` |
 | Sons des touches « Interface Sounds » (version WAV de Hugo Locurcio) | `app/src/main/res/raw/click_kenney_*` | [Kenney](https://kenney.nl/assets/interface-sounds) | CC0 1.0, `third_party/Kenney-Interface-Sounds-LICENSE.txt` |
 | Enveloppe Gradle | `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Gradle | Apache-2.0 |

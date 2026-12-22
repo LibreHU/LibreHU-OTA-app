@@ -166,7 +166,7 @@ fun CarsList(
                         ),
                     modifier = Modifier.weight(1f),
                 )
-                Pill(stringResource(R.string.cars_refresh), icon = Icons.Default.Refresh, small = true, enabled = running == null, onClick = onRefresh)
+                Pill(stringResource(R.string.cars_refresh), icon = Icons.Default.Refresh, enabled = running == null, onClick = onRefresh)
             }
             // Makes, then the models of the one chosen: the list below follows them.
             // Many makes and models: drop-down lists (control 25), a connected button group when there are few.
@@ -179,7 +179,7 @@ fun CarsList(
                 color = if (installed == null) ErrorColor else CarColors.TextDim,
                 style = carText(15),
             )
-            // Its page in the catalog installs or updates it (audit 19/12: the sentence alone had no action).
+            // Its page in the catalog installs or updates it (the sentence alone had no action).
             if (installed == null) Pill(stringResource(R.string.cars_open_service), selected = true, onClick = onOpenService)
             if (running != null || (packs == null && problem == null)) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
             problem?.let { Text(stringResource(R.string.cars_failed, it), color = ErrorColor, style = carText(15)) }

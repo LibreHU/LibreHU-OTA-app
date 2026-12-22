@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import android.os.Build
 import java.io.File
+import java.io.InputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
@@ -147,7 +148,7 @@ object SystemInstall {
         }
         val tmp = "/data/local/tmp/$id.zip"
         try {
-            Root.run("cat > $tmp", zip.inputStream()) ?: return InstallResult.Failed("copy")
+            if (!copy(zip.inputStream(), zip.length(), tmp)) return InstallResult.Failed("copy")
             val out = Root.run("${manager.install} $tmp", timeoutS = 180) ?: return InstallResult.Failed("su")
             return if (out.exit == 0) {
                 InstallResult.RebootNeeded
@@ -159,6 +160,16 @@ object SystemInstall {
             zip.delete()
         }
     }
+
+    /**
+     * [input] written by root to [dest], then its size checked: a full storage or a stream cut on the way must not leave
+     * half an APK to install.
+     */
+    private fun copy(
+        input: InputStream,
+        size: Long,
+        dest: String,
+    ): Boolean = Root.run("cat > $dest && [ \$(wc -c < $dest) -eq $size ]", input)?.exit == 0
 
     /**
      * Written in the /system partition: /system/priv-app/<pkg> ([privApp], with the privileged permissions it asks for
@@ -178,12 +189,22 @@ object SystemInstall {
         val dir = "\$S/$rel"
         val xml = "\$S/etc/permissions/privapp-permissions-$pkg.xml"
         val tmp = "/data/local/tmp/librehu-ota"
-        Root.run("rm -rf $tmp && mkdir -p $tmp && cat > $tmp/base.apk", apk.inputStream()) ?: return InstallResult.Failed("copy")
+        Root.run("rm -rf $tmp && mkdir -p $tmp")
+        if (!copy(apk.inputStream(), apk.length(), "$tmp/base.apk")) {
+            Root.run("rm -rf $tmp")
+            return InstallResult.Failed("copy")
+        }
         if (privApp && plan.privileged.isNotEmpty()) {
-            Root.run("cat > $tmp/perms.xml", whitelist(pkg, plan.privileged).byteInputStream()) ?: return InstallResult.Failed("copy")
+            val perms = whitelist(pkg, plan.privileged).toByteArray()
+            if (!copy(perms.inputStream(), perms.size.toLong(), "$tmp/perms.xml")) {
+                Root.run("rm -rf $tmp")
+                return InstallResult.Failed("copy")
+            }
         }
         val script =
             listOfNotNull(
+                // Nothing is removed before the new copy is known to fit.
+                "fits \"$dir\" $tmp/base.apk \"\$S\"",
                 // The previous copy, wherever it was (another directory name, or app instead of priv-app).
                 plan.current
                     ?.trimEnd('/')
@@ -192,6 +213,7 @@ object SystemInstall {
                 "rm -rf \"$dir\"",
                 "mkdir -p \"$dir\"",
                 "cp $tmp/base.apk \"$dir/$pkg.apk\"",
+                "cmp -s $tmp/base.apk \"$dir/$pkg.apk\"",
                 "chmod 755 \"$dir\"",
                 "chmod 644 \"$dir/$pkg.apk\"",
                 if (privApp && plan.privileged.isNotEmpty()) "cp $tmp/perms.xml \"$xml\" && chmod 644 \"$xml\"" else "rm -f \"$xml\"",
@@ -200,7 +222,7 @@ object SystemInstall {
             ).joinToString(" && ")
         val out =
             Root.run(
-                "${RwMount.LIB}\nif ! rw_open /system; then rm -rf $tmp; exit $READ_ONLY_EXIT; fi\nS=\$RW\n" +
+                "${RwMount.LIB}\n$FITS\nif ! rw_open /system; then rm -rf $tmp; exit $READ_ONLY_EXIT; fi\nS=\$RW\n" +
                     "$script\ne=\$?\nrw_close\nrm -rf $tmp\nexit \$e",
             ) ?: return InstallResult.Failed("su")
         return when {
@@ -276,10 +298,12 @@ object SystemInstall {
         mkdir -p /librehu_system
         blockdev --setrw "${'$'}DEV" 2>/dev/null
         mount -t ext4 -o rw "${'$'}DEV" /librehu_system || fail "cannot mount system read-write"
+        $FITS
         S=/librehu_system/system; [ -f ${'$'}S/build.prop ] || S=/librehu_system
         [ -f ${'$'}S/build.prop ] || fail "build.prop missing from the system partition"
         T=/tmp/librehu_sys; rm -rf ${'$'}T; mkdir -p ${'$'}T
         unzip -o -q "${'$'}ZIP" base.apk perms.xml -d ${'$'}T 2>/dev/null; [ -f ${'$'}T/base.apk ] || fail "APK missing from the zip"
+        fits "${'$'}S/$rel" ${'$'}T/base.apk /librehu_system || fail "system partition full, nothing changed"
         [ -n "$old" ] && rm -rf "${'$'}S/$old" && ui "old copy /system/$old removed"
         rm -rf "${'$'}S/$rel"; mkdir -p "${'$'}S/$rel" || fail "cannot create the folder (system full?)"
         cp ${'$'}T/base.apk "${'$'}S/$rel/$pkg.apk" || fail "cannot copy (system full?)"
@@ -419,6 +443,15 @@ object SystemInstall {
 
     /** Reason given when the blocks of a mounted read-write partition are refused (see [installDirect]). */
     const val WRITE_PROTECTED = "write-protected"
+
+    /**
+     * Shell function, on one line (it goes into scripts whose first line must stay `#!`): `fits <folder> <file> <fs>` is
+     * true when the file fits in the filesystem once the folder it replaces is gone, or when the free space is unknown.
+     */
+    internal const val FITS =
+        "fits() { _o=\$(du -sk \"\$1\" 2>/dev/null | cut -f1); _f=\$(df -k \"\$3\" 2>/dev/null | tail -n 1 | awk '{print \$4}'); " +
+            "_n=\$((\$(wc -c < \"\$2\") / 1024 + 256)); case \"\$_f\" in ''|*[!0-9]*) return 0 ;; esac; " +
+            "[ \$((_f + \${_o:-0})) -gt \$_n ] || { echo 'No space left on device'; return 1; }; }"
 
     private val IO_ERROR = Regex("I/O error|Input/output error|EIO", RegexOption.IGNORE_CASE)
 

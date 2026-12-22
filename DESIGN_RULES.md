@@ -1,8 +1,8 @@
 # Design rules of LibreHU Apps
 
 Read this before any UI work on the app. It covers the **store look** (`app/src/main/java/org/librehu/ota/ui/store/`),
-shown in every style of LibreHU Launcher except the factory and LHU-Link (ambient) ones, which keep their own frames
-(`ui/OtaStyled.kt`, `ui/CarKit.kt`).
+the same in every style of LibreHU Launcher: from it the app only takes light / dark, the accent colour and the key sound
+(`ui/ThemeFollower.kt`).
 
 ## Anchor
 
@@ -97,4 +97,5 @@ illustrations of people in empty states, decorative or looping motion, arbitrary
   `w1280dp-h720dp-land-mdpi` (head unit) and a phone size in portrait, light and dark; also 1024 × 600 and a
   360 dp phone with a 130 % font. Walk the pages back too: a list that gets shorter (5 buttons, then 3) once froze a
   `SubcomposeLayout` that read a stale count (parameters read in a slot go through `rememberUpdatedState`).
-- The factory and LHU-Link styles stay identical to the pixel (renders before / after compared).
+- Render with a launcher colour too (`CarThemeState(dark, accent)`): every role of the scheme comes from the accent
+  (`ui/AccentScheme.kt`), no blue is left with a red accent, and texts keep 4.5:1.

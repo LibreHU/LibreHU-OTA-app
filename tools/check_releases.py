@@ -85,7 +85,7 @@ def main():
             if stable in h and beta in h and stable != beta:
                 n = behind_main(repo, beta, stable)
                 if n:
-                    print(f"    {a['id']:10} {beta:16} misses {n} commit(s) of {stable}: tools/apps-beta/sync_beta.sh (vault)")
+                    print(f"    {a['id']:10} {beta:16} misses {n} commit(s) of {stable}: merge it")
                     problems += 1
     print("\nAll good." if problems == 0 else f"\n{problems} problem(s).")
 

@@ -428,7 +428,7 @@ class AppRepository private constructor(
             runCatching {
                 val zip = SystemInstall.recoveryZip(context, apk, pkg, privApp, plan)
                 try {
-                    zip.inputStream().use { Configs.flash(it, zip.name, append = pendingRecovery.value.isNotEmpty()) }
+                    zip.inputStream().use { Configs.flash(it, zip.name, append = pendingRecovery.value.isNotEmpty(), size = zip.length()) }
                 } finally {
                     zip.delete()
                 }
@@ -619,7 +619,7 @@ class AppRepository private constructor(
                 runCatching {
                     val zip = SystemInstall.recoveryZip(context, task.apk, pkg, privApp, task.plan)
                     try {
-                        zip.inputStream().use { Configs.flash(it, zip.name, append = pendingRecovery.value.isNotEmpty()) }
+                        zip.inputStream().use { Configs.flash(it, zip.name, append = pendingRecovery.value.isNotEmpty(), size = zip.length()) }
                     } finally {
                         zip.delete()
                     }
@@ -689,7 +689,7 @@ class AppRepository private constructor(
                         } else {
                             runCatching {
                                 try {
-                                    zip.inputStream().use { Configs.flash(it, zip.name, append = pendingRecovery.value.isNotEmpty()) }
+                                    zip.inputStream().use { Configs.flash(it, zip.name, append = pendingRecovery.value.isNotEmpty(), size = zip.length()) }
                                 } finally {
                                     zip.delete()
                                 }

@@ -5,7 +5,6 @@
     <string name="check">Controleren</string>
     <string name="checking">Controleren op GitHub…</string>
     <string name="never_checked">Nog niet gecontroleerd</string>
-    <string name="all_up_to_date">Alles is bijgewerkt · %1$s</string>
     <string name="check_failed">Controle mislukt: %1$s</string>
     <string name="rate_limited">GitHub-limiet bereikt (60 controles per uur): opnieuw na %1$s</string>
     <string name="update_all">Alles bijwerken</string>
@@ -31,15 +30,12 @@
     <string name="uninstall_install">Verwijderen en installeren</string>
     <string name="replace_system">Vervangen in /system</string>
     <string name="channel_updates">Updates</string>
-    <string name="beta_channel">Bètakanaal</string>
-    <string name="beta_channel_sub">Bètakanaal: nieuwe functies eerder, mogelijk met fouten; vervangt de stabiele versie (zelfde app, zelfde gegevens). Terug naar stabiel: vinkje weg, dan Versies › een stabiele versie.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d update beschikbaar</item>
         <item quantity="other">%1$d updates beschikbaar</item>
     </plurals>
     <string name="versions">Versies</string>
     <string name="logs">Logboeken</string>
-    <string name="versions_title">%1$s: versies</string>
     <string name="versions_none">Nog geen builds bewaard op GitHub voor deze editie (de volgende build van de app voegt ze toe).</string>
     <string name="versions_hint">De laatste 15 builds van de editie worden bewaard. Teruggaan naar een oudere: Android staat dat alleen toe na eerst verwijderen (of, als root, met behoud van de instellingen).</string>
     <string name="install_this">Deze versie installeren</string>
@@ -149,7 +145,6 @@
     <string name="zips_less">Minder</string>
     <string name="previous">Vorige</string>
     <string name="next">Volgende</string>
-    <string name="details_screenshots">Schermafbeeldingen</string>
     <string name="zips_incompatible">Niet voor dit apparaat (%1$s; gemaakt voor %2$s).</string>
     <string name="zips_flash">Flashen met TWRP</string>
     <string name="zips_write_image">Nu naar %1$s schrijven</string>
@@ -174,17 +169,12 @@
     <string name="not_installed_short">niet geïnstalleerd</string>
     <string name="set_notify_transfers">Meldingen voor downloads en installaties</string>
     <string name="set_notify_transfers_hint">Voortgang, snelheid en resterende tijd, pauzeren / hervatten, daarna geïnstalleerd of mislukt; ook voor de installaties op de achtergrond.</string>
-    <string name="nav_apps">Apps</string>
-    <string name="nav_updates">Updates</string>
-    <string name="nav_zips">Zips</string>
     <string name="nav_downloads">Downloads</string>
     <string name="nav_settings">Instellingen</string>
     <string name="back">Terug</string>
     <string name="last_check">Gecontroleerd %1$s</string>
-    <string name="edition_current">Editie: %1$s (te wijzigen in Instellingen)</string>
     <string name="apps_empty">Nog geen app in de catalogus</string>
     <string name="apps_installed">Geïnstalleerd (%1$d)</string>
-    <string name="apps_available">Te installeren (%1$d)</string>
     <string name="status_downloading">Downloaden</string>
     <string name="status_paused">Gepauzeerd</string>
     <string name="status_reboot">Herstart nodig</string>
@@ -194,7 +184,6 @@
     <string name="status_unknown">Niet op GitHub</string>
     <string name="status_up_to_date">Bijgewerkt</string>
     <string name="updates_none">Alles is bijgewerkt</string>
-    <string name="updates_none_hint">Controleer opnieuw met de knop rechtsboven.</string>
     <string name="updates_ignored">Genegeerde updates (%1$d)</string>
     <string name="details_whats_new">Wat is er nieuw</string>
     <string name="details_info">Informatie</string>
@@ -358,11 +347,6 @@
     <string name="catalog_desc_dashcam">USB-camera\'s, continu opnemen</string>
     <string name="catalog_desc_kernelsu">Root voor de LibreHU-kernel</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Terug</string>
-    <string name="kit_options">Opties</string>
-    <string name="kit_on">AAN</string>
-    <string name="kit_off">UIT</string>
-    <string name="kit_page">Pagina %1$d van %2$d</string>
     <string name="check_now">Nu controleren</string>
     <string name="cars_open_service">LibreHU service openen</string>
     <string name="store_nav_home">Start</string>
@@ -427,7 +411,6 @@
     <string name="install_s5_kernel_todo">Originele kernel: %1$s</string>
     <string name="install_s5_lineage_short">Zip op een usb-stick, geïnstalleerd in TWRP</string>
     <string name="install_s5_lineage_text">Download de zip van de site, controleer de SHA-256 en kopieer hem naar een usb-stick. In TWRP: Wipe › Format Data (eerste installatie), Install › de zip, Reboot › System. Formatteer nooit /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Meer details</string>
     <string name="store_less">Minder details</string>
     <string name="reboot_confirm_text">Muziek, navigatie en camera stoppen tot de autoradio opnieuw is gestart.</string>

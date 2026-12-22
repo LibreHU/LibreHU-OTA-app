@@ -2,10 +2,8 @@
 
 package org.librehu.ota.ui.details
 
-import org.librehu.ota.ui.CarAlertDialog
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -13,15 +11,19 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -56,6 +58,9 @@ import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
 import org.librehu.ota.ui.components.WarningColor
 import org.librehu.ota.ui.components.carText
+import org.librehu.ota.ui.store.Corner
+import org.librehu.ota.ui.store.LongText
+import org.librehu.ota.ui.store.storeFocus
 
 /** The choice an install of [s] waits for, whatever page is shown. */
 @Composable
@@ -78,13 +83,13 @@ private fun IncompatibleDialog(
     repo: AppRepository,
 ) {
     val pkg = s.app.packageName
-    CarAlertDialog(
+    AlertDialog(
         onDismissRequest = { repo.dismiss(pkg) },
         title = { Text(stringResource(R.string.incompatible_title, s.app.name)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.incompatible_text))
-                if (s.systemApp) Text(stringResource(R.string.incompatible_system))
+                Text(stringResource(R.string.incompatible_text)) // app-check: E22 ok, what is lost: read whole
+                if (s.systemApp) Text(stringResource(R.string.incompatible_system)) // app-check: E22 ok, a restart: read whole
             }
         },
         confirmButton = {
@@ -106,14 +111,14 @@ private fun DowngradeDialog(
     val pkg = s.app.packageName
     var root by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { root = withContext(Dispatchers.IO) { Root.isAvailable() } }
-    CarAlertDialog(
+    AlertDialog(
         onDismissRequest = { repo.dismiss(pkg) },
         title = { Text(stringResource(R.string.downgrade_title, s.app.name)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.downgrade_text))
-                if (root) Text(stringResource(R.string.downgrade_keep_text))
-                if (s.systemApp) Text(stringResource(R.string.downgrade_system))
+                Text(stringResource(R.string.downgrade_text)) // app-check: E22 ok, what is lost: read whole
+                if (root) Text(stringResource(R.string.downgrade_keep_text)) // app-check: E22 ok, a risk: read whole
+                if (s.systemApp) LongText(stringResource(R.string.downgrade_system), LocalTextStyle.current, LocalContentColor.current)
             }
         },
         confirmButton = {
@@ -141,12 +146,12 @@ private fun SystemDialog(
     val plan = t.plan
     var privApp by remember(t.apk) { mutableStateOf(plan.recommendPrivApp) }
     val best = stringResource(R.string.recommended)
-    CarAlertDialog(
+    AlertDialog(
         onDismissRequest = { repo.dismiss(pkg) },
         title = { Text(stringResource(R.string.system_title, s.app.name)) },
         text = {
             Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (t.persistent) Text(stringResource(R.string.system_persistent), color = WarningColor)
+                if (t.persistent) Text(stringResource(R.string.system_persistent), color = WarningColor) // app-check: E22 ok, why Android refuses: read whole
                 plan.readOnly?.let {
                     Text(
                         if (it == SystemInstall.WRITE_PROTECTED) {
@@ -157,23 +162,23 @@ private fun SystemDialog(
                         color = ErrorColor,
                     )
                 }
-                Text(stringResource(R.string.system_text))
+                LongText(stringResource(R.string.system_text), LocalTextStyle.current, LocalContentColor.current)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     for (p in listOf(true, false)) {
                         val label = stringResource(if (p) R.string.system_priv_app else R.string.system_app)
-                        Pill(label + if (p == plan.recommendPrivApp) " · $best" else "", selected = privApp == p, small = true) { privApp = p }
+                        Pill(label + if (p == plan.recommendPrivApp) " · $best" else "", selected = privApp == p) { privApp = p }
                     }
                 }
                 plan.current?.let { Hint(stringResource(R.string.system_current, it)) }
                 if (plan.privileged.isEmpty()) {
                     Text(stringResource(R.string.system_no_privileged))
                 } else {
-                    Text(stringResource(R.string.system_privileged, plan.privileged.size))
+                    Text(stringResource(R.string.system_privileged, plan.privileged.size)) // app-check: E22 ok, the title of a list: read whole
                     Hint(plan.privileged.joinToString("\n") { "• " + it.substringAfterLast('.') })
                 }
-                if (plan.otherSignature) Text(stringResource(R.string.system_other_signature), color = ErrorColor)
+                if (plan.otherSignature) Text(stringResource(R.string.system_other_signature), color = ErrorColor) // app-check: E22 ok, what is lost: read whole
                 if (plan.manager != null) Hint(stringResource(R.string.system_module_text, plan.manager.label)) else Hint(stringResource(R.string.system_no_module))
-                if (plan.needsMetamodule) Text(stringResource(R.string.system_metamodule), color = WarningColor, style = carText(13))
+                if (plan.needsMetamodule) LongText(stringResource(R.string.system_metamodule), carText(13), WarningColor)
                 Hint(stringResource(R.string.system_warning))
             }
         },
@@ -223,7 +228,7 @@ fun LogsDialog(
         }
     val state = rememberLazyListState()
     LaunchedEffect(lines) { lines?.let { if (it.isNotEmpty()) state.scrollToItem(it.lastIndex) } }
-    CarAlertDialog(
+    AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.fillMaxWidth(0.95f),
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -232,8 +237,8 @@ fun LogsDialog(
             val l = lines
             when {
                 l == null -> LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-                denied -> Text(stringResource(R.string.logs_denied))
-                l.isEmpty() -> Text(stringResource(R.string.logs_empty))
+                denied -> Text(stringResource(R.string.logs_denied)) // app-check: E22 ok, the only text of its window: read whole
+                l.isEmpty() -> Text(stringResource(R.string.logs_empty)) // app-check: E22 ok, the only text of its window: read whole
                 else ->
                     SelectionContainer {
                         LazyColumn(Modifier.heightIn(max = 400.dp), state = state) {
@@ -282,7 +287,7 @@ fun BulkSystemDialog(
     var picked by remember {
         mutableStateOf(candidates.filter { it.systemCode != null && it.updateAvailable }.map { it.app.packageName }.toSet())
     }
-    CarAlertDialog(
+    AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.fillMaxWidth(0.9f),
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -291,13 +296,13 @@ fun BulkSystemDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Hint(stringResource(R.string.bulk_text))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Pill(stringResource(R.string.bulk_select_system), small = true) {
+                    Pill(stringResource(R.string.bulk_select_system)) {
                         picked = candidates.filter { it.systemCode != null }.map { it.app.packageName }.toSet()
                     }
-                    Pill(stringResource(R.string.bulk_select_updates), small = true) {
+                    Pill(stringResource(R.string.bulk_select_updates)) {
                         picked = candidates.filter { it.updateAvailable }.map { it.app.packageName }.toSet()
                     }
-                    Pill(stringResource(R.string.bulk_select_none), small = true) { picked = emptySet() }
+                    Pill(stringResource(R.string.bulk_select_none)) { picked = emptySet() }
                 }
                 LazyColumn(Modifier.heightIn(max = 380.dp)) {
                     items(candidates, key = { it.app.packageName }) { s ->
@@ -309,24 +314,17 @@ fun BulkSystemDialog(
                                 r.versionCode > s.installedCode -> stringResource(R.string.bulk_update, s.installedName ?: "?", r.versionName)
                                 else -> stringResource(R.string.bulk_reinstall, r.versionName)
                             }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .clickable { picked = if (pkg in picked) picked - pkg else picked + pkg }
-                                    .padding(vertical = 4.dp),
-                        ) {
-                            Checkbox(checked = pkg in picked, onCheckedChange = { on -> picked = if (on) picked + pkg else picked - pkg })
-                            Column(Modifier.weight(1f)) {
-                                Text(s.app.name, color = CarColors.Text, style = carText(16))
-                                Text(
-                                    what + if (s.systemCode != null) " · /system" else "",
-                                    color = CarColors.TextDim,
-                                    style = carText(13),
-                                )
-                            }
-                        }
+                        val on = pkg in picked
+                        // A Material list item with a check box: the whole row is one switchable control.
+                        ListItem(
+                            checked = on,
+                            onCheckedChange = { picked = if (it) picked + pkg else picked - pkg },
+                            leadingContent = { Checkbox(checked = on, onCheckedChange = null) },
+                            supportingContent = { Text(what + if (s.systemCode != null) " · /system" else "", style = carText(13)) },
+                            shapes = ListItemDefaults.shapes(),
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier.fillMaxWidth().storeFocus(Corner.medium),
+                        ) { Text(s.app.name, style = carText(16)) }
                     }
                 }
             }
@@ -357,26 +355,26 @@ fun UninstallDialog(
     val inSystem = s.systemCode != null && root
     var data by remember { mutableStateOf(inData) }
     var system by remember { mutableStateOf(!inData && inSystem) }
-    CarAlertDialog(
+    AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.uninstall_title, s.app.name)) },
         text = {
             Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (inData) {
-                        Pill(stringResource(R.string.uninstall_data), selected = data && !system, small = true) {
+                        Pill(stringResource(R.string.uninstall_data), selected = data && !system) {
                             data = true
                             system = false
                         }
                     }
                     if (inSystem) {
-                        Pill(stringResource(R.string.uninstall_system), selected = system && !data, small = true) {
+                        Pill(stringResource(R.string.uninstall_system), selected = system && !data) {
                             data = false
                             system = true
                         }
                     }
                     if (inData && inSystem) {
-                        Pill(stringResource(R.string.uninstall_both), selected = data && system, small = true) {
+                        Pill(stringResource(R.string.uninstall_both), selected = data && system) {
                             data = true
                             system = true
                         }
@@ -386,7 +384,7 @@ fun UninstallDialog(
                     Text(stringResource(if (s.systemCode != null && !system) R.string.uninstall_data_update else R.string.uninstall_data_text))
                 }
                 if (system) {
-                    Text(stringResource(R.string.uninstall_system_text))
+                    Text(stringResource(R.string.uninstall_system_text)) // app-check: E22 ok, what is removed: read whole
                     Text(stringResource(R.string.uninstall_system_warning), color = WarningColor, style = carText(13))
                 }
                 if (s.systemCode != null && !root) Hint(stringResource(R.string.uninstall_system_root))

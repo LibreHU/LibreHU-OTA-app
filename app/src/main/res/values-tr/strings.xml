@@ -5,7 +5,6 @@
     <string name="check">Denetle</string>
     <string name="checking">GitHub\'da denetleniyor…</string>
     <string name="never_checked">Henüz denetlenmedi</string>
-    <string name="all_up_to_date">Her şey güncel · %1$s</string>
     <string name="check_failed">Denetim başarısız: %1$s</string>
     <string name="rate_limited">GitHub sınırına ulaşıldı (saatte 60 denetim): %1$s sonra yeniden</string>
     <string name="update_all">Tümünü güncelle</string>
@@ -31,15 +30,12 @@
     <string name="uninstall_install">Kaldır ve yükle</string>
     <string name="replace_system">/system içinde değiştir</string>
     <string name="channel_updates">Güncellemeler</string>
-    <string name="beta_channel">Beta kanalı</string>
-    <string name="beta_channel_sub">Beta kanalı: yenilikler önce gelir, hata içerebilir; kararlı sürümün yerini alır (aynı uygulama, aynı veriler). Kararlıya dönmek için: işareti kaldırın, sonra Sürümler › kararlı bir sürüm.</string>
     <plurals name="updates_title">
         <item quantity="one">%1$d güncelleme mevcut</item>
         <item quantity="other">%1$d güncelleme mevcut</item>
     </plurals>
     <string name="versions">Sürümler</string>
     <string name="logs">Günlükler</string>
-    <string name="versions_title">%1$s: sürümler</string>
     <string name="versions_none">Bu edisyon için GitHub\'da henüz saklanan derleme yok (uygulamanın bir sonraki derlemesi ekler).</string>
     <string name="versions_hint">Edisyonun son 15 derlemesi saklanır. Daha eskisine dönmek: Android buna yalnızca önce kaldırarak izin verir (ya da root ile ayarlar korunarak).</string>
     <string name="install_this">Bu sürümü yükle</string>
@@ -149,7 +145,6 @@
     <string name="zips_less">Daha az</string>
     <string name="previous">Önceki</string>
     <string name="next">Sonraki</string>
-    <string name="details_screenshots">Ekran görüntüleri</string>
     <string name="zips_incompatible">Bu cihaz için değil (%1$s; %2$s için yapıldı).</string>
     <string name="zips_flash">TWRP ile yükle</string>
     <string name="zips_write_image">Şimdi %1$s bölümüne yaz</string>
@@ -174,17 +169,12 @@
     <string name="not_installed_short">yüklü değil</string>
     <string name="set_notify_transfers">İndirme ve kurulum bildirimleri</string>
     <string name="set_notify_transfers_hint">İlerleme, hız ve kalan süre, duraklat / devam et, sonra yüklendi ya da başarısız; arka plandaki kurulumlar için de.</string>
-    <string name="nav_apps">Uygulamalar</string>
-    <string name="nav_updates">Güncellemeler</string>
-    <string name="nav_zips">Zip\'ler</string>
     <string name="nav_downloads">İndirmeler</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="back">Geri</string>
     <string name="last_check">Denetlendi: %1$s</string>
-    <string name="edition_current">Edisyon: %1$s (Ayarlar\'dan değiştirilir)</string>
     <string name="apps_empty">Katalogda henüz uygulama yok</string>
     <string name="apps_installed">Yüklü (%1$d)</string>
-    <string name="apps_available">Yüklenecek (%1$d)</string>
     <string name="status_downloading">İndiriliyor</string>
     <string name="status_paused">Duraklatıldı</string>
     <string name="status_reboot">Yeniden başlatma gerekli</string>
@@ -194,7 +184,6 @@
     <string name="status_unknown">GitHub\'da yok</string>
     <string name="status_up_to_date">Güncel</string>
     <string name="updates_none">Her şey güncel</string>
-    <string name="updates_none_hint">Sağ üstteki düğmeyle yeniden denetleyin.</string>
     <string name="updates_ignored">Yok sayılan güncellemeler (%1$d)</string>
     <string name="details_whats_new">Yenilikler</string>
     <string name="details_info">Bilgi</string>
@@ -358,11 +347,6 @@
     <string name="catalog_desc_dashcam">USB kameralar, sürekli kayıt</string>
     <string name="catalog_desc_kernelsu">LibreHU çekirdeği için root</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Geri</string>
-    <string name="kit_options">Seçenekler</string>
-    <string name="kit_on">AÇIK</string>
-    <string name="kit_off">KAPALI</string>
-    <string name="kit_page">Sayfa %1$d / %2$d</string>
     <string name="check_now">Şimdi denetle</string>
     <string name="cars_open_service">LibreHU service\'i aç</string>
     <string name="store_nav_home">Ana sayfa</string>
@@ -427,7 +411,6 @@
     <string name="install_s5_kernel_todo">Orijinal çekirdek: %1$s</string>
     <string name="install_s5_lineage_short">USB bellekte zip, TWRP\'de yüklenir</string>
     <string name="install_s5_lineage_text">Zip\'i siteden indirin, SHA-256\'sını doğrulayın ve bir USB belleğe kopyalayın. TWRP\'de: Wipe › Format Data (ilk kurulum), Install › zip, Reboot › System. /vendor\'u asla biçimlendirmeyin.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Daha fazla ayrıntı</string>
     <string name="store_less">Daha az ayrıntı</string>
     <string name="reboot_confirm_text">Müzik, navigasyon ve kamera, teyp yeniden başlayana kadar durur.</string>

@@ -76,7 +76,7 @@ import org.librehu.ota.ui.components.working
 import org.librehu.ota.ui.details.LogsDialog
 import org.librehu.ota.ui.details.UninstallDialog
 import org.librehu.ota.ui.details.VersionsCard
-import org.librehu.ota.ui.updates.ChangesList
+import org.librehu.ota.ui.details.ChangesList
 
 private val PageMaxWidth = Layout.textColumnMax
 

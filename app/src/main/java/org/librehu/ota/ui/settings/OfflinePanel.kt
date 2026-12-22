@@ -62,7 +62,7 @@ fun OfflinePanel() {
     Card(title = stringResource(R.string.offline_title)) {
         Setting {
             Hint(stringResource(R.string.offline_hint))
-            Pill(stringResource(R.string.offline_pick), selected = items == null, small = true, enabled = !busy) { runCatching { pick.launch(null) } }
+            Pill(stringResource(R.string.offline_pick), selected = items == null, enabled = !busy) { runCatching { pick.launch(null) } }
             if (busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
         }
         items?.let { list ->
@@ -84,7 +84,7 @@ fun OfflinePanel() {
                             }
 
                             c == null -> {
-                                Pill(stringResource(R.string.offline_check), small = true, enabled = !busy) {
+                                Pill(stringResource(R.string.offline_check), enabled = !busy) {
                                     busy = true
                                     scope.launch {
                                         checked[item.uri] = withContext(Dispatchers.IO) { Offline.check(context, item) }
@@ -94,7 +94,7 @@ fun OfflinePanel() {
                             }
 
                             c.ok -> {
-                                Pill(stringResource(R.string.offline_install), selected = true, small = true, enabled = !busy) {
+                                Pill(stringResource(R.string.offline_install), selected = true, enabled = !busy) {
                                     busy = true
                                     scope.launch {
                                         val out = withContext(Dispatchers.IO) { Offline.install(context, c) }
@@ -114,7 +114,7 @@ fun OfflinePanel() {
             }
         }
         if (askReboot) {
-            Pill(stringResource(R.string.offline_reboot_recovery), small = true) {
+            Pill(stringResource(R.string.offline_reboot_recovery)) {
                 scope.launch(Dispatchers.IO) { Configs.rebootRecovery() }
             }
         }

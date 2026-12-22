@@ -1,73 +1,37 @@
 package org.librehu.ota.ui
 
 import android.content.Context
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.DirectionsCar
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.librehu.ota.R
 import org.librehu.ota.data.AppRepository
-import org.librehu.ota.data.OtaSettingsStore
-import org.librehu.ota.ui.apps.AppsScreen
 import org.librehu.ota.ui.components.needsChoice
 import org.librehu.ota.ui.components.time
-import org.librehu.ota.ui.components.working
-import org.librehu.ota.ui.details.AppDetailsScreen
+import org.librehu.ota.ui.details.BulkSystemDialog
 import org.librehu.ota.ui.details.ChoiceDialogs
-import org.librehu.ota.ui.downloads.DownloadsScreen
-import org.librehu.ota.ui.settings.SettingsScreen
-import org.librehu.ota.ui.updates.UpdatesScreen
-import org.librehu.ota.ui.zips.ZipsScreen
-
-/** Pages of the navigation rail. */
-enum class Page(
-    val icon: ImageVector,
-    val label: Int,
-) {
-    APPS(Icons.Default.Apps, R.string.nav_apps),
-    UPDATES(Icons.Default.SystemUpdate, R.string.nav_updates),
-    CARS(Icons.Default.DirectionsCar, R.string.nav_cars),
-    ZIPS(Icons.Default.Archive, R.string.nav_zips),
-    COMPILE(Icons.Default.Speed, R.string.nav_compile),
-    DOWNLOADS(Icons.Default.Download, R.string.nav_downloads),
-    SETTINGS(Icons.Default.Settings, R.string.nav_settings),
-    INFO(Icons.Default.Info, R.string.info_title),
-}
+import org.librehu.ota.ui.setup.QuickSetup
+import org.librehu.ota.ui.setup.QuickSetupState
+import org.librehu.ota.ui.store.StoreApp
+import org.librehu.ota.ui.store.StoreTheme
 
 /**
- * LibreHU Apps, laid out like Aurora Store for a car screen: a navigation rail (apps, updates with their count, zips,
- * downloads with the running ones, settings), a title bar with the state of the last check, and an app's details
- * page over it. Choices an install waits for (signature, older version, /system) open wherever the user is.
+ * LibreHU Apps, laid out like an app store (store/StoreApp). Choices an install waits for (signature, older version,
+ * /system), the bulk /system install and the quick setup open over every page.
  */
 @Composable
 fun OtaApp(
@@ -75,82 +39,14 @@ fun OtaApp(
     open: (String) -> Unit,
 ) {
     val apps by repo.apps.collectAsStateWithLifecycle()
-    val busy by repo.busy.collectAsStateWithLifecycle()
-    val message by repo.message.collectAsStateWithLifecycle()
-    val settings by OtaSettingsStore.get(LocalContext.current).collectAsStateWithLifecycle()
-    var page by rememberSaveable { mutableStateOf(Page.APPS) }
-    var details by rememberSaveable { mutableStateOf<String?>(null) }
     var bulk by remember { mutableStateOf(false) }
-    val offline by repo.offline.collectAsStateWithLifecycle()
-    BackHandler(enabled = details != null) { details = null }
-
-    val updates = apps.count { it.updateAvailable && it.app.packageName !in settings.ignored }
-    val running = apps.count { it.working }
-
-    // The page (or an app's details) under the bars, the same in every look.
-    val content: @Composable ColumnScope.() -> Unit = {
-        val d = details
-        val pending by repo.pendingRecovery.collectAsStateWithLifecycle()
-        if (pending.isNotEmpty()) RecoveryBanner(pending) { repo.rebootRecovery() }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (d != null) {
-                AppDetailsScreen(d, repo, open)
-            } else {
-                val show: (String) -> Unit = { details = it }
-                when (page) {
-                    Page.APPS -> AppsScreen(repo, open, show)
-                    Page.UPDATES -> UpdatesScreen(repo, open, show)
-                    Page.CARS -> org.librehu.ota.ui.cars.CarsScreen(show)
-                    Page.ZIPS -> ZipsScreen()
-                    Page.COMPILE -> org.librehu.ota.ui.compile.CompileScreen()
-                    Page.DOWNLOADS -> DownloadsScreen(repo, show)
-                    Page.SETTINGS -> SettingsScreen(repo)
-                    Page.INFO -> InfoContent()
-                }
-            }
-        }
-    }
-    // LibreHU Launcher's car styles (the launcher asks the app for them): the pages as soft keys or tabs.
-    if (carStyled) {
-        val context = LocalContext.current
-        val d = details
-        OtaStyledFrame(
-            page = page,
-            onPage = {
-                page = it
-                details = null
-            },
-            title = if (d != null) apps.firstOrNull { it.app.packageName == d }?.app?.name.orEmpty() else stringResource(page.label),
-            subtitle = if (d == null) status(context, busy, message, repo.lastCheck, offline) else null,
-            details = d != null,
-            updates = updates,
-            running = running,
-            busy = busy,
-            onRefresh = if (d == null && page != Page.SETTINGS && page != Page.COMPILE && page != Page.INFO) ({ repo.check() }) else null,
-            onBulk = { bulk = true },
-            onReboot = { repo.reboot() },
-            onRebootRecovery = { repo.rebootRecovery() },
-            content = content,
-        )
-    }
-    // Choices an install waits for, the bulk /system install and the quick setup, over every page.
-    val dialogs: @Composable () -> Unit = {
+    StoreTheme {
+        StoreApp(repo, open, onBulk = { bulk = true })
         apps.firstOrNull { it.needsChoice }?.let { ChoiceDialogs(it, repo) }
-        if (bulk) org.librehu.ota.ui.details.BulkSystemDialog(repo) { bulk = false }
+        if (bulk) BulkSystemDialog(repo) { bulk = false }
         // Quick setup over everything: at the first start, or from the settings.
-        val setup by org.librehu.ota.ui.setup.QuickSetupState.shown
-            .collectAsStateWithLifecycle()
-        if (setup == true) org.librehu.ota.ui.setup.QuickSetup(repo)
-    }
-    if (carStyled) {
-        dialogs()
-    } else {
-        // Every other look (the launcher's modern and retro styles, phones, tablets): the store (store/StoreApp),
-        // its dialogs in the same theme.
-        org.librehu.ota.ui.store.StoreTheme {
-            org.librehu.ota.ui.store.StoreApp(repo, open, onBulk = { bulk = true })
-            dialogs()
-        }
+        val setup by QuickSetupState.shown.collectAsStateWithLifecycle()
+        if (setup == true) QuickSetup(repo)
     }
 }
 
@@ -209,6 +105,3 @@ internal fun status(
         last == 0L -> context.getString(R.string.never_checked)
         else -> context.getString(R.string.last_check, org.librehu.ota.ui.components.dateTime(last))
     }
-
-/** Gap between the cards of a page. */
-val PageSpacing = Arrangement.spacedBy(12.dp)

@@ -5,7 +5,6 @@
     <string name="check">Проверить</string>
     <string name="checking">Проверка на GitHub…</string>
     <string name="never_checked">Ещё не проверялось</string>
-    <string name="all_up_to_date">Всё обновлено · %1$s</string>
     <string name="check_failed">Ошибка проверки: %1$s</string>
     <string name="rate_limited">Достигнут лимит GitHub (60 проверок в час): снова после %1$s</string>
     <string name="update_all">Обновить всё</string>
@@ -31,8 +30,6 @@
     <string name="uninstall_install">Удалить и установить</string>
     <string name="replace_system">Заменить в /system</string>
     <string name="channel_updates">Обновления</string>
-    <string name="beta_channel">Бета-канал</string>
-    <string name="beta_channel_sub">Бета-канал: новинки раньше, возможны ошибки; заменяет стабильную версию (то же приложение, те же данные). Вернуться к стабильной: снимите отметку, затем Версии › стабильная версия.</string>
     <plurals name="updates_title">
         <item quantity="one">Доступно %1$d обновление</item>
         <item quantity="few">Доступно %1$d обновления</item>
@@ -41,7 +38,6 @@
     </plurals>
     <string name="versions">Версии</string>
     <string name="logs">Журналы</string>
-    <string name="versions_title">%1$s: версии</string>
     <string name="versions_none">Для этой редакции на GitHub ещё нет сохранённых сборок (следующая сборка приложения их добавит).</string>
     <string name="versions_hint">Хранятся последние 15 сборок редакции. Вернуться к более старой: Android разрешает это только после удаления (или, с root, с сохранением настроек).</string>
     <string name="install_this">Установить эту версию</string>
@@ -151,7 +147,6 @@
     <string name="zips_less">Свернуть</string>
     <string name="previous">Назад</string>
     <string name="next">Далее</string>
-    <string name="details_screenshots">Скриншоты</string>
     <string name="zips_incompatible">Не для этого устройства (%1$s; сделано для %2$s).</string>
     <string name="zips_flash">Прошить через TWRP</string>
     <string name="zips_write_image">Записать в %1$s сейчас</string>
@@ -178,17 +173,12 @@
     <string name="not_installed_short">не установлено</string>
     <string name="set_notify_transfers">Уведомления о загрузке и установке</string>
     <string name="set_notify_transfers_hint">Прогресс, скорость и оставшееся время, пауза / продолжение, затем «установлено» или ошибка; также для фоновых установок.</string>
-    <string name="nav_apps">Приложения</string>
-    <string name="nav_updates">Обновления</string>
-    <string name="nav_zips">Zip</string>
     <string name="nav_downloads">Загрузки</string>
     <string name="nav_settings">Настройки</string>
     <string name="back">Назад</string>
     <string name="last_check">Проверено %1$s</string>
-    <string name="edition_current">Редакция: %1$s (меняется в Настройках)</string>
     <string name="apps_empty">В каталоге пока нет приложений</string>
     <string name="apps_installed">Установленные (%1$d)</string>
-    <string name="apps_available">Для установки (%1$d)</string>
     <string name="status_downloading">Загрузка</string>
     <string name="status_paused">Пауза</string>
     <string name="status_reboot">Нужен перезапуск</string>
@@ -198,7 +188,6 @@
     <string name="status_unknown">Нет на GitHub</string>
     <string name="status_up_to_date">Актуально</string>
     <string name="updates_none">Всё обновлено</string>
-    <string name="updates_none_hint">Проверьте ещё раз кнопкой вверху справа.</string>
     <string name="updates_ignored">Пропускаемые обновления (%1$d)</string>
     <string name="details_whats_new">Что нового</string>
     <string name="details_info">Информация</string>
@@ -362,11 +351,6 @@
     <string name="catalog_desc_dashcam">USB-камеры, непрерывная запись</string>
     <string name="catalog_desc_kernelsu">Root для ядра LibreHU</string>
     <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
-    <string name="kit_back">Назад</string>
-    <string name="kit_options">Параметры</string>
-    <string name="kit_on">ВКЛ</string>
-    <string name="kit_off">ВЫКЛ</string>
-    <string name="kit_page">Страница %1$d из %2$d</string>
     <string name="check_now">Проверить сейчас</string>
     <string name="cars_open_service">Открыть LibreHU service</string>
     <string name="store_nav_home">Главная</string>
@@ -431,7 +415,6 @@
     <string name="install_s5_kernel_todo">Штатное ядро: %1$s</string>
     <string name="install_s5_lineage_short">Zip на USB-флешке, установка в TWRP</string>
     <string name="install_s5_lineage_text">Скачайте zip с сайта, проверьте SHA-256 и скопируйте на USB-флешку. В TWRP: Wipe › Format Data (первая установка), Install › zip, Reboot › System. Никогда не форматируйте /vendor.</string>
-    <!-- UX audit 20/12/2026 -->
     <string name="store_more">Подробнее</string>
     <string name="store_less">Свернуть</string>
     <string name="reboot_confirm_text">Музыка, навигация и камера остановятся до перезапуска магнитолы.</string>
