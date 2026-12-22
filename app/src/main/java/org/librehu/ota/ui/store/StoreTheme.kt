@@ -273,7 +273,7 @@ private val PhoneTypography: Typography = Typography().withFamily(GoogleSansFlex
  */
 private val CarTypography: Typography =
     Typography().withFamily(GoogleSansFlex).let { t ->
-        fun TextStyle.at(size: Int, line: Int) = copy(fontSize = size.sp, lineHeight = line.sp)
+        fun TextStyle.at(size: Int, line: Int, weight: FontWeight? = fontWeight) = copy(fontWeight = weight, fontSize = size.sp, lineHeight = line.sp)
         Typography(
             displayLarge = t.displayLarge.at(72, 80),
             displayMedium = t.displayMedium.at(60, 68),
@@ -290,21 +290,21 @@ private val CarTypography: Typography =
             labelLarge = t.labelLarge.at(22, 28),
             labelMedium = t.labelMedium.at(20, 26),
             labelSmall = t.labelSmall.at(20, 26),
-            displayLargeEmphasized = t.displayLargeEmphasized.at(72, 80),
-            displayMediumEmphasized = t.displayMediumEmphasized.at(60, 68),
-            displaySmallEmphasized = t.displaySmallEmphasized.at(52, 60),
-            headlineLargeEmphasized = t.headlineLargeEmphasized.at(44, 52),
-            headlineMediumEmphasized = t.headlineMediumEmphasized.at(36, 44),
-            headlineSmallEmphasized = t.headlineSmallEmphasized.at(30, 38),
-            titleLargeEmphasized = t.titleLargeEmphasized.at(28, 36),
-            titleMediumEmphasized = t.titleMediumEmphasized.at(26, 32),
-            titleSmallEmphasized = t.titleSmallEmphasized.at(24, 30),
-            bodyLargeEmphasized = t.bodyLargeEmphasized.at(24, 32),
-            bodyMediumEmphasized = t.bodyMediumEmphasized.at(22, 30),
-            bodySmallEmphasized = t.bodySmallEmphasized.at(20, 28),
-            labelLargeEmphasized = t.labelLargeEmphasized.at(22, 28),
-            labelMediumEmphasized = t.labelMediumEmphasized.at(20, 26),
-            labelSmallEmphasized = t.labelSmallEmphasized.at(20, 26),
+            displayLargeEmphasized = t.displayLarge.at(72, 80, FontWeight.Medium),
+            displayMediumEmphasized = t.displayMedium.at(60, 68, FontWeight.Medium),
+            displaySmallEmphasized = t.displaySmall.at(52, 60, FontWeight.Medium),
+            headlineLargeEmphasized = t.headlineLarge.at(44, 52, FontWeight.Medium),
+            headlineMediumEmphasized = t.headlineMedium.at(36, 44, FontWeight.Medium),
+            headlineSmallEmphasized = t.headlineSmall.at(30, 38, FontWeight.Medium),
+            titleLargeEmphasized = t.titleLarge.at(28, 36, FontWeight.Medium),
+            titleMediumEmphasized = t.titleMedium.at(26, 32, FontWeight.Bold),
+            titleSmallEmphasized = t.titleSmall.at(24, 30, FontWeight.Bold),
+            bodyLargeEmphasized = t.bodyLarge.at(24, 32, FontWeight.Medium),
+            bodyMediumEmphasized = t.bodyMedium.at(22, 30, FontWeight.Medium),
+            bodySmallEmphasized = t.bodySmall.at(20, 28, FontWeight.Medium),
+            labelLargeEmphasized = t.labelLarge.at(22, 28, FontWeight.Bold),
+            labelMediumEmphasized = t.labelMedium.at(20, 26, FontWeight.Bold),
+            labelSmallEmphasized = t.labelSmall.at(20, 26, FontWeight.Bold),
         )
     }
 

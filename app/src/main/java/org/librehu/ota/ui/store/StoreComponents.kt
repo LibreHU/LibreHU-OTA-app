@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -154,7 +155,7 @@ fun StoreIconButton(
         onClick = onClick,
         shapes = IconButtonDefaults.shapes(),
         enabled = enabled,
-        modifier = if (dims.car) Modifier.size(IconButtonDefaults.mediumContainerSize()) else Modifier,
+        modifier = if (dims.car) Modifier.minimumInteractiveComponentSize().size(IconButtonDefaults.mediumContainerSize()) else Modifier,
     ) { Icon(icon, label, Modifier.size(if (dims.car) IconButtonDefaults.mediumIconSize else IconButtonDefaults.smallIconSize)) }
 }
 
