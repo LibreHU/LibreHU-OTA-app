@@ -196,10 +196,13 @@ fun QuickSetup(repo: AppRepository) {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (step in 1..2) Pill(stringResource(R.string.setup_back)) { step-- }
+            // From the page the key was drawn for, never step++ / step--: on a late screen one key gets several taps before it is
+            // drawn again, and each of them moved one page further (the list of apps was skipped).
+            val shown = step
+            if (shown in 1..2) Pill(stringResource(R.string.setup_back)) { step = shown - 1 }
             Spacer(Modifier.weight(1f))
             when (step) {
-                0, 1 -> Pill(stringResource(R.string.setup_next), selected = true) { step++ }
+                0, 1 -> Pill(stringResource(R.string.setup_next), selected = true) { step = shown + 1 }
                 2 ->
                     Pill(stringResource(R.string.setup_install_n, chosen.size), selected = true, enabled = chosen.isNotEmpty() && !busy) {
                         started = chosen.map { it.app.packageName }.toSet()
