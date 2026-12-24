@@ -73,7 +73,7 @@
     <string name="system_read_only">/system hanya-baca (%1$s): dm-verity, atau overlay modul root. Pasang saja sebagai modul: hasilnya sama, partisi tidak disentuh.</string>
     <string name="system_module_text">Modul %1$s (disarankan): di-mount di atas /system setiap kali menyala, partisi tidak diubah (bekerja dengan dm-verity), dihapus dari daftar modul %1$s.</string>
     <string name="system_no_module">Magisk, KernelSU, atau APatch tidak ditemukan: hanya bisa menulis ke /system (perlu /system yang bisa di-mount ulang untuk ditulisi).</string>
-    <string name="system_metamodule">KernelSU resmi 3.0 ke atas: modul hanya mengubah /system dengan metamodul (meta-overlayfs, dari pengelola KernelSU). KernelSU Next me-mount-nya sendiri.</string>
+    <string name="system_metamodule">KernelSU dan KernelSU Next 3.0 ke atas: modul hanya mengubah /system dengan metamodul (dari pengelola KernelSU).</string>
     <string name="system_as_module">Pasang sebagai modul %1$s</string>
     <string name="system_write">Tulis ke /system</string>
     <string name="cfg_apply">Terapkan</string>

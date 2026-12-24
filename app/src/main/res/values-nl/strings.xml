@@ -74,7 +74,7 @@
     <string name="system_read_only">/system is alleen-lezen (%1$s): dm-verity, of de overlay van rootmodules. Installeer haar liever als module: hetzelfde resultaat, de partitie blijft onaangeroerd.</string>
     <string name="system_module_text">Module %1$s (aanbevolen): bij elke start over /system gekoppeld, de partitie wordt niet gewijzigd (werkt met dm-verity), te verwijderen via de modulelijst van %1$s.</string>
     <string name="system_no_module">Geen Magisk, KernelSU of APatch gevonden: alleen schrijven in /system is mogelijk (vereist een /system dat opnieuw beschrijfbaar kan worden gekoppeld).</string>
-    <string name="system_metamodule">Officiële KernelSU 3.0 en later: modules wijzigen /system alleen met een metamodule (meta-overlayfs, via de KernelSU-beheerder). KernelSU Next koppelt ze zelf.</string>
+    <string name="system_metamodule">KernelSU en KernelSU Next 3.0 en later: modules wijzigen /system alleen met een metamodule (via de KernelSU-beheerder).</string>
     <string name="system_as_module">Installeren als %1$s-module</string>
     <string name="system_write">Schrijven in /system</string>
     <string name="cfg_apply">Toepassen</string>

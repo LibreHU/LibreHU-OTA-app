@@ -73,7 +73,7 @@
     <string name="system_read_only">/system เป็นแบบอ่านอย่างเดียว (%1$s): dm-verity หรือโอเวอร์เลย์ของโมดูลรูท ให้ติดตั้งเป็นโมดูลแทน: ผลลัพธ์เหมือนกันและไม่แตะพาร์ติชัน</string>
     <string name="system_module_text">โมดูล %1$s (แนะนำ): เมานต์ทับ /system ทุกครั้งที่เปิดเครื่อง ไม่แก้ไขพาร์ติชัน (ใช้กับ dm-verity ได้) ลบได้จากรายการโมดูลของ %1$s</string>
     <string name="system_no_module">ไม่พบ Magisk, KernelSU หรือ APatch: เขียนลง /system ได้อย่างเดียว (ต้องมี /system ที่เมานต์ใหม่ให้เขียนได้)</string>
-    <string name="system_metamodule">KernelSU ทางการ 3.0 ขึ้นไป: โมดูลจะเปลี่ยน /system ได้ก็ต่อเมื่อมีเมตาโมดูล (meta-overlayfs จากตัวจัดการ KernelSU) KernelSU Next เมานต์เองได้</string>
+    <string name="system_metamodule">KernelSU และ KernelSU Next 3.0 ขึ้นไป: โมดูลจะเปลี่ยน /system ได้ก็ต่อเมื่อมีเมตาโมดูล (จากตัวจัดการ KernelSU)</string>
     <string name="system_as_module">ติดตั้งเป็นโมดูล %1$s</string>
     <string name="system_write">เขียนลง /system</string>
     <string name="cfg_apply">ใช้</string>

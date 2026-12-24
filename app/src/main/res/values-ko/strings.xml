@@ -73,7 +73,7 @@
     <string name="system_read_only">/system이 읽기 전용입니다(%1$s): dm-verity, 또는 루트 모듈의 오버레이. 대신 모듈로 설치하세요: 결과는 같고 파티션은 그대로입니다.</string>
     <string name="system_module_text">%1$s 모듈(권장): 시작할 때마다 /system 위에 마운트되고 파티션은 바뀌지 않으며(dm-verity와 호환), %1$s의 모듈 목록에서 제거합니다.</string>
     <string name="system_no_module">Magisk, KernelSU, APatch를 찾지 못했습니다: /system에 직접 쓰기만 가능합니다(쓰기로 다시 마운트할 수 있는 /system 필요).</string>
-    <string name="system_metamodule">공식 KernelSU 3.0 이상: 모듈은 메타모듈(meta-overlayfs, KernelSU 관리자에서)이 있어야만 /system을 바꿉니다. KernelSU Next는 직접 마운트합니다.</string>
+    <string name="system_metamodule">KernelSU 및 KernelSU Next 3.0 이상: 모듈은 메타모듈(KernelSU 관리자에서 설치)이 있어야만 /system을 바꿉니다.</string>
     <string name="system_as_module">%1$s 모듈로 설치</string>
     <string name="system_write">/system에 쓰기</string>
     <string name="cfg_apply">적용</string>

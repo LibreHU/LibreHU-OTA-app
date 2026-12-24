@@ -74,7 +74,7 @@
     <string name="system_read_only">/system é só de leitura (%1$s): dm-verity, ou a sobreposição dos módulos root. Instale-a antes como módulo: mesmo resultado, a partição fica intacta.</string>
     <string name="system_module_text">Módulo %1$s (recomendado): montado sobre /system a cada arranque, a partição não é modificada (funciona com dm-verity), remove-se a partir da lista de módulos do %1$s.</string>
     <string name="system_no_module">Nenhum Magisk, KernelSU ou APatch encontrado: só é possível escrever em /system (é preciso um /system que possa ser remontado em escrita).</string>
-    <string name="system_metamodule">KernelSU oficial 3.0 e posteriores: os módulos só alteram /system com um metamódulo (meta-overlayfs, a partir do gestor do KernelSU). O KernelSU Next monta-os por si.</string>
+    <string name="system_metamodule">KernelSU e KernelSU Next 3.0 e posteriores: os módulos só alteram /system com um metamódulo (a partir do gestor do KernelSU).</string>
     <string name="system_as_module">Instalar como módulo %1$s</string>
     <string name="system_write">Escrever em /system</string>
     <string name="cfg_apply">Aplicar</string>

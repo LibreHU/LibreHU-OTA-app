@@ -48,9 +48,10 @@
         <package android:name="org.librehu.helper" />
         <package android:name="org.librehu.headunit" />
         <package android:name="org.librehu.carplay" />
-        <!-- Root managers: official KernelSU 3+ needs a metamodule to change /system, KernelSU Next does not. -->
+        <!-- Root managers: KernelSU and KernelSU Next 3.0+ need a metamodule to change /system. Second Next: 32-bit JCAC10003. -->
         <package android:name="me.weishu.kernelsu" />
         <package android:name="com.rifsxd.ksunext" />
+        <package android:name="org.librehu.ksunext" />
     </queries>
 
     <!-- LibreHU apps (same signing key): LibreHU-service's bridge reads and changes this app's settings for the phone app. -->

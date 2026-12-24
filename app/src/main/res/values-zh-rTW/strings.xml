@@ -73,7 +73,7 @@
     <string name="system_read_only">/system 為唯讀（%1$s）：dm-verity，或 Root 模組的疊加層。請改以模組方式安裝：結果相同，分割區保持不變。</string>
     <string name="system_module_text">%1$s 模組（建議）：每次開機時掛載在 /system 之上，不修改分割區（相容 dm-verity），可從 %1$s 的模組清單移除。</string>
     <string name="system_no_module">找不到 Magisk、KernelSU 或 APatch：只能直接寫入 /system（需要可重新掛載為可寫入的 /system）。</string>
-    <string name="system_metamodule">官方 KernelSU 3.0 以上：模組只有搭配中繼模組（meta-overlayfs，從 KernelSU 管理器安裝）才能修改 /system。KernelSU Next 會自行掛載。</string>
+    <string name="system_metamodule">KernelSU 與 KernelSU Next 3.0 以上：模組只有搭配中繼模組（從 KernelSU 管理器安裝）才能修改 /system。</string>
     <string name="system_as_module">以 %1$s 模組安裝</string>
     <string name="system_write">寫入 /system</string>
     <string name="cfg_apply">套用</string>

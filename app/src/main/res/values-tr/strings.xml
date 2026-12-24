@@ -74,7 +74,7 @@
     <string name="system_read_only">/system salt okunur (%1$s): dm-verity ya da root modüllerinin katmanı. Bunun yerine modül olarak yükleyin: aynı sonuç, bölüm dokunulmadan kalır.</string>
     <string name="system_module_text">%1$s modülü (önerilen): her açılışta /system\'in üzerine bağlanır, bölüm değiştirilmez (dm-verity ile çalışır), %1$s modül listesinden kaldırılır.</string>
     <string name="system_no_module">Magisk, KernelSU ya da APatch bulunamadı: yalnızca /system\'e yazmak mümkün (yazılabilir olarak yeniden bağlanabilen bir /system gerekir).</string>
-    <string name="system_metamodule">Resmî KernelSU 3.0 ve sonrası: modüller /system\'i yalnızca bir metamodülle değiştirir (meta-overlayfs, KernelSU yöneticisinden). KernelSU Next onları kendisi bağlar.</string>
+    <string name="system_metamodule">KernelSU ve KernelSU Next 3.0 ve sonrası: modüller /system\'i yalnızca bir metamodülle değiştirir (KernelSU yöneticisinden).</string>
     <string name="system_as_module">%1$s modülü olarak yükle</string>
     <string name="system_write">/system\'e yaz</string>
     <string name="cfg_apply">Uygula</string>

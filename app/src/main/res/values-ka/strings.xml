@@ -74,7 +74,7 @@
     <string name="system_read_only">/system მხოლოდ წაკითხვადია (%1$s): dm-verity ან root-მოდულების ფენა. უმჯობესია მოდულად დააინსტალიროთ: შედეგი იგივეა, დანაყოფი ხელუხლებელი რჩება.</string>
     <string name="system_module_text">%1$s-ის მოდული (რეკომენდებული): ყოველ ჩართვაზე მონტირდება /system-ის ზემოდან, დანაყოფი არ იცვლება (მუშაობს dm-verity-სთან), იშლება %1$s-ის მოდულების სიიდან.</string>
     <string name="system_no_module">Magisk, KernelSU ან APatch ვერ მოიძებნა: შესაძლებელია მხოლოდ /system-ში ჩაწერა (საჭიროა /system, რომელიც ჩასაწერად ხელახლა მონტირდება).</string>
-    <string name="system_metamodule">ოფიციალური KernelSU 3.0 და უფრო ახალი: მოდულები /system-ს მხოლოდ მეტამოდულით ცვლიან (meta-overlayfs, KernelSU-ის მენეჯერიდან). KernelSU Next მათ თავად ამონტაჟებს.</string>
+    <string name="system_metamodule">KernelSU და KernelSU Next 3.0 და უფრო ახალი: მოდულები /system-ს მხოლოდ მეტამოდულით ცვლიან (KernelSU-ის მენეჯერიდან).</string>
     <string name="system_as_module">დაინსტალირება %1$s-ის მოდულად</string>
     <string name="system_write">ჩაწერა /system-ში</string>
     <string name="cfg_apply">გამოყენება</string>

@@ -54,6 +54,11 @@ installation (`install/`) n'ont pas changé.
   release n'en donnent pas. Signé par ses auteurs, pas avec la clé LibreHU. Champ facultatif `"cert"` : SHA-256 du
   certificat de signature attendu (plusieurs séparés par des virgules) pour une appli hors LibreHU ; vérifié avant
   l'installation (voir *Clé de signature vérifiée* plus bas).
+  Champ facultatif `"abis"` (24/12/2026) : les processeurs pour lesquels l'appli est faite (`["arm64-v8a"]` : UJC201,
+  `["armeabi-v7a"]` : JCAC10003) ; l'appli n'est montrée que sur ces autoradios, sans ce champ elle l'est partout. Une
+  appli réservée à certains autoradios se met dans la liste `"unit_apps"`, à part de `"apps"` : les versions de LibreHU
+  Apps d'avant ce champ la proposeraient partout. C'est le cas de **KernelSU Next (JCAC10003)**, la version 32 bits de
+  LibreHU (`LibreHU/LibreHU-KernelSU-Next-App`, paquet `org.librehu.ksunext`), l'appli officielle n'existant qu'en 64 bits.
 - **Releases** : chaque dépôt publie, à chaque push, une pré-release continue par branche (`latest-<branche>`) avec
   l'APK et sa version dans les notes (`versionCode=…`, `versionName=…`), par l'étape « Rolling release » de son
   workflow `build.yml`. Il garde aussi les **15 dernières compilations** de chaque branche, en releases numérotées
@@ -128,8 +133,8 @@ installation (`install/`) n'ont pas changé.
     la commande du gestionnaire (`magisk --install-module`, `ksud module install`, `apd module install`), monté
     par-dessus /system à chaque démarrage. La partition n'est pas modifiée : fonctionne avec dm-verity ou un /system
     en lecture seule, et se retire depuis la liste des modules. Une ancienne copie ailleurs dans /system est masquée
-    (`.replace`). KernelSU officiel 3.0 et plus ne monte les fichiers /system des modules qu'avec un **metamodule**
-    (meta-overlayfs) ; KernelSU Next et Magisk les montent eux-mêmes.
+    (`.replace`). KernelSU et KernelSU Next 3.0 et plus ne montent les fichiers /system des modules qu'avec un
+    **metamodule** (depuis le gestionnaire) ; Magisk, APatch et les KernelSU Next plus anciens les montent eux-mêmes.
   - **Par TWRP** (secours) : si Android n'arrive pas à écrire /system, LibreHU Apps prépare un petit zip (APK,
     liste blanche des permissions, ancienne copie retirée), l'ajoute à OpenRecoveryScript ; un seul redémarrage dans
     TWRP écrit toutes les installations en attente (bandeau « Redémarrer dans TWRP »), vérifie les APK et relance

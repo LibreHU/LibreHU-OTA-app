@@ -49,7 +49,18 @@ data class CatalogApp(
      * editions. Catalog key `beta_branches` (19/12/2026): older LibreHU Apps ignore it and only know [beta].
      */
     val betaBranches: Map<String, String> = emptyMap(),
+    /**
+     * ABIs of the APK's native code, for an app that does not run on every head unit (UJC201 64-bit, JCAC10003 32-bit);
+     * empty: it runs on all of them.
+     */
+    val abis: List<String> = emptyList(),
 ) {
+    /**
+     * False when the app is not for a unit of these ABIs ([android.os.Build.SUPPORTED_ABIS], the unit's own first): a
+     * 64-bit unit also lists the 32-bit ABI, but KernelSU Next for the 32-bit kernel is of no use there.
+     */
+    fun runsOn(supported: List<String>): Boolean = abis.isEmpty() || supported.firstOrNull() in abis
+
     fun branchFor(edition: Edition): String = if (edition.branch in branches) edition.branch else branches.first()
 
     /** Beta branch for [edition]: the one of the edition's branch, else [beta]; empty when the app has no beta. */
@@ -71,11 +82,13 @@ data class CatalogApp(
                         if (BRANCH.matches(k) && BRANCH.matches(v)) put(k, v)
                     }
                 }
+            val abis = o.optJSONArray("abis")
+            val packageName = o.getString("package")
             return CatalogApp(
                 id = o.getString("id"),
                 name = o.getString("name"),
                 repo = o.getString("repo"),
-                packageName = o.getString("package"),
+                packageName = packageName,
                 description = o.optString("description"),
                 branches = if (b == null) listOf("main") else List(b.length()) { b.getString(it) },
                 tagged = o.optBoolean("tagged", false),
@@ -83,6 +96,15 @@ data class CatalogApp(
                 cert = o.optString("cert"),
                 beta = branchOrEmpty(o.optString("beta")),
                 betaBranches = betaBranches,
+                abis =
+                    if (abis != null) {
+                        List(abis.length()) { abis.getString(it) }
+                    } else {
+                        Catalog.BUILT_IN
+                            .firstOrNull { it.packageName == packageName }
+                            ?.abis
+                            .orEmpty()
+                    },
             )
         }
 
@@ -90,9 +112,15 @@ data class CatalogApp(
         private val PACKAGE = Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")
         private val REPO = Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 
+        /**
+         * `apps`, then `unit_apps`: the apps for some head units only ([abis]). They are apart because older LibreHU Apps
+         * know no `abis` and would offer them on every unit; those do not read this list.
+         */
         fun parse(json: String): List<CatalogApp> {
-            val apps = JSONObject(json).getJSONArray("apps")
-            return List(apps.length()) { fromJson(apps.getJSONObject(it)) }.filter { PACKAGE.matches(it.packageName) && REPO.matches(it.repo) }
+            val o = JSONObject(json)
+            return listOfNotNull(o.getJSONArray("apps"), o.optJSONArray("unit_apps"))
+                .flatMap { apps -> List(apps.length()) { fromJson(apps.getJSONObject(it)) } }
+                .filter { PACKAGE.matches(it.packageName) && REPO.matches(it.repo) }
         }
     }
 }
@@ -111,6 +139,9 @@ object Catalog {
      * KernelSU-Next, SHA-256 of the signing certificate).
      */
     private const val KSU_NEXT_CERT = "79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7"
+
+    /** LibreHU apps key 2026, the only one the 32-bit LibreHU kernel accepts for its KernelSU manager. */
+    private const val LIBREHU_APPS_CERT = "a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
 
     val BUILT_IN =
         listOf(
@@ -153,6 +184,17 @@ object Catalog {
                 tagged = true,
                 asset = KSU_NEXT_APK,
                 cert = KSU_NEXT_CERT,
+                abis = listOf("arm64-v8a"),
+            ),
+            CatalogApp(
+                "kernelsu-next-32",
+                "KernelSU Next (JCAC10003)",
+                "LibreHU/LibreHU-KernelSU-Next-App",
+                "org.librehu.ksunext",
+                "Root for the LibreHU kernel",
+                branches = listOf("dev"),
+                cert = LIBREHU_APPS_CERT,
+                abis = listOf("armeabi-v7a"),
             ),
             CatalogApp("ota", "LibreHU Apps (OTA)", "LibreHU/LibreHU-OTA-app", "org.librehu.ota"),
         )
@@ -175,7 +217,8 @@ object Catalog {
                                 .put("asset", a.asset)
                                 .put("cert", a.cert)
                                 .put("beta", a.beta)
-                                .put("beta_branches", JSONObject(a.betaBranches as Map<*, *>)),
+                                .put("beta_branches", JSONObject(a.betaBranches as Map<*, *>))
+                                .put("abis", JSONArray(a.abis)),
                         )
                     }
                 },
