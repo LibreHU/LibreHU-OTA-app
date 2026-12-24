@@ -238,5 +238,22 @@
       "cert": "91a1e7a1ca2c51dacbfd638a1507187b40d9400394d2902a3215f610d3fc00dc,a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
     }
   ],
+  "unit_apps": [
+    {
+      "id": "kernelsu-next-32",
+      "name": "KernelSU Next (JCAC10003)",
+      "repo": "LibreHU/LibreHU-KernelSU-Next-App",
+      "package": "org.librehu.ksunext",
+      "description": "Root for the LibreHU kernel",
+      "branches": [
+        "dev"
+      ],
+      "tagged": false,
+      "cert": "a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4",
+      "abis": [
+        "armeabi-v7a"
+      ]
+    }
+  ],
   "configs": []
 }
