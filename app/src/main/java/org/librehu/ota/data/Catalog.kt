@@ -49,7 +49,18 @@ data class CatalogApp(
      * editions. Catalog key `beta_branches` (19/12/2026): older LibreHU Apps ignore it and only know [beta].
      */
     val betaBranches: Map<String, String> = emptyMap(),
+    /**
+     * ABIs of the APK's native code, for an app that does not run on every head unit (UJC201 64-bit, JCAC10003 32-bit);
+     * empty: it runs on all of them.
+     */
+    val abis: List<String> = emptyList(),
 ) {
+    /**
+     * False when the app is not for a unit of these ABIs ([android.os.Build.SUPPORTED_ABIS], the unit's own first): a
+     * 64-bit unit also lists the 32-bit ABI, but KernelSU Next for the 32-bit kernel is of no use there.
+     */
+    fun runsOn(supported: List<String>): Boolean = abis.isEmpty() || supported.firstOrNull() in abis
+
     fun branchFor(edition: Edition): String = if (edition.branch in branches) edition.branch else branches.first()
 
     /** Beta branch for [edition]: the one of the edition's branch, else [beta]; empty when the app has no beta. */
@@ -71,11 +82,13 @@ data class CatalogApp(
                         if (BRANCH.matches(k) && BRANCH.matches(v)) put(k, v)
                     }
                 }
+            val abis = o.optJSONArray("abis")
+            val packageName = o.getString("package")
             return CatalogApp(
                 id = o.getString("id"),
                 name = o.getString("name"),
                 repo = o.getString("repo"),
-                packageName = o.getString("package"),
+                packageName = packageName,
                 description = o.optString("description"),
                 branches = if (b == null) listOf("main") else List(b.length()) { b.getString(it) },
                 tagged = o.optBoolean("tagged", false),
@@ -83,6 +96,15 @@ data class CatalogApp(
                 cert = o.optString("cert"),
                 beta = branchOrEmpty(o.optString("beta")),
                 betaBranches = betaBranches,
+                abis =
+                    if (abis != null) {
+                        List(abis.length()) { abis.getString(it) }
+                    } else {
+                        Catalog.BUILT_IN
+                            .firstOrNull { it.packageName == packageName }
+                            ?.abis
+                            .orEmpty()
+                    },
             )
         }
 
@@ -153,6 +175,7 @@ object Catalog {
                 tagged = true,
                 asset = KSU_NEXT_APK,
                 cert = KSU_NEXT_CERT,
+                abis = listOf("arm64-v8a"),
             ),
             CatalogApp("ota", "LibreHU Apps (OTA)", "LibreHU/LibreHU-OTA-app", "org.librehu.ota"),
         )
@@ -175,7 +198,8 @@ object Catalog {
                                 .put("asset", a.asset)
                                 .put("cert", a.cert)
                                 .put("beta", a.beta)
-                                .put("beta_branches", JSONObject(a.betaBranches as Map<*, *>)),
+                                .put("beta_branches", JSONObject(a.betaBranches as Map<*, *>))
+                                .put("abis", JSONArray(a.abis)),
                         )
                     }
                 },
