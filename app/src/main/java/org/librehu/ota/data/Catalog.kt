@@ -112,9 +112,15 @@ data class CatalogApp(
         private val PACKAGE = Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")
         private val REPO = Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 
+        /**
+         * `apps`, then `unit_apps`: the apps for some head units only ([abis]). They are apart because older LibreHU Apps
+         * know no `abis` and would offer them on every unit; those do not read this list.
+         */
         fun parse(json: String): List<CatalogApp> {
-            val apps = JSONObject(json).getJSONArray("apps")
-            return List(apps.length()) { fromJson(apps.getJSONObject(it)) }.filter { PACKAGE.matches(it.packageName) && REPO.matches(it.repo) }
+            val o = JSONObject(json)
+            return listOfNotNull(o.getJSONArray("apps"), o.optJSONArray("unit_apps"))
+                .flatMap { apps -> List(apps.length()) { fromJson(apps.getJSONObject(it)) } }
+                .filter { PACKAGE.matches(it.packageName) && REPO.matches(it.repo) }
         }
     }
 }
@@ -133,6 +139,9 @@ object Catalog {
      * KernelSU-Next, SHA-256 of the signing certificate).
      */
     private const val KSU_NEXT_CERT = "79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7"
+
+    /** LibreHU apps key 2026, the only one the 32-bit LibreHU kernel accepts for its KernelSU manager. */
+    private const val LIBREHU_APPS_CERT = "a6953f51d21979450cfe38729eb0b71b7642a3a2536f5fa806eed5fd7c42afc4"
 
     val BUILT_IN =
         listOf(
@@ -176,6 +185,16 @@ object Catalog {
                 asset = KSU_NEXT_APK,
                 cert = KSU_NEXT_CERT,
                 abis = listOf("arm64-v8a"),
+            ),
+            CatalogApp(
+                "kernelsu-next-32",
+                "KernelSU Next (JCAC10003)",
+                "LibreHU/LibreHU-KernelSU-Next-App",
+                "org.librehu.ksunext",
+                "Root for the LibreHU kernel",
+                branches = listOf("dev"),
+                cert = LIBREHU_APPS_CERT,
+                abis = listOf("armeabi-v7a"),
             ),
             CatalogApp("ota", "LibreHU Apps (OTA)", "LibreHU/LibreHU-OTA-app", "org.librehu.ota"),
         )

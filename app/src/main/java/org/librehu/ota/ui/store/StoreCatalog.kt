@@ -41,6 +41,7 @@ private val CATEGORY: Map<String, Shelf> =
         "dashcam" to Shelf.TOOLS,
         "mcutools" to Shelf.TOOLS,
         "kernelsu-next" to Shelf.TOOLS,
+        "kernelsu-next-32" to Shelf.TOOLS,
     )
 
 val AppState.shelf: Shelf get() = CATEGORY[app.id] ?: Shelf.OTHER
@@ -72,7 +73,7 @@ fun storeIcon(id: String): Pair<Int, Int>? = ICONS[id]
 fun storeSymbol(id: String): ImageVector =
     when (id) {
         "mcutools" -> Symbols.Memory
-        "kernelsu-next" -> Symbols.Security
+        "kernelsu-next", "kernelsu-next-32" -> Symbols.Security
         else -> Symbols.Apps
     }
 

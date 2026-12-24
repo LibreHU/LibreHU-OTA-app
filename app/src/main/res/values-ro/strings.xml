@@ -71,7 +71,7 @@
     <string name="system_read_only">/system este doar în citire (%1$s): dm-verity sau suprapunerea modulelor root. Instaleaz-o mai bine ca modul: același rezultat, partiția rămâne neatinsă.</string>
     <string name="system_module_text">Modul %1$s (recomandat): montat peste /system la fiecare pornire, partiția nu este modificată (merge cu dm-verity), se elimină din lista de module a %1$s.</string>
     <string name="system_no_module">Nu s-a găsit Magisk, KernelSU sau APatch: e posibilă doar scrierea în /system (e nevoie de un /system care poate fi remontat pentru scriere).</string>
-    <string name="system_metamodule">KernelSU oficial 3.0 și mai nou: modulele modifică /system doar cu un metamodul (meta-overlayfs, din managerul KernelSU). KernelSU Next le montează singur.</string>
+    <string name="system_metamodule">KernelSU și KernelSU Next 3.0 și mai noi: modulele modifică /system doar cu un metamodul (din managerul KernelSU).</string>
     <string name="system_as_module">Instalează ca modul %1$s</string>
     <string name="system_write">Scrie în /system</string>
     <string name="cfg_apply">Aplică</string>

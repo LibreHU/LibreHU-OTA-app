@@ -69,7 +69,7 @@
     <string name="system_read_only">/system chỉ đọc (%1$s): dm-verity, hoặc lớp phủ của các mô-đun root. Hãy cài dưới dạng mô-đun: kết quả như nhau, phân vùng không bị đụng tới.</string>
     <string name="system_module_text">Mô-đun %1$s (khuyên dùng): được gắn lên trên /system mỗi lần khởi động, phân vùng không bị sửa (chạy được với dm-verity), gỡ từ danh sách mô-đun của %1$s.</string>
     <string name="system_no_module">Không tìm thấy Magisk, KernelSU hay APatch: chỉ có thể ghi vào /system (cần một /system có thể gắn lại ở chế độ ghi).</string>
-    <string name="system_metamodule">KernelSU chính thức 3.0 trở lên: các mô-đun chỉ thay đổi /system khi có metamodule (meta-overlayfs, từ trình quản lý KernelSU). KernelSU Next tự gắn chúng.</string>
+    <string name="system_metamodule">KernelSU và KernelSU Next 3.0 trở lên: các mô-đun chỉ thay đổi /system khi có metamodule (từ trình quản lý KernelSU).</string>
     <string name="system_as_module">Cài dưới dạng mô-đun %1$s</string>
     <string name="system_write">Ghi vào /system</string>
     <string name="cfg_apply">Áp dụng</string>

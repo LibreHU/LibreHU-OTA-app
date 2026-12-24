@@ -94,7 +94,8 @@ fun QuickSetup(repo: AppRepository) {
     val busy by repo.busy.collectAsStateWithLifecycle()
     var root by remember { mutableStateOf<Boolean?>(null) }
     var rootCheck by remember { mutableIntStateOf(0) }
-    var unchecked by rememberSaveable { mutableStateOf(setOf<String>()) }
+    // KernelSU Next for 32 bits is not ticked: it does nothing without a LibreHU kernel that carries KernelSU.
+    var unchecked by rememberSaveable { mutableStateOf(setOf("org.librehu.ksunext")) }
     var started by rememberSaveable { mutableStateOf(setOf<String>()) }
     LaunchedEffect(rootCheck) {
         root = null

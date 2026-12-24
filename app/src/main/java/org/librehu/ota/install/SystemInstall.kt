@@ -35,8 +35,8 @@ object SystemInstall {
         val otherSignature: Boolean,
         val manager: Manager?,
         /**
-         * Official KernelSU 3.0 and later only mounts module files in /system with a metamodule (meta-overlayfs…);
-         * true when that manager is installed without one. KernelSU Next, SukiSU, Magisk and APatch mount them
+         * KernelSU and KernelSU Next 3.0 and later only mount module files in /system with a metamodule; true when one
+         * of those managers is installed without one. Older KernelSU Next, SukiSU, Magisk and APatch mount them
          * themselves.
          */
         val needsMetamodule: Boolean,
@@ -81,13 +81,13 @@ object SystemInstall {
                 )?.output
                 .orEmpty()
         val manager = Manager.entries.firstOrNull { probe.contains(it.name) }
-        val officialKsu = installed(context, "me.weishu.kernelsu") && !installed(context, "com.rifsxd.ksunext")
+        val ksuNext = KSU_NEXT.firstNotNullOfOrNull { versionName(context, it) }
         return Plan(
             privileged = privileged.sorted(),
             current = systemCopy(pkg),
             otherSignature = otherSignature,
             manager = manager,
-            needsMetamodule = manager == Manager.KERNELSU && officialKsu && !probe.contains("META"),
+            needsMetamodule = manager == Manager.KERNELSU && !probe.contains("META") && usesMetamodules(installed(context, "me.weishu.kernelsu"), ksuNext),
         )
     }
 
@@ -429,15 +429,33 @@ object SystemInstall {
             ?.map { it.substringAfter("codePath=").trim() }
             ?.firstOrNull { p -> SYSTEM_DIRS.any { p.startsWith(it) } }
 
+    /** KernelSU Next: the official 64-bit app and LibreHU's 32-bit build (JCAC10003). */
+    private val KSU_NEXT = listOf("com.rifsxd.ksunext", "org.librehu.ksunext")
+
+    /**
+     * True when the KernelSU of this unit leaves the mounting of module files to a metamodule: the official one, or
+     * KernelSU Next since 3.0 ([next]: version name of its app, `v3.4.2`…, null when it is not installed).
+     */
+    internal fun usesMetamodules(
+        official: Boolean,
+        next: String?,
+    ): Boolean = if (next == null) official else (next.trimStart('v').substringBefore('.').toIntOrNull() ?: 0) >= 3
+
     private fun installed(
         context: Context,
         pkg: String,
-    ) = try {
-        context.packageManager.getPackageInfo(pkg, 0)
-        true
-    } catch (_: PackageManager.NameNotFoundException) {
-        false
-    }
+    ) = versionName(context, pkg) != null
+
+    /** Version name of [pkg] (empty when it has none), null when it is not installed. */
+    private fun versionName(
+        context: Context,
+        pkg: String,
+    ): String? =
+        try {
+            context.packageManager.getPackageInfo(pkg, 0).versionName.orEmpty()
+        } catch (_: PackageManager.NameNotFoundException) {
+            null
+        }
 
     private const val READ_ONLY_EXIT = 30
 

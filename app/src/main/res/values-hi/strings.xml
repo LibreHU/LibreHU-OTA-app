@@ -70,7 +70,7 @@
     <string name="system_read_only">/system सिर्फ़ पढ़ने लायक है (%1$s): dm-verity, या रूट मॉड्यूल की ओवरले परत। इसकी जगह मॉड्यूल के रूप में इंस्टॉल करें: नतीजा वही, पार्टीशन अछूता रहता है।</string>
     <string name="system_module_text">%1$s मॉड्यूल (सुझाया गया): हर स्टार्ट पर /system के ऊपर माउंट होता है, पार्टीशन नहीं बदलता (dm-verity के साथ चलता है), %1$s की मॉड्यूल सूची से हटाया जाता है।</string>
     <string name="system_no_module">Magisk, KernelSU या APatch नहीं मिला: सिर्फ़ /system में लिखना संभव है (ऐसा /system चाहिए जिसे लिखने लायक दोबारा माउंट किया जा सके)।</string>
-    <string name="system_metamodule">आधिकारिक KernelSU 3.0 और बाद वाले: मॉड्यूल /system को सिर्फ़ मेटामॉड्यूल (meta-overlayfs, KernelSU मैनेजर से) के साथ बदलते हैं। KernelSU Next उन्हें ख़ुद माउंट करता है।</string>
+    <string name="system_metamodule">KernelSU और KernelSU Next 3.0 और बाद वाले: मॉड्यूल /system को सिर्फ़ मेटामॉड्यूल (KernelSU मैनेजर से) के साथ बदलते हैं।</string>
     <string name="system_as_module">%1$s मॉड्यूल के रूप में इंस्टॉल करें</string>
     <string name="system_write">/system में लिखें</string>
     <string name="cfg_apply">लागू करें</string>

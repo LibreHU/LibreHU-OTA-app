@@ -69,7 +69,7 @@
     <string name="system_read_only">/system is read-only (%1$s): dm-verity, or the overlay of root modules. Install it as a module instead: same result, the partition stays untouched.</string>
     <string name="system_module_text">Module %1$s (recommended): mounted over /system at each start, the partition is not modified (works with dm-verity), removed from the modules list of %1$s.</string>
     <string name="system_no_module">No Magisk, KernelSU or APatch found: only writing in /system is possible (needs a /system that can be remounted read-write).</string>
-    <string name="system_metamodule">Official KernelSU 3.0 and later: modules only change /system with a metamodule (meta-overlayfs, from the KernelSU manager). KernelSU Next mounts them itself.</string>
+    <string name="system_metamodule">KernelSU and KernelSU Next 3.0 and later: modules only change /system with a metamodule (from the KernelSU manager).</string>
     <string name="system_as_module">Install as a %1$s module</string>
     <string name="system_write">Write in /system</string>
     <string name="cfg_apply">Apply</string>

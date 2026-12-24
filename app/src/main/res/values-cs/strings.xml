@@ -72,7 +72,7 @@
     <string name="system_read_only">/system je jen pro čtení (%1$s): dm-verity, nebo překryv modulů rootu. Nainstalujte ji raději jako modul: stejný výsledek, oddíl zůstane nedotčený.</string>
     <string name="system_module_text">Modul %1$s (doporučeno): připojí se přes /system při každém startu, oddíl se nemění (funguje s dm-verity), odebírá se ze seznamu modulů v %1$s.</string>
     <string name="system_no_module">Nenalezen Magisk, KernelSU ani APatch: lze jen zapisovat do /system (je potřeba /system, který jde znovu připojit pro zápis).</string>
-    <string name="system_metamodule">Oficiální KernelSU 3.0 a novější: moduly mění /system jen s metamodulem (meta-overlayfs, ze správce KernelSU). KernelSU Next je připojuje sám.</string>
+    <string name="system_metamodule">KernelSU a KernelSU Next 3.0 a novější: moduly mění /system jen s metamodulem (ze správce KernelSU).</string>
     <string name="system_as_module">Instalovat jako modul %1$s</string>
     <string name="system_write">Zapsat do /system</string>
     <string name="cfg_apply">Použít</string>

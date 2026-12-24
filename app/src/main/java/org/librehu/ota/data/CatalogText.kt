@@ -22,6 +22,7 @@ private val DESCRIPTIONS: Map<String, Int> =
         "helper" to R.string.catalog_desc_helper,
         "dashcam" to R.string.catalog_desc_dashcam,
         "kernelsu-next" to R.string.catalog_desc_kernelsu,
+        "kernelsu-next-32" to R.string.catalog_desc_kernelsu,
     )
 
 /** This app with its name and description translated when a resource exists for its id. */

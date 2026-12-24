@@ -72,7 +72,7 @@
     <string name="system_read_only">/system лише для читання (%1$s): dm-verity або оверлей root-модулів. Краще встановіть як модуль: той самий результат, розділ не змінюється.</string>
     <string name="system_module_text">Модуль %1$s (рекомендовано): монтується поверх /system під час кожного запуску, розділ не змінюється (працює з dm-verity), прибирається зі списку модулів %1$s.</string>
     <string name="system_no_module">Не знайдено ні Magisk, ні KernelSU, ні APatch: можливий лише запис у /system (потрібен /system, який можна перемонтувати на запис).</string>
-    <string name="system_metamodule">Офіційний KernelSU 3.0 і новіші: модулі змінюють /system лише з метамодулем (meta-overlayfs, із менеджера KernelSU). KernelSU Next монтує їх сам.</string>
+    <string name="system_metamodule">KernelSU і KernelSU Next 3.0 і новіші: модулі змінюють /system лише з метамодулем (із менеджера KernelSU).</string>
     <string name="system_as_module">Установити як модуль %1$s</string>
     <string name="system_write">Записати в /system</string>
     <string name="cfg_apply">Застосувати</string>
