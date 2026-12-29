@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -32,10 +31,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
@@ -73,7 +70,9 @@ import org.librehu.ota.Transfers
 import org.librehu.ota.data.AppRepository
 import org.librehu.ota.data.AppState
 import org.librehu.ota.data.Task
+import org.librehu.ota.ui.components.TaskBar
 import org.librehu.ota.ui.components.statusLabel
+import org.librehu.ota.ui.components.taskText
 import org.librehu.ota.ui.components.working
 
 /** Shape of the store icons: a rounded square, like the icons of an app store. */
@@ -126,14 +125,28 @@ fun StoreAppIcon(
     }
 }
 
-/** One line under an app's name: its state, or its size when it is only waiting to be installed. */
+/** One line under an app's name: its state, its size when it only waits to be installed, its share and time left while it downloads. */
 @Composable
 fun stateLine(s: AppState): String {
     val context = LocalContext.current
     val size = s.release?.size ?: 0
+    val t = s.task
     return when {
         !s.working && !s.installed && s.task == Task.Idle && size > 0 -> Transfers.size(context, size)
+        t is Task.Downloading && t.progress >= 0 -> Transfers.percent(t.progress) + if (t.etaS >= 0) " · " + Transfers.duration(t.etaS) else ""
         else -> statusLabel(s).first
+    }
+}
+
+/** Under an app's name while it works: the bar, then size, speed and time left (as an app store does). */
+@Composable
+private fun TaskLine(
+    task: Task,
+    lines: Int,
+) {
+    Column(Modifier.padding(top = Space.xs), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
+        TaskBar(task)
+        Text(taskText(LocalContext.current, task), maxLines = lines, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -161,7 +174,8 @@ fun StoreIconButton(
 
 /**
  * The main action of an app, as in an app store: Install / Update (filled), Open (tonal), Material 3 Expressive
- * buttons whose shape morphs on press; while it works, the progress with pause / resume and cancel. [height]: the
+ * buttons whose shape morphs on press; while it downloads, pause / resume and cancel (its bar is under the app's name:
+ * [AppRow], or over the button on its page). [height]: the
  * button size (the store's touch target by default, larger on an app's page).
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -179,15 +193,13 @@ fun StoreAction(
     val button = modifier.heightIn(min = h)
     val padding = ButtonDefaults.contentPaddingFor(h)
     val text = ButtonDefaults.textStyleFor(h)
-    when (val t = s.task) {
+    when (s.task) {
         is Task.Downloading ->
-            ProgressControls(t.progress, paused = false, onToggle = { repo.pause(pkg) }, onCancel = { repo.cancel(pkg) }, modifier = modifier)
+            TransferControls(paused = false, onToggle = { repo.pause(pkg) }, onCancel = { repo.cancel(pkg) }, modifier = modifier)
         is Task.Paused ->
-            ProgressControls(t.progress, paused = true, onToggle = { repo.resume(pkg) }, onCancel = { repo.cancel(pkg) }, modifier = modifier)
-        Task.Queued, Task.Installing ->
-            Box(modifier.size(LocalStoreDims.current.target), contentAlignment = Alignment.Center) {
-                LoadingIndicator(Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-            }
+            TransferControls(paused = true, onToggle = { repo.resume(pkg) }, onCancel = { repo.cancel(pkg) }, modifier = modifier)
+        // Nothing to press: the bar and its words say it waits or installs.
+        Task.Queued, Task.Installing -> {}
         else ->
             when {
                 s.updateAvailable ->
@@ -206,27 +218,15 @@ fun StoreAction(
     }
 }
 
-/** A download: its wavy ring with the percentage (Material 3 Expressive), then pause or resume, and cancel. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+/** Buttons of a download: pause or resume, and cancel. */
 @Composable
-private fun ProgressControls(
-    progress: Float,
+private fun TransferControls(
     paused: Boolean,
     onToggle: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val dims = LocalStoreDims.current
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(dims.target), contentAlignment = Alignment.Center) {
-            val color = if (paused) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary
-            if (progress >= 0) {
-                CircularWavyProgressIndicator(progress = { progress }, color = color)
-                Text("${(progress * 100).toInt()}", style = MaterialTheme.typography.labelSmall)
-            } else {
-                CircularWavyProgressIndicator(color = color)
-            }
-        }
         if (paused) {
             StoreIconButton(Symbols.PlayArrow, stringResource(R.string.tr_resume), onToggle)
         } else {
@@ -261,17 +261,18 @@ fun AppTile(
         Text(
             stateLine(s),
             style = MaterialTheme.typography.bodySmall,
-            color = if (s.updateAvailable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (s.updateAvailable || s.working) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        if (s.working) TaskBar(s.task)
     }
     }
 }
 
 /**
  * An app in a list: a Material 3 Expressive list item (its shape morphs on press) with the icon, name, a line under it
- * and its action at the end; the item opens the app's page.
+ * (its progress while it downloads or installs) and its action at the end; the item opens the app's page.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -286,7 +287,7 @@ fun AppRow(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = dims.target),
         leadingContent = { StoreAppIcon(s, dims.rowIcon) },
-        supportingContent = { Text(line, maxLines = 3, overflow = TextOverflow.Ellipsis) },
+        supportingContent = { if (s.working) TaskLine(s.task, 4) else Text(line, maxLines = 3, overflow = TextOverflow.Ellipsis) },
         trailingContent = { Row(verticalAlignment = Alignment.CenterVertically, content = trailing) },
         shapes = ListItemDefaults.shapes(),
         // Transparent: the row takes the colour of what holds it (page, search view); the pressed shape still shows.
@@ -389,7 +390,8 @@ fun StoreTopBar(
 
 /**
  * Downloads under every page while one runs (the downloads list is no longer a page of its own): the first app, its
- * wavy progress (Material 3 Expressive), how many wait after it, and the button that opens the list.
+ * wavy progress (Material 3 Expressive) with its size, speed and time left, how many wait after it, and the button that
+ * opens the list.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -398,42 +400,38 @@ fun DownloadBar(
     onOpen: () -> Unit,
 ) {
     val running = apps.filter { it.working }
-    val first = running.firstOrNull() ?: return
+    // What moves first: a download, an install, then what waits.
+    val first = running.minByOrNull { barOrder(it.task) } ?: return
     val dims = LocalStoreDims.current
-    val context = LocalContext.current
-    // Short screen (1024 × 600): one text line, the percentage after the name, so the page keeps its room.
-    val compact = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 700
-    val percent = (first.task as? Task.Downloading)?.progress?.takeIf { it >= 0 }?.let { "  ·  ${(it * 100).toInt()} %" } ?: ""
+    // Short screen (1024 × 600): one line each, so the page keeps its room.
+    val lines = if (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 700) 1 else 2
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
         Row(
             Modifier
                 .heightIn(min = dims.target)
-                .padding(horizontal = dims.gutter, vertical = Space.sm)
-                .semantics { liveRegion = LiveRegionMode.Polite },
+                .padding(horizontal = dims.gutter, vertical = Space.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Space.lg),
         ) {
             StoreAppIcon(first, dims.rowIcon / 4 * 3)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                 val more = if (running.size > 1) "  ·  " + stringResource(R.string.store_downloads_more, running.size - 1) else ""
-                Text(first.app.name + more + (if (compact) percent else ""), style = MaterialTheme.typography.titleSmall, maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis)
-                when (val t = first.task) {
-                    is Task.Downloading -> {
-                        if (t.progress >= 0) {
-                            LinearWavyProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth())
-                        } else {
-                            LinearWavyProgressIndicator(Modifier.fillMaxWidth())
-                        }
-                        if (!compact) Text(
-                            Transfers.progressText(context, t.progress, t.done, t.total, t.speed, t.etaS),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    else -> Text(statusLabel(first).first, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                // Read aloud when another app takes the bar, not at every new number under it.
+                Text(
+                    first.app.name + more,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = lines,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                TaskBar(first.task)
+                Text(
+                    taskText(LocalContext.current, first.task),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = lines,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             TextButton(
                 onClick = onOpen,
@@ -446,6 +444,14 @@ fun DownloadBar(
         }
     }
 }
+
+private fun barOrder(t: Task) =
+    when (t) {
+        is Task.Downloading -> 0
+        Task.Installing -> 1
+        Task.Queued -> 2
+        else -> 3
+    }
 
 /** A page with nothing to show: one sentence, and the action that fills it when there is one. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

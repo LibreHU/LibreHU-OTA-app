@@ -2,6 +2,7 @@
 
 package org.librehu.ota.ui.components
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -130,36 +132,61 @@ fun Ring(
     }
 }
 
+/** The words under the bar of a running task: share, size, speed and time left of a download, else its step. */
+fun taskText(
+    context: Context,
+    task: Task,
+): String =
+    when (task) {
+        is Task.Downloading -> Transfers.progressText(context, task.progress, task.done, task.total, task.speed, task.etaS)
+        is Task.Paused -> context.getString(R.string.tr_paused, Transfers.percent(task.progress), Transfers.size(context, task.done), Transfers.size(context, task.total))
+        Task.Installing -> context.getString(R.string.tr_installing)
+        Task.Queued -> context.getString(R.string.queued)
+        else -> ""
+    }
+
+/**
+ * Wavy bar of a running task (Material 3 Expressive): its share while it downloads, moving on its own while it
+ * installs (Android gives no share there), still while it waits for the others.
+ */
+@Composable
+fun TaskBar(
+    task: Task,
+    modifier: Modifier = Modifier,
+) {
+    val c = MaterialTheme.colorScheme
+    val share =
+        when (task) {
+            is Task.Downloading -> task.progress
+            is Task.Paused -> maxOf(task.progress, 0f)
+            Task.Queued -> 0f
+            else -> -1f
+        }
+    val color = if (task is Task.Paused) c.onSurfaceVariant else c.primary
+    if (share >= 0) {
+        LinearWavyProgressIndicator(progress = { share }, modifier = modifier.fillMaxWidth(), color = color)
+    } else {
+        LinearWavyProgressIndicator(modifier.fillMaxWidth(), color = color)
+    }
+}
+
 /** Progress of a running task as a bar and its numbers (download speed, time left), for the cards. */
 @Composable
 fun TaskProgress(s: AppState) {
     val context = LocalContext.current
     when (val t = s.task) {
-        is Task.Downloading ->
+        is Task.Downloading, is Task.Paused, Task.Queued ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (t.progress >= 0) {
-                    LinearWavyProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth(), color = CarColors.Accent)
-                } else {
-                    LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-                }
-                Hint(Transfers.progressText(context, t.progress, t.done, t.total, t.speed, t.etaS))
-            }
-
-        is Task.Paused ->
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (t.progress >= 0) {
-                    LinearWavyProgressIndicator(progress = { t.progress }, modifier = Modifier.fillMaxWidth(), color = CarColors.TextDim)
-                }
-                Hint(stringResource(R.string.tr_paused, Transfers.percent(t.progress), Transfers.size(context, t.done), Transfers.size(context, t.total)))
+                TaskBar(t)
+                Hint(taskText(context, t))
             }
 
         Task.Installing ->
             Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = CarColors.Accent)
-                Hint(stringResource(R.string.tr_installing))
+                TaskBar(t)
+                Hint(taskText(context, t))
             }
 
-        Task.Queued -> Hint(stringResource(R.string.queued))
         is Task.Failed ->
             Text(
                 stringResource(R.string.install_failed, t.message),

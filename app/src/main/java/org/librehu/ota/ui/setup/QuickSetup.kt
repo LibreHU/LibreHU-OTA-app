@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -50,9 +51,10 @@ import org.librehu.ota.ui.components.Card
 import org.librehu.ota.ui.components.Choices
 import org.librehu.ota.ui.components.Hint
 import org.librehu.ota.ui.components.Pill
-import org.librehu.ota.ui.components.Ring
+import org.librehu.ota.ui.components.TaskProgress
 import org.librehu.ota.ui.components.carText
 import org.librehu.ota.ui.components.statusLabel
+import org.librehu.ota.ui.components.working
 import org.librehu.ota.ui.store.Corner
 import org.librehu.ota.ui.store.StoreAppIcon
 import org.librehu.ota.ui.store.storeFocus
@@ -107,7 +109,7 @@ fun QuickSetup(repo: AppRepository) {
     val offered = apps.filter { it.app.packageName != context.packageName && (it.canInstall || it.updateAvailable) }
     val chosen = offered.filter { it.app.packageName !in unchecked }
 
-    Column(Modifier.fillMaxSize().background(CarColors.Background)) {
+    Column(Modifier.fillMaxSize().background(CarColors.Background).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.setup_title), color = CarColors.Text, style = carText(24), fontWeight = FontWeight.Medium)
@@ -252,12 +254,7 @@ private fun AppProgress(s: AppState) {
                 Text(s.app.name, color = CarColors.Text, style = carText(17))
                 val (label, _) = statusLabel(s)
                 val t = s.task
-                Hint(if (t is Task.Failed) "$label: ${t.message}" else label)
-            }
-            when (val t = s.task) {
-                is Task.Downloading -> Ring(t.progress)
-                Task.Queued, Task.Installing -> Ring(-1f)
-                else -> {}
+                if (s.working) TaskProgress(s) else Hint(if (t is Task.Failed) "$label: ${t.message}" else label)
             }
         }
     }

@@ -8,11 +8,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -130,7 +135,10 @@ fun HomeScreen(
         ExpandedFullScreenSearchBar(state = search, inputField = inputField) {
             val text = query.text.toString()
             val found = if (text.isBlank()) apps else apps.filter { it.matches(text) }
-            LazyColumn(contentPadding = PaddingValues(horizontal = dims.gutter - Space.sm, vertical = Space.sm)) {
+            LazyColumn(
+                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
+                contentPadding = PaddingValues(horizontal = dims.gutter - Space.sm, vertical = Space.sm),
+            ) {
                 if (found.isEmpty()) item { EmptyBlock(stringResource(R.string.store_search_none, text.trim()), action = stringResource(R.string.store_search_clear)) { query.clearText() } }
                 items(found, key = { "q-" + it.app.packageName }) { s ->
                     AppRow(s, stateLine(s), onClick = {

@@ -9,10 +9,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -191,10 +195,13 @@ fun StoreApp(
             }
         },
     ) {
-        Column(Modifier.fillMaxSize()) {
+        // Clear of Android's buttons (under the page or at its side), a cutout and the keyboard; what the navigation already
+        // took is not added twice. The top is left to the app bars, which draw behind the status bar.
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
             val pending by repo.pendingRecovery.collectAsStateWithLifecycle()
-            if (pending.isNotEmpty()) RecoveryBanner(pending) { repo.rebootRecovery() }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            // The banner is then the first thing under the status bar, and the app bar below it adds no room of its own.
+            if (pending.isNotEmpty()) Box(Modifier.windowInsetsPadding(WindowInsets.statusBars)) { RecoveryBanner(pending) { repo.rebootRecovery() } }
+            Box(Modifier.weight(1f).fillMaxWidth().then(if (pending.isNotEmpty()) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) {
                 val d = details
                 when {
                     d != null -> AppPage(d, repo, open, onBack = { details = null })
