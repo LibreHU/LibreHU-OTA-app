@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import org.librehu.ota.data.AppRepository
+import org.librehu.ota.data.PhoneInternet
 import org.librehu.ota.ui.OtaApp
 import org.librehu.ota.ui.ThemeFollower
 
@@ -35,6 +36,8 @@ class MainActivity : ComponentActivity() {
         runCatching {
             getSystemService(android.net.ConnectivityManager::class.java)?.registerDefaultNetworkCallback(network)
         }
+        // Fails without LibreHU-service: no phone then.
+        runCatching { contentResolver.registerContentObserver(PhoneInternet.URI, false, phone) }
         readLaunch(intent)
         setContent { OtaApp(repo, ::open) }
     }
@@ -57,6 +60,11 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+    private val phone =
+        object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = AppRepository.get(this@MainActivity).phoneChanged()
+        }
+
     override fun onResume() {
         super.onResume()
         // Back from Android's installer or an uninstall.
@@ -65,6 +73,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         runCatching { getSystemService(android.net.ConnectivityManager::class.java)?.unregisterNetworkCallback(network) }
+        contentResolver.unregisterContentObserver(phone)
         theme.stop()
         super.onDestroy()
     }

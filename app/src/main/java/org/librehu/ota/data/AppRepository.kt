@@ -157,8 +157,11 @@ class AppRepository private constructor(
     /** No network at the last attempt: the list shown is the one kept from [lastCheck]. */
     val offline: StateFlow<Boolean> = _offline
 
-    /** Network usable now; when Android does not tell (no permission, error), true: the request decides. */
-    fun online(): Boolean =
+    /** Network usable now, the head unit's or the phone's ([PhoneInternet]). Not on the main thread. */
+    fun online(): Boolean = ownNetwork() || PhoneInternet.access() != null
+
+    /** The head unit's own network; when Android does not tell (no permission, error), true: the request decides. */
+    private fun ownNetwork(): Boolean =
         try {
             val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
             val net = cm?.activeNetwork
@@ -173,14 +176,16 @@ class AppRepository private constructor(
 
     /** At start: always a check when there is network, else the kept list (no failed request, no waiting). */
     fun checkIfOnline() {
-        if (online()) {
-            check()
-        } else {
-            _offline.value = true
-        }
+        scope.launch { if (online()) check() else _offline.value = true }
+    }
+
+    /** A phone offers its Internet, or left: a check when there was no network until now. */
+    fun phoneChanged() {
+        scope.launch { if (PhoneInternet.access() != null && _offline.value) check() }
     }
 
     init {
+        PhoneInternet.init(context)
         // Notifications of the downloads and installs (and the foreground service while they run).
         scope.launch {
             _apps.collect {
@@ -277,11 +282,11 @@ class AppRepository private constructor(
                         }
                         // A failed request keeps the release seen before; a successful one replaces it (none for
                         // this edition = null).
-                        s.copy(release = if (r.isSuccess) r.getOrNull() else s.release, checkError = r.exceptionOrNull()?.message)
+                        s.copy(release = if (r.isSuccess) r.getOrNull() else s.release, checkError = r.exceptionOrNull()?.let(PhoneInternet::message))
                     }
                 }
                 if (error == null && failures == results.size && failures > 0) {
-                    error = results.values.firstNotNullOfOrNull { it.exceptionOrNull()?.message } ?: "network"
+                    error = results.values.firstNotNullOfOrNull { it.exceptionOrNull()?.let(PhoneInternet::message) } ?: "network"
                 }
                 _message.value = error
                 if (error == null) {
@@ -767,17 +772,20 @@ class AppRepository private constructor(
             var lastDone = -1L
             var lastAt = 0L
             val apk =
-                Installer.download(context, release.apkUrl, "$pkg.apk", release.size, { pkg in pauses }, release.sha256) { done, total ->
-                    val now = android.os.SystemClock.elapsedRealtime()
-                    if (lastDone >= 0 && now > lastAt) {
-                        // Smoothed over about two seconds (updates every 250 ms).
-                        val instant = (done - lastDone) * 1000.0 / (now - lastAt)
-                        speed = if (speed == 0.0) instant else speed * 0.85 + instant * 0.15
+                PhoneInternet.resuming({ pkg in pauses }) {
+                    Installer.download(context, release.apkUrl, "$pkg.apk", release.size, { pkg in pauses }, release.sha256) { done, total ->
+                        val now = android.os.SystemClock.elapsedRealtime()
+                        // Not after a resume that started again from zero.
+                        if (lastDone in 0..done && now > lastAt) {
+                            // Smoothed over about two seconds (updates every 250 ms).
+                            val instant = (done - lastDone) * 1000.0 / (now - lastAt)
+                            speed = if (speed == 0.0) instant else speed * 0.85 + instant * 0.15
+                        }
+                        lastDone = done
+                        lastAt = now
+                        val eta = if (total > 0 && speed > 1) ((total - done) / speed).toLong() else -1L
+                        setTask(pkg, Task.Downloading(if (total > 0) done.toFloat() / total else -1f, done, total, speed.toLong(), eta))
                     }
-                    lastDone = done
-                    lastAt = now
-                    val eta = if (total > 0 && speed > 1) ((total - done) / speed).toLong() else -1L
-                    setTask(pkg, Task.Downloading(if (total > 0) done.toFloat() / total else -1f, done, total, speed.toLong(), eta))
                 }
             val info = Installer.archiveInfo(context, apk)
             val app = _apps.value.firstOrNull { it.app.packageName == pkg }?.app
@@ -799,7 +807,7 @@ class AppRepository private constructor(
             null
         } catch (e: Exception) {
             Log.w(TAG, "download $pkg: ${e.message}")
-            setTask(pkg, Task.Failed(e.message ?: e.javaClass.simpleName))
+            setTask(pkg, Task.Failed(PhoneInternet.message(e)))
             null
         }
 

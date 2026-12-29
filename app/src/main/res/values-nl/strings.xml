@@ -418,4 +418,6 @@
     <string name="channel_all_hint">Bèta: elke app met een bèta volgt die. Het kanaal van één app wijzig je ook op de pagina van die app.</string>
     <string name="channel_all_some">Bèta per app gekozen: %1$d</string>
     <string name="channel_all_except">Per app op stabiel gelaten: %1$d</string>
+    <string name="via_phone">internet van de telefoon (%1$s)</string>
+    <string name="phone_no_internet">de telefoon %1$s kon GitHub niet bereiken: controleer de mobiele data</string>
 </resources>

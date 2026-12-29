@@ -418,4 +418,6 @@
     <string name="channel_all_hint">Beta: cada app que tenga beta la sigue. El canal de una app también se cambia en su página.</string>
     <string name="channel_all_some">Beta elegida app por app: %1$d</string>
     <string name="channel_all_except">Dejadas en estable, app por app: %1$d</string>
+    <string name="via_phone">Internet del teléfono (%1$s)</string>
+    <string name="phone_no_internet">el teléfono %1$s no pudo conectar con GitHub: comprueba sus datos móviles</string>
 </resources>

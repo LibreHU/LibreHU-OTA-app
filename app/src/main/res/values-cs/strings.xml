@@ -422,4 +422,6 @@
     <string name="channel_all_hint">Beta: každá aplikace, která ji má, ji bude sledovat. Kanál jedné aplikace změníte i na její stránce.</string>
     <string name="channel_all_some">Beta zvolená u jednotlivých aplikací: %1$d</string>
     <string name="channel_all_except">Ponecháno na stabilní verzi u jednotlivých aplikací: %1$d</string>
+    <string name="via_phone">internet telefonu (%1$s)</string>
+    <string name="phone_no_internet">telefon %1$s se nedostal na GitHub: zkontrolujte jeho mobilní data</string>
 </resources>

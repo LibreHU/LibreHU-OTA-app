@@ -97,6 +97,8 @@ class KitItem(
     val step: Int = 1,
     val unit: String = "",
     val display: String? = null,
+    /** Bar under the item: 0 to 1, below 0 while the share is not known. */
+    val progress: Float? = null,
     val options: List<Pair<String, String>> = emptyList(),
     val confirm: Boolean = false,
     val set: ((String?) -> Unit)? = null,
@@ -116,6 +118,7 @@ class KitItem(
                 if (confirm) put("confirm", true)
                 if (value != null) put("value", value)
                 if (display != null) put("display", display)
+                if (progress != null) put("progress", progress.toDouble())
             }
 }
 
@@ -124,8 +127,16 @@ class KitPage(
     val title: String,
     val icon: String,
     val items: List<KitItem>,
+    /** The page changes by itself now: the phone reads it again after that many milliseconds. 0: it does not. */
+    val refreshMs: Int = 0,
 ) {
-    fun toJson(): JSONObject = JSONObject().put("id", id).put("title", title).put("icon", icon).put("items", JSONArray(items.map { it.toJson() }))
+    fun toJson(): JSONObject =
+        JSONObject()
+            .put("id", id)
+            .put("title", title)
+            .put("icon", icon)
+            .put("items", JSONArray(items.map { it.toJson() }))
+            .apply { if (refreshMs > 0) put("refresh", refreshMs) }
 }
 
 /** Builds a page: `page("id", "Title", "icon") { switch(…); slider(…) }`. */
@@ -145,8 +156,9 @@ class KitBuilder(
         id: String,
         label: String,
         value: String,
+        progress: Float? = null,
     ) {
-        items += KitItem(id, "info", label, value = value)
+        items += KitItem(id, "info", label, value = value, progress = progress)
     }
 
     fun switch(
@@ -229,5 +241,6 @@ fun page(
     id: String,
     title: String,
     icon: String,
+    refreshMs: Int = 0,
     build: KitBuilder.() -> Unit,
-): KitPage = KitPage(id, title, icon, KitBuilder(context).apply(build).items)
+): KitPage = KitPage(id, title, icon, KitBuilder(context).apply(build).items, refreshMs)

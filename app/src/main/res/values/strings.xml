@@ -417,4 +417,6 @@
     <string name="channel_all_hint">Beta: every app that has one follows it. One app\'s channel can also be changed on its page.</string>
     <string name="channel_all_some">Beta chosen app by app: %1$d</string>
     <string name="channel_all_except">Kept on stable, app by app: %1$d</string>
+    <string name="via_phone">phone Internet (%1$s)</string>
+    <string name="phone_no_internet">the phone %1$s could not reach GitHub: check its mobile data</string>
 </resources>

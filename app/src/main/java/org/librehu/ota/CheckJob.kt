@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.librehu.ota.data.AppRepository
 import org.librehu.ota.data.OtaSettingsStore
+import org.librehu.ota.data.PhoneInternet
 import java.util.concurrent.TimeUnit
 
 /** Daily check for new releases (with network); a notification lists the apps to update. */
@@ -34,8 +35,9 @@ class CheckJob : JobService() {
                 val s = OtaSettingsStore.value(this@CheckJob)
                 val updates = repo.updates().filter { it.app.packageName !in s.ignored }
                 if (s.notify) notifyUpdates(this@CheckJob, updates.map { it.app.name })
-                // Background install (root only, so that nothing asks): LibreHU Apps itself last.
-                if (s.autoInstall && updates.isNotEmpty() &&
+                // Background install (root only, so that nothing asks): LibreHU Apps itself last. Never on the phone's
+                // mobile data, which nobody asked for here.
+                if (s.autoInstall && updates.isNotEmpty() && PhoneInternet.phone.value == null &&
                     org.librehu.ota.install.Root
                         .isAvailable()
                 ) {

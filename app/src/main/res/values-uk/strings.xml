@@ -422,4 +422,6 @@
     <string name="channel_all_hint">Бета: кожен застосунок, що має бету, переходить на неї. Канал одного застосунку можна змінити і на його сторінці.</string>
     <string name="channel_all_some">Бету вибрано для окремих застосунків: %1$d</string>
     <string name="channel_all_except">Залишено на стабільній, окремо: %1$d</string>
+    <string name="via_phone">інтернет телефону (%1$s)</string>
+    <string name="phone_no_internet">телефон %1$s не зміг підключитися до GitHub: перевірте його мобільний інтернет</string>
 </resources>

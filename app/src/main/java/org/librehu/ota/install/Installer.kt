@@ -47,6 +47,11 @@ class DownloadPaused(
     val total: Long,
 ) : IOException("paused")
 
+/** The server answered, but not with the expected file: trying again would give the same. */
+class BadDownload(
+    message: String,
+) : IOException(message)
+
 /** Download, checks and installation of an APK (root `pm install`, or Android's package installer). */
 object Installer {
     /** One compilation at a time (several updates in a row would load the CPU for minutes otherwise). */
@@ -100,9 +105,9 @@ object Installer {
             if (code == 416) {
                 part.delete()
                 meta.delete()
-                throw IOException("HTTP 416")
+                throw BadDownload("HTTP 416")
             }
-            if (code !in 200..299) throw IOException("HTTP $code")
+            if (code !in 200..299) throw BadDownload("HTTP $code")
             val append = code == 206
             if (!append) start = 0
             val length = c.contentLengthLong
@@ -153,7 +158,7 @@ object Installer {
             val got = part.length()
             part.delete()
             meta.delete()
-            throw IOException("size $got / $expectedSize")
+            throw BadDownload("size $got / $expectedSize")
         }
         if (expectedSha256.isNotEmpty()) {
             val md = java.security.MessageDigest.getInstance("SHA-256")
@@ -169,7 +174,7 @@ object Installer {
             if (!got.equals(expectedSha256, ignoreCase = true)) {
                 part.delete()
                 meta.delete()
-                throw IOException("SHA-256")
+                throw BadDownload("SHA-256")
             }
         }
         dest.delete()

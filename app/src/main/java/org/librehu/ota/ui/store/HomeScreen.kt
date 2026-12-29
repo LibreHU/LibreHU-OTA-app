@@ -64,6 +64,7 @@ import org.librehu.ota.R
 import org.librehu.ota.data.AppRepository
 import org.librehu.ota.data.AppState
 import org.librehu.ota.data.OtaSettingsStore
+import org.librehu.ota.data.PhoneInternet
 import org.librehu.ota.ui.status
 
 /**
@@ -84,6 +85,7 @@ fun HomeScreen(
     val busy by repo.busy.collectAsStateWithLifecycle()
     val message by repo.message.collectAsStateWithLifecycle()
     val offline by repo.offline.collectAsStateWithLifecycle()
+    val phone by PhoneInternet.phone.collectAsStateWithLifecycle()
     val settings by OtaSettingsStore.get(context).collectAsStateWithLifecycle()
     val updates = apps.filter { it.updateAvailable && it.app.packageName !in settings.ignored }
     val featured = rememberFeatured(apps)
@@ -148,7 +150,7 @@ fun HomeScreen(
                 }
             }
         }
-        CheckState(status(context, busy, message, repo.lastCheck, offline), busy)
+        CheckState(status(context, busy, message, repo.lastCheck, offline, phone), busy)
         LazyColumn(
             state = rememberLazyListState(),
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -195,7 +197,7 @@ private fun CheckState(
         horizontalArrangement = Arrangement.spacedBy(Space.sm),
     ) {
         if (busy) LoadingIndicator(Modifier.size(Space.xxxl))
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 

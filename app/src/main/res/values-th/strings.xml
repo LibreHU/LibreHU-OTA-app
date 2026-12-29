@@ -416,4 +416,6 @@
     <string name="channel_all_hint">เบต้า: ทุกแอปที่มีเบต้าจะใช้เบต้า เปลี่ยนช่องของแต่ละแอปได้ที่หน้าของแอปนั้นด้วย</string>
     <string name="channel_all_some">เลือกเบต้าทีละแอป: %1$d</string>
     <string name="channel_all_except">คงไว้ที่เวอร์ชันเสถียรทีละแอป: %1$d</string>
+    <string name="via_phone">อินเทอร์เน็ตของโทรศัพท์ (%1$s)</string>
+    <string name="phone_no_internet">โทรศัพท์ %1$s เชื่อมต่อ GitHub ไม่ได้: ตรวจสอบอินเทอร์เน็ตมือถือของเครื่อง</string>
 </resources>

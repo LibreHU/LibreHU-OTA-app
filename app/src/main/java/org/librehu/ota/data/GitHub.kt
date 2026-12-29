@@ -77,6 +77,9 @@ object GitHub {
     private const val WEB = "https://github.com"
     private const val TIMEOUT_MS = 15_000
 
+    /** Bluetooth shared by several downloads, a phone whose mobile data wakes up. */
+    private const val PHONE_TIMEOUT_MS = 40_000
+
     /** API answers by URL, with their ETag. */
     private val etags =
         object : LinkedHashMap<String, Pair<String, String>>(32, 0.75f, true) {
@@ -263,13 +266,19 @@ object GitHub {
     @Volatile
     var token: String = ""
 
-    fun open(url: String): HttpURLConnection =
-        (URL(url).openConnection() as HttpURLConnection).apply {
+    /** A request to [url], through the phone's Internet when the head unit has none ([PhoneInternet]). */
+    fun open(url: String): HttpURLConnection {
+        val phone = PhoneInternet.access()
+        val c = if (phone == null) URL(url).openConnection() else URL(url).openConnection(phone.proxy)
+        return (c as HttpURLConnection).apply {
             connectTimeout = TIMEOUT_MS
-            readTimeout = TIMEOUT_MS
+            readTimeout = if (phone == null) TIMEOUT_MS else PHONE_TIMEOUT_MS
+            // Not kept for a next request: the phone holds the link as long as a connection is open.
+            if (phone != null) setRequestProperty("Connection", "close")
             instanceFollowRedirects = true
             setRequestProperty("Accept", "application/vnd.github+json")
             setRequestProperty("User-Agent", "LibreHU-OTA")
             if (token.isNotBlank() && URL(url).host == "api.github.com") setRequestProperty("Authorization", "Bearer ${token.trim()}")
         }
+    }
 }

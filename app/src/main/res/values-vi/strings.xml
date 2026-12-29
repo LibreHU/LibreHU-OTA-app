@@ -416,4 +416,6 @@
     <string name="channel_all_hint">Beta: mọi ứng dụng có bản beta sẽ theo beta. Kênh của từng ứng dụng vẫn đổi được trên trang của nó.</string>
     <string name="channel_all_some">Beta chọn theo từng ứng dụng: %1$d</string>
     <string name="channel_all_except">Giữ bản ổn định theo từng ứng dụng: %1$d</string>
+    <string name="via_phone">Internet của điện thoại (%1$s)</string>
+    <string name="phone_no_internet">điện thoại %1$s không kết nối được GitHub: hãy kiểm tra dữ liệu di động của máy</string>
 </resources>

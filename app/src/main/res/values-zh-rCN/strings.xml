@@ -416,4 +416,6 @@
     <string name="channel_all_hint">测试版：有测试版的应用都会跟随测试版。单个应用的渠道也可在其页面更改。</string>
     <string name="channel_all_some">逐个应用选择的测试版：%1$d</string>
     <string name="channel_all_except">逐个应用保留稳定版：%1$d</string>
+    <string name="via_phone">手机网络（%1$s）</string>
+    <string name="phone_no_internet">手机 %1$s 无法连接 GitHub：请检查其移动数据</string>
 </resources>

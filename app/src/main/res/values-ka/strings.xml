@@ -418,4 +418,6 @@
     <string name="channel_all_hint">ბეტა: ყველა აპი, რომელსაც ბეტა აქვს, მას მიჰყვება. ერთი აპის არხი მის გვერდზეც იცვლება.</string>
     <string name="channel_all_some">ბეტა არჩეულია აპების მიხედვით: %1$d</string>
     <string name="channel_all_except">სტაბილურზე დატოვებული, აპების მიხედვით: %1$d</string>
+    <string name="via_phone">ტელეფონის ინტერნეტი (%1$s)</string>
+    <string name="phone_no_internet">ტელეფონი %1$s ვერ დაუკავშირდა GitHub-ს: შეამოწმეთ მისი მობილური ინტერნეტი</string>
 </resources>

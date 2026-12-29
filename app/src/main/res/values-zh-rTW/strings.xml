@@ -416,4 +416,6 @@
     <string name="channel_all_hint">測試版：有測試版的應用程式都會跟隨測試版。單一應用程式的通道也可在其頁面變更。</string>
     <string name="channel_all_some">逐一選擇測試版的應用程式：%1$d</string>
     <string name="channel_all_except">逐一保留穩定版的應用程式：%1$d</string>
+    <string name="via_phone">手機網路（%1$s）</string>
+    <string name="phone_no_internet">手機 %1$s 無法連線到 GitHub：請檢查其行動數據</string>
 </resources>

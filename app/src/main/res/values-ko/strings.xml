@@ -416,4 +416,6 @@
     <string name="channel_all_hint">베타: 베타가 있는 모든 앱이 베타를 따릅니다. 앱 하나의 채널은 해당 앱 페이지에서도 바꿀 수 있습니다.</string>
     <string name="channel_all_some">앱별로 선택한 베타: %1$d</string>
     <string name="channel_all_except">앱별로 안정 버전 유지: %1$d</string>
+    <string name="via_phone">휴대전화 인터넷 (%1$s)</string>
+    <string name="phone_no_internet">휴대전화 %1$s이(가) GitHub에 연결하지 못했습니다. 모바일 데이터를 확인하세요</string>
 </resources>

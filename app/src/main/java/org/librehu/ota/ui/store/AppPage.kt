@@ -4,7 +4,6 @@ package org.librehu.ota.ui.store
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -46,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -53,7 +53,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -345,19 +346,39 @@ private fun HeroActions(
             }
         }
     }
-    // Side by side when there is room; on a narrow screen (phone, large font) one under the other, the main action
-    // first: side by side they were cut to "Uninst…" / "Op…".
-    BoxWithConstraints {
-        if (maxWidth < 420.dp) {
-            Column(verticalArrangement = Arrangement.spacedBy(Space.md)) {
-                if (primary != null) main(Modifier.fillMaxWidth())
-                if (canUninstall) uninstall(Modifier.fillMaxWidth())
-            }
-        } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(Space.md), verticalAlignment = Alignment.CenterVertically) {
-                if (canUninstall) uninstall(Modifier.weight(1f))
-                if (primary != null) main(Modifier.weight(1f))
-            }
+    HeroRow(Space.md) {
+        if (primary != null) main(Modifier)
+        if (canUninstall) uninstall(Modifier)
+    }
+}
+
+/**
+ * The main action, then the other one. Side by side when both texts fit whole: half of the row each, or the width of its
+ * text for the main action when it is the longer; else one under the other (a phone, a large font, a long language).
+ */
+@Composable
+private fun HeroRow(
+    gap: Dp,
+    content: @Composable () -> Unit,
+) = Layout(content) { buttons, c ->
+    if (buttons.isEmpty()) return@Layout layout(c.minWidth, 0) {}
+    val space = gap.roundToPx()
+    val natural = buttons.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+    val half = (c.maxWidth - space) / 2
+    val stacked = buttons.size > 1 && natural.sum() + space > c.maxWidth
+    val main = if (natural.all { it <= half }) half else natural.first().coerceAtLeast(half.coerceAtMost(c.maxWidth - space - natural.last()))
+    val placed =
+        buttons.mapIndexed { i, b ->
+            val w = if (stacked || buttons.size == 1) c.maxWidth else if (i == 0) main else c.maxWidth - space - main
+            b.measure(Constraints(minWidth = w, maxWidth = w))
+        }
+    val height = if (stacked) placed.sumOf { it.height } + space else placed.maxOfOrNull { it.height } ?: 0
+    layout(c.maxWidth, height) {
+        var y = 0
+        placed.forEachIndexed { i, b ->
+            // The main action at the end of the row, or on top.
+            if (stacked) b.placeRelative(0, y) else b.placeRelative(if (i == 0) c.maxWidth - b.width else 0, (height - b.height) / 2)
+            y += b.height + space
         }
     }
 }

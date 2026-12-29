@@ -94,6 +94,19 @@ internal fun status(
     message: String?,
     last: Long,
     offline: Boolean,
+    /** Name of the phone whose Internet is used, null when it is the head unit's own. */
+    phone: String?,
+): String {
+    val state = checkState(context, busy, message, last, offline)
+    return if (phone == null || offline) state else state + " · " + context.getString(R.string.via_phone, phone)
+}
+
+private fun checkState(
+    context: Context,
+    busy: Boolean,
+    message: String?,
+    last: Long,
+    offline: Boolean,
 ): String =
     when {
         busy -> context.getString(R.string.checking)

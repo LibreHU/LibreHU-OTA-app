@@ -420,4 +420,6 @@
     <string name="channel_all_hint">Beta: fiecare aplicație care are beta o urmează. Canalul unei aplicații se schimbă și pe pagina ei.</string>
     <string name="channel_all_some">Beta aleasă aplicație cu aplicație: %1$d</string>
     <string name="channel_all_except">Lăsate pe stabil, aplicație cu aplicație: %1$d</string>
+    <string name="via_phone">internetul telefonului (%1$s)</string>
+    <string name="phone_no_internet">telefonul %1$s nu a putut ajunge la GitHub: verifică datele mobile ale acestuia</string>
 </resources>

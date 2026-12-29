@@ -416,4 +416,6 @@
     <string name="channel_all_hint">Beta: setiap aplikasi yang punya beta akan mengikutinya. Kanal satu aplikasi juga bisa diubah di halamannya.</string>
     <string name="channel_all_some">Beta dipilih per aplikasi: %1$d</string>
     <string name="channel_all_except">Tetap di stabil, per aplikasi: %1$d</string>
+    <string name="via_phone">internet ponsel (%1$s)</string>
+    <string name="phone_no_internet">ponsel %1$s tidak dapat menjangkau GitHub: periksa data selulernya</string>
 </resources>

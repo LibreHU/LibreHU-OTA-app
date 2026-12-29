@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.librehu.ota.R
 import org.librehu.ota.data.AppRepository
 import org.librehu.ota.data.OtaSettingsStore
+import org.librehu.ota.data.PhoneInternet
 import org.librehu.ota.ui.InfoContent
 import org.librehu.ota.ui.RecoveryBanner
 import org.librehu.ota.ui.TouchAlertDialog
@@ -222,9 +223,10 @@ fun StoreApp(
                                 val busy by repo.busy.collectAsStateWithLifecycle()
                                 val message by repo.message.collectAsStateWithLifecycle()
                                 val offline by repo.offline.collectAsStateWithLifecycle()
+                                val phone by PhoneInternet.phone.collectAsStateWithLifecycle()
                                 Page(
                                     stringResource(R.string.store_nav_my_apps),
-                                    subtitle = status(context, busy, message, repo.lastCheck, offline),
+                                    subtitle = status(context, busy, message, repo.lastCheck, offline, phone),
                                     actions = {
                                         StoreIconButton(Symbols.Refresh, stringResource(R.string.check), onClick = { repo.check() }, enabled = !busy)
                                         OverflowMenu(menu)

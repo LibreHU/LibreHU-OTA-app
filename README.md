@@ -68,6 +68,11 @@ installation (`install/`) n'ont pas changé.
   elle s'affiche telle quelle (« Pas de réseau : liste du … ») sans requête ratée ; avec réseau, chaque ouverture de
   LibreHU Apps vérifie à nouveau, ainsi qu'une fois après chaque démarrage de l'autoradio (dès que le réseau est là),
   et l'appli revérifie seule quand le réseau revient.
+- **Internet du téléphone** (bêta) : sans réseau sur l'autoradio, LibreHU Apps vérifie et télécharge par le téléphone
+  connecté avec LibreHU Bridge, en Wi-Fi ou en Bluetooth, sans partage de connexion (`data/PhoneInternet.kt`). Le téléphone
+  ne joint que GitHub et le site de LibreHU, sans pouvoir lire ni changer les fichiers (HTTPS de bout en bout, SHA-256 et
+  signature contrôlés comme d'habitude). Liaison coupée : le téléchargement attend le téléphone puis reprend où il en était.
+  L'installation automatique en arrière-plan ne passe jamais par le téléphone.
 - **Redémarrer** (bouton marche de la barre du haut, root) : Android, ou dans TWRP.
 
 - **Catalogue** : [catalog.json](catalog.json) de ce dépôt (téléchargé à chaque vérification), avec une copie

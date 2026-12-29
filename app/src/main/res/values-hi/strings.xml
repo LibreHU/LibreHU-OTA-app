@@ -418,4 +418,6 @@
     <string name="channel_all_hint">बीटा: जिस ऐप का बीटा है, वह उसे फ़ॉलो करेगा। किसी एक ऐप का चैनल उसके पेज पर भी बदल सकते हैं।</string>
     <string name="channel_all_some">हर ऐप के लिए अलग से चुना गया बीटा: %1$d</string>
     <string name="channel_all_except">हर ऐप के लिए अलग से स्थिर पर रखे गए: %1$d</string>
+    <string name="via_phone">फ़ोन का इंटरनेट (%1$s)</string>
+    <string name="phone_no_internet">फ़ोन %1$s GitHub तक नहीं पहुँच सका: उसका मोबाइल डेटा जाँचें</string>
 </resources>
