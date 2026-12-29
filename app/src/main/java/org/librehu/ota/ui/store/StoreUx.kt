@@ -162,7 +162,10 @@ fun FitGroup(
     val n by rememberUpdatedState(count)
     SubcomposeLayout(modifier) { constraints ->
         val gap = ButtonGroupDefaults.ConnectedSpaceBetween.roundToPx()
-        val widths = subcompose("probe") { for (i in 0 until n) item(i, true) }.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val probe = subcompose("probe") { for (i in 0 until n) item(i, true) }
+        val widths = probe.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        // Not shown, but measured: the corners of a toggle button move with a spring, which may not run without a size.
+        probe.forEach { it.measure(Constraints()) }
         val connected = widths.sum() + gap * (n - 1).coerceAtLeast(0) <= constraints.maxWidth
         val content =
             subcompose("content") {

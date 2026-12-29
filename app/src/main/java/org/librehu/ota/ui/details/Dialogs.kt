@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
@@ -94,11 +95,11 @@ private fun IncompatibleDialog(
         },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
-                TextButton(onClick = { repo.reinstall(pkg) }) { Text(stringResource(R.string.uninstall_install)) }
-                if (s.systemApp) TextButton(onClick = { repo.replaceSystem(pkg) }) { Text(stringResource(R.string.replace_system)) }
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.reinstall(pkg) }) { Text(stringResource(R.string.uninstall_install)) }
+                if (s.systemApp) TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.replaceSystem(pkg) }) { Text(stringResource(R.string.replace_system)) }
             }
         },
-        dismissButton = { TextButton(onClick = { repo.dismiss(pkg) }) { Text(stringResource(android.R.string.cancel)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.dismiss(pkg) }) { Text(stringResource(android.R.string.cancel)) } },
     )
 }
 
@@ -123,11 +124,11 @@ private fun DowngradeDialog(
         },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
-                TextButton(onClick = { repo.reinstall(pkg) }) { Text(stringResource(R.string.uninstall_install)) }
-                if (root) TextButton(onClick = { repo.reinstall(pkg, keepData = true) }) { Text(stringResource(R.string.downgrade_keep)) }
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.reinstall(pkg) }) { Text(stringResource(R.string.uninstall_install)) }
+                if (root) TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.reinstall(pkg, keepData = true) }) { Text(stringResource(R.string.downgrade_keep)) }
             }
         },
-        dismissButton = { TextButton(onClick = { repo.dismiss(pkg) }) { Text(stringResource(android.R.string.cancel)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.dismiss(pkg) }) { Text(stringResource(android.R.string.cancel)) } },
     )
 }
 
@@ -185,19 +186,19 @@ private fun SystemDialog(
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
                 plan.manager?.let { m ->
-                    TextButton(onClick = { repo.installSystem(pkg, privApp, module = true) }) {
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.installSystem(pkg, privApp, module = true) }) {
                         Text(stringResource(R.string.system_as_module, m.label) + " · $best")
                     }
                 }
-                TextButton(onClick = { repo.installSystemRecovery(pkg, privApp) }) {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.installSystemRecovery(pkg, privApp) }) {
                     Text(stringResource(R.string.system_twrp) + if (plan.manager == null) " · $best" else "")
                 }
                 if (plan.readOnly == null) {
-                    TextButton(onClick = { repo.installSystem(pkg, privApp, module = false) }) { Text(stringResource(R.string.system_write)) }
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.installSystem(pkg, privApp, module = false) }) { Text(stringResource(R.string.system_write)) }
                 }
             }
         },
-        dismissButton = { TextButton(onClick = { repo.dismiss(pkg) }) { Text(stringResource(android.R.string.cancel)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = { repo.dismiss(pkg) }) { Text(stringResource(android.R.string.cancel)) } },
     )
 }
 
@@ -249,15 +250,15 @@ fun LogsDialog(
         },
         confirmButton = {
             Row {
-                TextButton(onClick = { round++ }) { Text(stringResource(R.string.refresh)) }
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = { round++ }) { Text(stringResource(R.string.refresh)) }
                 if (!lines.isNullOrEmpty()) {
-                    TextButton(onClick = { export.launch("${s.app.packageName}-${System.currentTimeMillis() / 1000}.log") }) {
+                    TextButton(shapes = ButtonDefaults.shapes(), onClick = { export.launch("${s.app.packageName}-${System.currentTimeMillis() / 1000}.log") }) {
                         Text(stringResource(R.string.export))
                     }
                 }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(R.string.close)) } },
     )
 }
 
@@ -330,12 +331,12 @@ fun BulkSystemDialog(
             }
         },
         confirmButton = {
-            TextButton(enabled = picked.isNotEmpty(), onClick = {
+            TextButton(shapes = ButtonDefaults.shapes(), enabled = picked.isNotEmpty(), onClick = {
                 repo.flashSystemBulk(candidates.map { it.app.packageName }.filter { it in picked })
                 onDismiss()
             }) { Text(stringResource(R.string.bulk_go, picked.size)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
     )
 }
 
@@ -391,11 +392,11 @@ fun UninstallDialog(
             }
         },
         confirmButton = {
-            TextButton(enabled = data || system, onClick = {
+            TextButton(shapes = ButtonDefaults.shapes(), enabled = data || system, onClick = {
                 repo.uninstall(s.app.packageName, data, system)
                 onDismiss()
             }) { Text(stringResource(R.string.uninstall), color = ErrorColor) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
+        dismissButton = { TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
     )
 }
