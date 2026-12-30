@@ -57,7 +57,7 @@ object SystemInstall {
         val privileged =
             archive?.requestedPermissions.orEmpty().filter { name ->
                 try {
-                    pm.getPermissionInfo(name, 0).protectionLevel and PermissionInfo.PROTECTION_FLAG_PRIVILEGED != 0
+                    pm.getPermissionInfo(name, 0).protectionFlags and PermissionInfo.PROTECTION_FLAG_PRIVILEGED != 0
                 } catch (_: PackageManager.NameNotFoundException) {
                     false
                 }

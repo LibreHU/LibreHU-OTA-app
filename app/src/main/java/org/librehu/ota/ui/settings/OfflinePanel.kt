@@ -79,9 +79,7 @@ fun OfflinePanel() {
                             modifier = Modifier.weight(1f),
                         )
                         when {
-                            r != null -> {
-                                Unit
-                            }
+                            r != null -> {}
 
                             c == null -> {
                                 Pill(stringResource(R.string.offline_check), enabled = !busy) {
