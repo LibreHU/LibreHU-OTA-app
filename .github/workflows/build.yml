@@ -15,18 +15,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0 # versionCode = commit count, versionName = git describe
 
       - name: JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
 
       - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Android SDK licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
@@ -44,7 +44,7 @@ jobs:
         run: tools/ci/sign_apps_key_2026.sh app/build/outputs/apk/release/*.apk
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: LibreHU-OTA-${{ github.sha }}
           path: app/build/outputs/apk/release/*.apk
@@ -53,7 +53,7 @@ jobs:
       - name: Upload the R8 reports
         # usage.txt lists the code R8 removed (first place to look for a "class / method not found" crash),
         # configuration.txt the rules applied; no mapping needed, the code is not renamed (proguard-rules.pro).
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: LibreHU-OTA-r8-${{ github.sha }}
           path: app/build/outputs/mapping/release/
